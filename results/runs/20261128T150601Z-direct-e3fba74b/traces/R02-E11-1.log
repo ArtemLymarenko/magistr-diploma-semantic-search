@@ -1,0 +1,71 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   2.02s] LLM OK   1.90s | in=6564 out=75 total=6639 | cost=$0.000103
+[   2.02s] STAGE    tools
+[   2.03s] TOOL     resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}
+[   2.36s] TOOL OK  resolve_product_identity | 0.335s | {"candidates": [{"product_id": 402, "name": "DemoTech USB-C Cable", "model": "USB-C Cable", "score": 1.0}, {"product_id": 403, "name": "DemoTech USB-C Video 65 Cable", "model": "USB-C Video 65 Cable", "score": 0.7096774193548387}, {"product_id": 404, "name": "DemoTech USB-C Video 100 Cable", "model": "USB-C Video 100 Cable", "score": 0.6875}, {"product_id": 401,
+[   2.37s] STAGE    execute
+[   2.37s] LLM      gpt-6-luna
+[   5.72s] LLM OK   3.35s | in=6867 out=158 total=7025 | cost=$0.000183
+[   5.72s] STAGE    tools
+[   5.73s] TOOL     get_product_port_details {'product_id': 402, 'port_type': 'USB-C'}
+[   5.73s] TOOL     get_product_spec_sheet {'product_id': 402, 'language': 'uk'}
+[   5.73s] TOOL     search_manufacturer_documents {'product_id': 402, 'query_text': 'video 100W USB-C', 'limit': 20, 'offset': 0}
+[   6.05s] TOOL OK  get_product_port_details | 0.321s | {"product_id": 402, "ports": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.22s] TOOL OK  get_product_spec_sheet | 0.492s | {"product": {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}, "documents": [], "language": "uk", "requested_language": "uk", "translated": false, "simulatio
+[   6.23s] TOOL OK  search_manufacturer_documents | 0.494s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.23s] STAGE    execute
+[   6.24s] LLM      gpt-6-luna
+[   9.01s] LLM OK   2.78s | in=7335 out=172 total=7507 | cost=$0.000213
+[   9.02s] STAGE    tools
+[   9.02s] TOOL     list_product_documents {'product_id': 402, 'limit': 20, 'offset': 0}
+[   9.02s] TOOL     search_documentation {'query_text': None, 'product_ids': [402], 'limit': 20, 'offset': 0, 'include_content': True}
+[   9.02s] TOOL     get_product {'product_id': 402}
+[   9.05s] TOOL OK  list_product_documents | 0.031s | []
+[   9.05s] TOOL OK  search_documentation | 0.029s | []
+[   9.07s] TOOL OK  get_product | 0.048s | {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}
+[   9.07s] STAGE    execute
+[   9.07s] LLM      gpt-6-luna
+[  11.60s] LLM OK   2.53s | in=7606 out=28 total=7634 | cost=$0.000121
+[  11.61s] TOOL REUSE list_product_documents
+[  11.61s] STAGE    execute
+[  11.61s] LLM      gpt-6-luna
+[  14.14s] LLM OK   2.52s | in=7636 out=38 total=7674 | cost=$0.000098
+[  14.14s] TOOL REUSE search_documentation
+[  14.15s] STAGE    execute
+[  14.15s] LLM      gpt-6-luna
+[  17.69s] LLM OK   3.54s | in=7676 out=230 total=7906 | cost=$0.000198
+[  17.69s] EXECUTION RETRY insufficient_data: Для DemoTech USB-C Cable (product_id 402, модель «USB-C Cable») у каталозі вказана лише довжина 1 м; портів і документації з підтвердженням режиму відео чи заряджання 100 W немає. Тож доказів підтримки цих функцій не знайдено — це не доводить, що кабель їх не підтримує. Інші кабелі не шукав.
+[  17.70s] STAGE    execute
+[  17.70s] LLM      gpt-6-luna
+[  22.36s] LLM OK   4.65s | in=8200 out=169 total=8369 | cost=$0.000235
+[  22.36s] STAGE    tools
+[  22.36s] TOOL     get_product_manual {'product_id': 402, 'language': 'uk', 'document_type': 'specification'}
+[  22.84s] TOOL OK  get_product_manual | 0.476s | {"documents": [], "sections": [], "language": "uk", "requested_language": "uk", "document_type": "specification", "translated": false, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  22.84s] STAGE    execute
+[  22.85s] LLM      gpt-6-luna
+[  26.91s] LLM OK   4.07s | in=8464 out=276 total=8740 | cost=$0.000253
+[  26.92s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 26.93s | LLM: 8 | Tools: 8
+Запитані моделлю tool calls: 10
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=60348 | output=1146 | total=61494
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 61494
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=58324 | reasoning output=487
+Cache writes: 1900 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001406 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     25.38     8      0    60348     1146        0     $0.001406
+tools                        1.39     0      8        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,1164 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 7,
+  "llm_errors": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "tool_call_requests": 10,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.156,
+      "usage": {
+        "input_tokens": 6560,
+        "output_tokens": 59,
+        "total_tokens": 6619,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6557
+        },
+        "output_token_details": {
+          "reasoning": 28
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.557e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 2.95e-05,
+        "total_usd": 9.537e-05
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.3474,
+      "usage": {
+        "input_tokens": 6788,
+        "output_tokens": 173,
+        "total_tokens": 6961,
+        "input_token_details": {
+          "cache_creation": 228,
+          "cache_read": 6557
+        },
+        "output_token_details": {
+          "reasoning": 78
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.557e-05,
+        "cache_write_usd": 2.85e-05,
+        "output_usd": 8.65e-05,
+        "total_usd": 0.00018087
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.7694,
+      "usage": {
+        "input_tokens": 7399,
+        "output_tokens": 90,
+        "total_tokens": 7489,
+        "input_token_details": {
+          "cache_creation": 611,
+          "cache_read": 6785
+        },
+        "output_token_details": {
+          "reasoning": 47
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.785e-05,
+        "cache_write_usd": 7.6375e-05,
+        "output_usd": 4.5e-05,
+        "total_usd": 0.000189525
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.9227,
+      "usage": {
+        "input_tokens": 7554,
+        "output_tokens": 148,
+        "total_tokens": 7702,
+        "input_token_details": {
+          "cache_creation": 155,
+          "cache_read": 7396
+        },
+        "output_token_details": {
+          "reasoning": 22
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.396e-05,
+        "cache_write_usd": 1.9375e-05,
+        "output_usd": 7.4e-05,
+        "total_usd": 0.000167635
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.5594,
+      "usage": {
+        "input_tokens": 8356,
+        "output_tokens": 82,
+        "total_tokens": 8438,
+        "input_token_details": {
+          "cache_creation": 802,
+          "cache_read": 7551
+        },
+        "output_token_details": {
+          "reasoning": 53
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.551e-05,
+        "cache_write_usd": 0.00010025,
+        "output_usd": 4.1e-05,
+        "total_usd": 0.00021706
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.7021,
+      "usage": {
+        "input_tokens": 8678,
+        "output_tokens": 106,
+        "total_tokens": 8784,
+        "input_token_details": {
+          "cache_creation": 322,
+          "cache_read": 8353
+        },
+        "output_token_details": {
+          "reasoning": 74
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 8.353e-05,
+        "cache_write_usd": 4.025e-05,
+        "output_usd": 5.3e-05,
+        "total_usd": 0.00017708
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.8443,
+      "usage": {
+        "input_tokens": 9007,
+        "output_tokens": 424,
+        "total_tokens": 9431,
+        "input_token_details": {
+          "cache_creation": 329,
+          "cache_read": 8675
+        },
+        "output_token_details": {
+          "reasoning": 165
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 8.675e-05,
+        "cache_write_usd": 4.1125e-05,
+        "output_usd": 0.000212,
+        "total_usd": 0.000340175
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "lookup_product_by_model",
+      "arguments": {
+        "model": "USB-C Video 100 Cable",
+        "manufacturer": null
+      },
+      "tool_call_id": "call_d5d4991e23ee4f27ac2a5e450c4209cc",
+      "output": {
+        "products": [
+          {
+            "id": 404,
+            "category_id": 4,
+            "name": "DemoTech USB-C Video 100 Cable",
+            "manufacturer": "DemoTech",
+            "model": "USB-C Video 100 Cable",
+            "ram_gb": null,
+            "storage_gb": null,
+            "diagonal_inches": null,
+            "resolution": null,
+            "refresh_rate_hz": null,
+            "specs": {
+              "length_m": 2,
+              "video_supported": true,
+              "power_delivery_w": 100
+            }
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3194,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 404,
+        "query_text": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_Age3WrIjQKPMTOORYoidvsLd",
+      "output": {
+        "documents": [
+          {
+            "id": 10,
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3179,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 404,
+        "port_type": null
+      },
+      "tool_call_id": "call_ShvNX6kSNqMsHsH7r80TfaTt",
+      "output": {
+        "product_id": 404,
+        "ports": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3261,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 404,
+        "language": "uk"
+      },
+      "tool_call_id": "call_euz47UU0ImpB2ki8OHHD8pne",
+      "output": {
+        "product": {
+          "id": 404,
+          "category_id": 4,
+          "name": "DemoTech USB-C Video 100 Cable",
+          "manufacturer": "DemoTech",
+          "model": "USB-C Video 100 Cable",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": null,
+          "resolution": null,
+          "refresh_rate_hz": null,
+          "specs": {
+            "length_m": 2,
+            "video_supported": true,
+            "power_delivery_w": 100
+          },
+          "ports": []
+        },
+        "documents": [
+          {
+            "id": 10,
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4844,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "length video power delivery",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_MV34MmK2v7pWk386FznLplQv",
+      "output": {
+        "sections": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3116,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "USB-C",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_fJvDgoGmdSDiew3Z1gObTgLL",
+      "output": {
+        "sections": [
+          {
+            "section_id": 101,
+            "document_id": 10,
+            "heading": "Відео та Power Delivery",
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "[USB]-[C] Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під…"
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3291,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "cable",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_RHTWi73lYGrTFaWFTD1ns0Ld",
+      "output": {
+        "sections": [
+          {
+            "section_id": 101,
+            "document_id": 10,
+            "heading": "Відео та Power Delivery",
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "USB-C Video 100 [Cable] підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під…"
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3298,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "video",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_IyvEnzCw2ZUXdTKyHw6FyBL6",
+      "output": {
+        "sections": [
+          {
+            "section_id": 101,
+            "document_id": 10,
+            "heading": "Відео та Power Delivery",
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "USB-C [Video] 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під…"
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.327,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "read_document_excerpt",
+      "arguments": {
+        "section_id": 101,
+        "max_characters": 10000
+      },
+      "tool_call_id": "call_LE6ppJgpCsDT8lxtV451hbUy",
+      "output": {
+        "id": 101,
+        "document_id": 10,
+        "heading": "Відео та Power Delivery",
+        "document_title": "USB-C Video 100 Cable — документація",
+        "source_url": "https://docs.example.invalid/demo/10",
+        "source_version": "v1",
+        "updated_at": "2026-10-05",
+        "content": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і монітором потрібен окремий DP Cable.",
+        "truncated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3194,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_manual",
+      "arguments": {
+        "product_id": 404,
+        "language": "uk",
+        "document_type": "specification"
+      },
+      "tool_call_id": "call_FkKsMNjU4PXFBf1PPe9UUU8C",
+      "output": {
+        "documents": [
+          {
+            "id": 10,
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "sections": [
+          {
+            "section_id": 101,
+            "document_id": 10,
+            "heading": "Відео та Power Delivery",
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "document_type": "specification",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4773,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "lookup_product_by_model",
+      "arguments": {
+        "model": "USB-C Video 100 Cable",
+        "manufacturer": null
+      },
+      "tool_call_id": "call_d5d4991e23ee4f27ac2a5e450c4209cc",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 404,
+        "port_type": null
+      },
+      "tool_call_id": "call_ShvNX6kSNqMsHsH7r80TfaTt",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 404,
+        "query_text": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_Age3WrIjQKPMTOORYoidvsLd",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 404,
+        "language": "uk"
+      },
+      "tool_call_id": "call_euz47UU0ImpB2ki8OHHD8pne",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "length video power delivery",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_MV34MmK2v7pWk386FznLplQv",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "USB-C",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_fJvDgoGmdSDiew3Z1gObTgLL",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "cable",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_RHTWi73lYGrTFaWFTD1ns0Ld",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "video",
+        "product_id": 404,
+        "document_id": 10,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_IyvEnzCw2ZUXdTKyHw6FyBL6",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "read_document_excerpt",
+      "arguments": {
+        "section_id": 101,
+        "max_characters": 10000
+      },
+      "tool_call_id": "call_LE6ppJgpCsDT8lxtV451hbUy",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_manual",
+      "arguments": {
+        "product_id": 404,
+        "language": "uk",
+        "document_type": "specification"
+      },
+      "tool_call_id": "call_FkKsMNjU4PXFBf1PPe9UUU8C",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Для DemoTech USB-C Video 100 Cable (product_id 404): довжина — 2 м за паспортом товару; кабель підтримує передавання відео через DisplayPort Alt Mode; Power Delivery — до 100 Вт. Документація вказує режими до 2560×1440 при 165 Гц або 3840×2160 при 60 Гц саме для конфігурацій Pro 16 або Studio 16 з Dock 100. Паспорт товару: product_id 404. Підтвердження відео й PD: документ 10, розділ 101, версія v1 (2026-10-05). Довжину в тексті документації не зазначено.",
+        "data": {
+          "product_id": 404,
+          "model": "USB-C Video 100 Cable",
+          "length_m": 2,
+          "video_interface": "DisplayPort Alt Mode",
+          "power_delivery_w": 100,
+          "document_id": 10,
+          "section_id": 101,
+          "source_version": "v1",
+          "video_modes": [
+            "2560x1440 at 165 Hz",
+            "3840x2160 at 60 Hz"
+          ]
+        }
+      },
+      "tool_call_id": "call_lPBlQ7YWvpscp3oirrFAzi9Y",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 54342,
+  "output_tokens": 1082,
+  "total_tokens": 55424,
+  "cached_input_tokens": 51874,
+  "reasoning_output_tokens": 467,
+  "cache_write_input_tokens": 2447,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 65,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.3477,
+      "input_tokens": 65,
+      "estimated_cost_usd": 8.45e-06,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.86,
+    "top_k": 5,
+    "intent_match": false,
+    "namespace": "4cdd49b5de72eb7320f3eacaaa461a0666524b5fbc83e754959d0c3b436dd570",
+    "scope": "20261128T163205Z-cache-11e27082:repeat-2",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "documentation",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.0013761650000000002,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.5342152081429958,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 65,
+      "estimated_cost_usd": 8.45e-06,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 22.36314283357933,
+      "llm_calls": 7,
+      "tool_calls": 0,
+      "input_tokens": 54342,
+      "output_tokens": 1082,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.001367715,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 2.3120028753764927,
+      "llm_calls": 0,
+      "tool_calls": 10,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0007,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0011,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0014,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0659,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1235,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.656,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.35s | input=65 | cost=$0.00000845"
+    },
+    {
+      "elapsed_s": 0.6596,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.6614,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 2.8174,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.16s | in=6560 out=59 total=6619 | cost=$0.000095"
+    },
+    {
+      "elapsed_s": 2.8229,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 2.8271,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "lookup_product_by_model {'model': 'USB-C Video 100 Cable', 'manufacturer': None}"
+    },
+    {
+      "elapsed_s": 3.1466,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "lookup_product_by_model | 0.319s | {\"products\": [{\"id\": 404, \"category_id\": 4, \"name\": \"DemoTech USB-C Video 100 Cable\", \"manufacturer\": \"DemoTech\", \"model\": \"USB-C Video 100 Cable\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {\"length_m\": 2, \"video_supported\": true, \"power_delivery_w\": 100}}], \"simulation\": {\"fixture_version\":"
+    },
+    {
+      "elapsed_s": 3.1543,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.1594,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 6.5068,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.35s | in=6788 out=173 total=6961 | cost=$0.000181"
+    },
+    {
+      "elapsed_s": 6.5122,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 6.5163,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_port_details {'product_id': 404, 'port_type': None}"
+    },
+    {
+      "elapsed_s": 6.5194,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 404, 'query_text': None, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 6.5214,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 404, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 6.8375,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.318s | {\"documents\": [{\"id\": 10, \"title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo/10\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\"}], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite cata"
+    },
+    {
+      "elapsed_s": 6.8424,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_port_details | 0.326s | {\"product_id\": 404, \"ports\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 7.0061,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.484s | {\"product\": {\"id\": 404, \"category_id\": 4, \"name\": \"DemoTech USB-C Video 100 Cable\", \"manufacturer\": \"DemoTech\", \"model\": \"USB-C Video 100 Cable\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {\"length_m\": 2, \"video_supported\": true, \"power_delivery_w\": 100}, \"ports\": []}, \"documents\": [{\"id\": 10,"
+    },
+    {
+      "elapsed_s": 7.0142,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 7.019,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 9.7884,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.77s | in=7399 out=90 total=7489 | cost=$0.000190"
+    },
+    {
+      "elapsed_s": 9.7918,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 9.7939,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_document_sections {'query_text': 'length video power delivery', 'product_id': 404, 'document_id': 10, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 10.1055,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_document_sections | 0.312s | {\"sections\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 10.1102,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 10.1136,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 13.0363,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.92s | in=7554 out=148 total=7702 | cost=$0.000168"
+    },
+    {
+      "elapsed_s": 13.0428,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 13.0473,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_document_sections {'query_text': 'USB-C', 'product_id': 404, 'document_id': 10, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 13.0519,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_document_sections {'query_text': 'cable', 'product_id': 404, 'document_id': 10, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 13.0546,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_document_sections {'query_text': 'video', 'product_id': 404, 'document_id': 10, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 13.3765,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_document_sections | 0.329s | {\"sections\": [{\"section_id\": 101, \"document_id\": 10, \"heading\": \"Відео та Power Delivery\", \"title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo/10\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\", \"excerpt\": \"[USB]-[C] Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro"
+    },
+    {
+      "elapsed_s": 13.3818,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_document_sections | 0.330s | {\"sections\": [{\"section_id\": 101, \"document_id\": 10, \"heading\": \"Відео та Power Delivery\", \"title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo/10\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\", \"excerpt\": \"USB-C Video 100 [Cable] підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 1"
+    },
+    {
+      "elapsed_s": 13.3856,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_document_sections | 0.327s | {\"sections\": [{\"section_id\": 101, \"document_id\": 10, \"heading\": \"Відео та Power Delivery\", \"title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo/10\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\", \"excerpt\": \"USB-C [Video] 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 1"
+    },
+    {
+      "elapsed_s": 13.3904,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 13.3932,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 15.9527,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.56s | in=8356 out=82 total=8438 | cost=$0.000217"
+    },
+    {
+      "elapsed_s": 15.9599,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 15.9647,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "read_document_excerpt {'section_id': 101, 'max_characters': 10000}"
+    },
+    {
+      "elapsed_s": 16.2843,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "read_document_excerpt | 0.319s | {\"id\": 101, \"document_id\": 10, \"heading\": \"Відео та Power Delivery\", \"document_title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo/10\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\", \"content\": \"USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Do"
+    },
+    {
+      "elapsed_s": 16.2928,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 16.298,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 19.0,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.70s | in=8678 out=106 total=8784 | cost=$0.000177"
+    },
+    {
+      "elapsed_s": 19.0079,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 19.0116,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_manual {'product_id': 404, 'language': 'uk', 'document_type': 'specification'}"
+    },
+    {
+      "elapsed_s": 19.4892,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_manual | 0.477s | {\"documents\": [{\"id\": 10, \"title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo/10\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\"}], \"sections\": [{\"section_id\": 101, \"document_id\": 10, \"heading\": \"Відео та Power Delivery\", \"title\": \"USB-C Video 100 Cable — документація\", \"source_url\": \"https://docs.example.invalid/demo"
+    },
+    {
+      "elapsed_s": 19.498,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 19.5035,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 25.3478,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.84s | in=9007 out=424 total=9431 | cost=$0.000340"
+    },
+    {
+      "elapsed_s": 25.3554,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 25.3611,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 25.3611,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 54407,
+  "total_api_tokens": 55489
+}

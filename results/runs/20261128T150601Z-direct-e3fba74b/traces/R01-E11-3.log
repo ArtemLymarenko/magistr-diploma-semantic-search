@@ -1,0 +1,67 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.16s] STAGE    execute
+[   0.16s] LLM      gpt-6-luna
+[   2.96s] LLM OK   2.79s | in=6590 out=151 total=6741 | cost=$0.000151
+[   2.96s] STAGE    tools
+[   2.96s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   2.97s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   2.97s] TOOL     resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}
+[   3.29s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   3.30s] TOOL OK  resolve_product_identity | 0.333s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   3.30s] TOOL OK  resolve_product_identity | 0.328s | {"candidates": [{"product_id": 402, "name": "DemoTech USB-C Cable", "model": "USB-C Cable", "score": 1.0}, {"product_id": 403, "name": "DemoTech USB-C Video 65 Cable", "model": "USB-C Video 65 Cable", "score": 0.7096774193548387}, {"product_id": 404, "name": "DemoTech USB-C Video 100 Cable", "model": "USB-C Video 100 Cable", "score": 0.6875}, {"product_id": 401,
+[   3.30s] STAGE    execute
+[   3.30s] LLM      gpt-6-luna
+[   5.84s] LLM OK   2.54s | in=7401 out=80 total=7481 | cost=$0.000208
+[   5.85s] STAGE    tools
+[   5.85s] TOOL     find_compatible_cables {'source_product_id': 101, 'target_product_id': 301, 'video_required': True, 'required_power_w': 65, 'limit': 10}
+[   7.26s] TOOL OK  find_compatible_cables | 1.413s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[   7.26s] STAGE    execute
+[   7.27s] LLM      gpt-6-luna
+[  18.05s] LLM OK   10.78s | in=8338 out=164 total=8502 | cost=$0.000273
+[  18.05s] STAGE    tools
+[  18.06s] TOOL     search_supplier_offers {'product_id': 403, 'currency': 'UAH', 'max_price_minor': 100000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 20, 'offset': 0}
+[  18.54s] TOOL OK  search_supplier_offers | 0.479s | {"offers": [{"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_ac
+[  18.55s] STAGE    execute
+[  18.55s] LLM      gpt-6-luna
+[  23.53s] LLM OK   4.98s | in=8657 out=104 total=8761 | cost=$0.000176
+[  23.53s] STAGE    tools
+[  23.54s] TOOL     get_offer_availability {'offer_id': 4003, 'quantity': 1}
+[  23.54s] TOOL     verify_offer_price {'offer_id': 4003, 'expected_price_minor': 70000, 'currency': 'UAH'}
+[  23.86s] TOOL OK  verify_offer_price | 0.318s | {"offer": {"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  23.87s] TOOL OK  get_offer_availability | 0.327s | {"offer_id": 4003, "stock": 20, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  23.87s] STAGE    execute
+[  23.87s] LLM      gpt-6-luna
+[  29.50s] LLM OK   5.62s | in=9030 out=219 total=9249 | cost=$0.000243
+[  29.51s] STAGE    tools
+[  29.51s] TOOL     check_budget {'items': [{'offer_id': 4003, 'quantity': 1}], 'budget_minor': 100000, 'currency': 'UAH', 'max_delivery_days': 3}
+[  29.54s] TOOL OK  check_budget | 0.031s | {"order": {"lines": [{"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH", "quantity": 1, "subtotal_minor": 70000, "subtotal_display": "700,00 UAH", "stock_ok": true, "delivery_ok": true}], "missi
+[  29.54s] STAGE    execute
+[  29.55s] LLM      gpt-6-luna
+[  38.08s] LLM OK   8.53s | in=9543 out=872 total=10415 | cost=$0.000591
+[  38.09s] EXECUTION RETRY infeasible: Не можу фактично оформити купівлю: серед доступних інструментів немає створення замовлення. Підтверджена найдешевша придатна пропозиція: 1 × DemoTech USB-C Video 65 Cable (product_id 403), кабель документально підтримує Work 14 (101) ↔ Dock 65 (301), відео та USB Power Delivery 65 W (джерело: документ 6, розділ 61, версія v1). Пропозиція 4003 від постачальника 1 підтверджена за ціною 7
+[  38.09s] STAGE    execute
+[  38.10s] LLM      gpt-6-luna
+[  46.17s] LLM OK   8.07s | in=10814 out=657 total=11471 | cost=$0.000583
+[  46.17s] RESULT   infeasible: Фактично купити й створити замовлення неможливо: доступні інструменти не підтримують оформлення замовлень, і іншого інструмента для цього немає. Підтверджена придатна пропозиція залишається: 1 × DemoTech USB-C Video 65 Cable (product_id 403), сумісність Work 14 (101) ↔ Dock 65 (301), відео та PD 65 W підтверджені джерелом document_id 6, section_id 61 (v1). Offer_id 4003: 70 000 коп. (7
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: infeasible | Час обробки: 46.18s | LLM: 7 | Tools: 8
+Запитані моделлю tool calls: 8
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=60373 | output=2247 | total=62620
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 62620
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=56049 | reasoning output=1289
+Cache writes: 4303 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.002224 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     43.37     7      0    60373     2247        0     $0.002224
+tools                        2.62     0      8        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

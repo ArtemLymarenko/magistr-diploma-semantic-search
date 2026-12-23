@@ -1,0 +1,56 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.92s] EMBED    text-embedding-3-large | 0.60s | input=78 | cost=$0.00001014
+[   0.93s] PLAN     1. Встановити product_id заданої моделі
+[   0.93s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.93s] PLAN     2. Зібрати всі придатні пропозиції
+[   0.93s] PLAN TOOL search_offers: Передай product_ids, currency і quantity=1; обмежуй доставку лише за вимогою запиту. Прочитай усі сторінки й збережи supplier_id.
+[   0.93s] PLAN     3. Зіставити всіх постачальників із назвами
+[   0.93s] PLAN TOOL list_suppliers: Зістав supplier_id зі знайдених пропозицій; продовж offset, якщо сторінка заповнена. Не обирай одного переможця.
+[   0.93s] PLAN     4. Завершити задачу підтвердженим висновком
+[   0.94s] PLAN TOOL submit_result: Переліч усіх відповідних постачальників із offer_id, ціною, валютою, залишком і доставкою з уже отриманих даних.
+[   0.94s] STAGE    execute
+[   0.94s] LLM      gpt-6-luna
+[   3.32s] LLM OK   2.38s | in=6840 out=144 total=6984 | cost=$0.000141
+[   3.32s] STAGE    tools
+[   3.33s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Studio 16', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   3.36s] TOOL OK  search_products | 0.030s | [{"id": 105, "category_id": 1, "name": "DemoTech Studio 16", "manufacturer": "DemoTech", "model": "Studio 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD", "weight_kg": 2.1}}]
+[   3.36s] STAGE    execute
+[   3.37s] LLM      gpt-6-luna
+[   5.86s] LLM OK   2.50s | in=7104 out=54 total=7158 | cost=$0.000129
+[   5.87s] STAGE    tools
+[   5.87s] TOOL     search_offers {'product_ids': [105], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   5.91s] TOOL OK  search_offers | 0.031s | {"offers": [{"id": 1007, "product_id": 105, "supplier_id": 1, "price_minor": 5850000, "currency": "UAH", "stock": 3, "delivery_days": 4, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "58 500,00 UAH"}, {"id": 1008, "product_id": 105, "supplier_id": 2, "price_minor": 6000000, "currency": "UAH", "stock": 3, "delivery_days": 2,
+[   5.91s] STAGE    execute
+[   5.92s] LLM      gpt-6-luna
+[   8.13s] LLM OK   2.21s | in=7358 out=43 total=7401 | cost=$0.000125
+[   8.13s] STAGE    tools
+[   8.14s] TOOL     list_suppliers {'limit': 50, 'offset': 0}
+[   8.17s] TOOL OK  list_suppliers | 0.030s | [{"id": 1, "name": "Demo Supplier 1", "website": "https://supplier-1.example.invalid"}, {"id": 2, "name": "Demo Supplier 2", "website": "https://supplier-2.example.invalid"}]
+[   8.18s] STAGE    execute
+[   8.18s] LLM      gpt-6-luna
+[  11.49s] LLM OK   3.30s | in=7469 out=262 total=7731 | cost=$0.000219
+[  11.49s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 11.50s | LLM: 4 | Tools: 3
+Запитані моделлю tool calls: 3
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=28771 | output=503 | total=29274
+Embeddings: calls=1 | input=78 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 29352
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "4cdd49b5de72eb7320f3eacaaa461a0666524b5fbc83e754959d0c3b436dd570", "scope": "20261128T163205Z-cache-11e27082:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "list_all", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:f11dc938-69a3-5208-a605-1c5f7ebdaa6b", "similarity": 0.8897699, "plan_intent": "list_all", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Встановити product_id заданої моделі", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}]}, {"goal": "Зібрати всі придатні пропозиції", "tools": [{"name": "search_offers", "note": "Передай product_ids, currency і quantity=1; обмежуй доставку лише за вимогою запиту. Прочитай усі сторінки й збережи supplier_id."}]}, {"goal": "Зіставити всіх постачальників із назвами", "tools": [{"name": "list_suppliers", "note": "Зістав supplier_id зі знайдених пропозицій; продовж offset, якщо сторінка заповнена. Не обирай одного переможця."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Переліч усіх відповідних постачальників із offer_id, ціною, валютою, залишком і доставкою з уже отриманих даних."}]}]}}
+Із них: cached input=28130 | reasoning output=107
+Cache writes: 629 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000623 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.79     0      0        0        0       78     $0.000010
+execute                     10.42     4      0    28771      503        0     $0.000613
+tools                        0.12     0      3        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

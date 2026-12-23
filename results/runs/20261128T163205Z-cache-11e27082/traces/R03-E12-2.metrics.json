@@ -1,0 +1,248 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "needs_clarification",
+  "llm_calls": 1,
+  "llm_errors": 0,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "tool_call_requests": 0,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.3376,
+      "usage": {
+        "input_tokens": 6561,
+        "output_tokens": 283,
+        "total_tokens": 6844,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6558
+        },
+        "output_token_details": {
+          "reasoning": 120
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.558e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 0.0001415,
+        "total_usd": 0.00020738
+      }
+    }
+  ],
+  "tool_runs": [],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "needs_clarification",
+        "answer": "Для підбору монітора надішліть, будь ласка: 1) бюджет і валюту; 2) бажану діагональ або допустимий діапазон; 3) основний сценарій використання (офіс, ігри, фото/відео тощо). Якщо є вимоги — додайте роздільність, частоту оновлення, потрібні роз’єми/сумісність із вашим пристроєм, регулювання підставки чи інші функції. Якщо певного критерію ще не знаєте, так і зазначте — модель зараз не пропоную."
+      },
+      "tool_call_id": "call_cbe8d30017ab4bb7bf88d2bb11f2cd8b",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 6561,
+  "output_tokens": 283,
+  "total_tokens": 6844,
+  "cached_input_tokens": 6558,
+  "reasoning_output_tokens": 120,
+  "cache_write_input_tokens": 0,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 72,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.2582,
+      "input_tokens": 72,
+      "estimated_cost_usd": 9.36e-06,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.86,
+    "top_k": 5,
+    "intent_match": false,
+    "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63",
+    "scope": "20261128T163205Z-cache-11e27082:repeat-3",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "clarify",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00021674000000000002,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.46623050002381206,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 72,
+      "estimated_cost_usd": 9.36e-06,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 3.343072250019759,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "input_tokens": 6561,
+      "output_tokens": 283,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00020738,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0011,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0021,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0697,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1279,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.5924,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.26s | input=72 | cost=$0.00000936"
+    },
+    {
+      "elapsed_s": 0.5958,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.5976,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.9352,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.34s | in=6561 out=283 total=6844 | cost=$0.000207"
+    },
+    {
+      "elapsed_s": 3.9404,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "needs_clarification: Для підбору монітора надішліть, будь ласка: 1) бюджет і валюту; 2) бажану діагональ або допустимий діапазон; 3) основний сценарій використання (офіс, ігри, фото/відео тощо). Якщо є вимоги — додайте роздільність, частоту оновлення, потрібні роз’єми/сумісність із вашим пристроєм, регулювання підставки чи інші функції. Якщо певного критерію ще не знаєте, так і зазначте — модель з"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 3.9443,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 3.9443,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 6633,
+  "total_api_tokens": 6916
+}

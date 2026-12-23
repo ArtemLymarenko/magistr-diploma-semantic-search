@@ -1,0 +1,58 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.67s] EMBED    text-embedding-3-large | 0.34s | input=107 | cost=$0.00001391
+[   0.68s] STAGE    execute
+[   0.68s] LLM      gpt-6-luna
+[   2.86s] LLM OK   2.18s | in=6587 out=116 total=6703 | cost=$0.000133
+[   2.86s] STAGE    tools
+[   2.86s] TOOL     resolve_product_identity {'product_name': 'Office 27', 'category_id': None}
+[   2.87s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   2.87s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   3.19s] TOOL OK  resolve_product_identity | 0.318s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   3.19s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   3.20s] TOOL OK  resolve_product_identity | 0.334s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 1.0}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.8888888888888888}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.7777777777777778}, {"product_id": 202, "name": "DemoTech Game 27", "model": 
+[   3.20s] STAGE    execute
+[   3.21s] LLM      gpt-6-luna
+[   8.15s] LLM OK   4.94s | in=7353 out=418 total=7771 | cost=$0.000371
+[   8.15s] STAGE    tools
+[   8.16s] TOOL     check_device_compatibility {'product_ids': [101, 301, 201], 'requirements': 'Потрібно одночасно передати відео 2560×1440 при 75 Гц від ноутбука через док до монітора та заряджати ноутбук потужністю 65 W.'}
+[   8.16s] TOOL     check_display_mode_support {'product_ids': [101, 301, 201], 'resolution': '2560x1440', 'refresh_rate_hz': 75}
+[   8.16s] TOOL     get_product_port_details {'product_id': 301, 'port_type': None}
+[   8.17s] TOOL     find_compatible_cables {'source_product_id': 101, 'target_product_id': 301, 'video_required': True, 'required_power_w': 65, 'limit': 10}
+[   8.17s] TOOL     get_product_port_details {'product_id': 101, 'port_type': None}
+[   8.17s] TOOL     find_compatible_cables {'source_product_id': 301, 'target_product_id': 201, 'video_required': True, 'required_power_w': None, 'limit': 10}
+[   8.17s] TOOL     get_product_port_details {'product_id': 201, 'port_type': None}
+[   8.50s] TOOL OK  get_product_port_details | 0.329s | {"product_id": 201, "ports": [{"product_id": 201, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 201, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLit
+[   8.50s] TOOL OK  get_product_port_details | 0.334s | {"product_id": 101, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 101, "name": "USB-C", "count": 1, "specs": {"protocol": "USB4", "displayport_alt_mode": true, "power_delivery_input_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "externa
+[   8.50s] TOOL OK  get_product_port_details | 0.338s | {"product_id": 301, "ports": [{"product_id": 301, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 301, "name": "USB-C upstream", "count": 1, "specs": {"power_delivery_output_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data
+[   8.97s] TOOL OK  find_compatible_cables | 0.801s | {"cables": [{"product": {"id": 401, "category_id": 4, "name": "DemoTech DP Cable", "manufacturer": "DemoTech", "model": "DP Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 2, "standard": "DisplayPort 1.4"}}, "evidence": [{"section_id": 51, "documen
+[   9.59s] TOOL OK  check_device_compatibility | 1.429s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0, "power_w": 65.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at":
+[   9.60s] TOOL OK  check_display_mode_support | 1.437s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "e
+[   9.61s] TOOL OK  find_compatible_cables | 1.443s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[   9.62s] STAGE    execute
+[   9.62s] LLM      gpt-6-luna
+[  15.84s] LLM OK   6.22s | in=11381 out=585 total=11966 | cost=$0.000870
+[  15.84s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 15.84s | LLM: 3 | Tools: 10
+Запитані моделлю tool calls: 10
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=25321 | output=1119 | total=26440
+Embeddings: calls=1 | input=107 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 26547
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "98c1c4d6caf2b55f2db93ccc589cef157273e97f2cef808d7c6f8d914101d6bb", "scope": "20261128T163205Z-cache-11e27082:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compatibility", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=20442 | reasoning output=346
+Cache writes: 4870 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001387 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.54     0      0        0        0      107     $0.000014
+execute                     13.35     3      0    25321     1119        0     $0.001374
+tools                        1.80     0     10        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

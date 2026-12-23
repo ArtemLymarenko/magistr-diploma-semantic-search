@@ -1,0 +1,29 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.90s] EMBED    text-embedding-3-large | 0.59s | input=72 | cost=$0.00000936
+[   0.90s] STAGE    execute
+[   0.91s] LLM      gpt-6-luna
+[   3.85s] LLM OK   2.95s | in=6561 out=199 total=6760 | cost=$0.000165
+[   3.85s] RESULT   needs_clarification: Щоб підібрати монітор, уточніть, будь ласка: бюджет і валюту; бажану діагональ або допустимий діапазон; для чого використовуватимете (наприклад, офіс, ігри, дизайн); бажану роздільність і частоту оновлення, якщо маєте вимоги; потрібні порти чи підключення; країну/місто або прийнятний строк доставки. Якщо частина параметрів неважлива, скажіть — залишу її без обмежень. Модель не
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 3.86s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6561 | output=199 | total=6760
+Embeddings: calls=1 | input=72 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 6832
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "clarify", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=6558 | reasoning output=43
+Cache writes: 0 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000175 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.77     0      0        0        0       72     $0.000009
+execute                      2.95     1      0     6561      199        0     $0.000165
+─────────────────────────────────────────────────────────────

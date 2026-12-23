@@ -1,0 +1,319 @@
+{
+  "mode": "direct",
+  "model": "gpt-6-luna",
+  "status": "needs_clarification",
+  "llm_calls": 2,
+  "llm_errors": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "tool_call_requests": 1,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.466,
+      "usage": {
+        "input_tokens": 6570,
+        "output_tokens": 89,
+        "total_tokens": 6659,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6567
+        },
+        "output_token_details": {
+          "reasoning": 57
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.567e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 4.45e-05,
+        "total_usd": 0.00011047
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.9567,
+      "usage": {
+        "input_tokens": 6773,
+        "output_tokens": 467,
+        "total_tokens": 7240,
+        "input_token_details": {
+          "cache_creation": 203,
+          "cache_read": 6567
+        },
+        "output_token_details": {
+          "reasoning": 280
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.567e-05,
+        "cache_write_usd": 2.5375e-05,
+        "output_usd": 0.0002335,
+        "total_usd": 0.000324845
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Ноутбук Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_88d94a684fdf428383074c863bf42f64",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 101,
+            "name": "DemoTech Work 14",
+            "model": "Work 14",
+            "score": 0.6363636363636364
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3178,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Ноутбук Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_88d94a684fdf428383074c863bf42f64",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "needs_clarification",
+        "answer": "Для порівняння потрібен курс USD/UAH. Точка беззбитковості — 40 грн за долар: за курсом нижче 40 вигідніший варіант за $850, вище 40 — варіант за 34 000 грн. Різниця становить |34 000 − 850 × курс| грн. Уточніть, який курс використати (наприклад, курс банку/обмінника та дату); тоді скажу, який варіант вигідніший і на скільки.",
+        "data": {
+          "product_id": 101,
+          "model": "Work 14",
+          "price_uah": 34000,
+          "price_usd": 850,
+          "break_even_exchange_rate_uah_per_usd": 40
+        }
+      },
+      "tool_call_id": "call_82lLuhVccbFbNclo73TYirr2",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 13343,
+  "output_tokens": 556,
+  "total_tokens": 13899,
+  "cached_input_tokens": 13134,
+  "reasoning_output_tokens": 337,
+  "cache_write_input_tokens": 203,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 0,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 0,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [],
+  "cache": {
+    "status": "disabled",
+    "stored": false
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.000435315,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "execute": {
+      "duration_s": 10.440664832945913,
+      "llm_calls": 2,
+      "tool_calls": 0,
+      "input_tokens": 13343,
+      "output_tokens": 556,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.000435315,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 0.32638991717249155,
+      "llm_calls": 0,
+      "tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "direct",
+      "kind": "START",
+      "message": "direct | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0006,
+      "stage": "direct",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0009,
+      "stage": "direct",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0012,
+      "stage": "direct",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0719,
+      "stage": "direct",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1231,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.1241,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 4.5901,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.47s | in=6570 out=89 total=6659 | cost=$0.000110"
+    },
+    {
+      "elapsed_s": 4.5988,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 4.6022,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Ноутбук Work 14', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 4.9201,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.318s | {\"candidates\": [{\"product_id\": 101, \"name\": \"DemoTech Work 14\", \"model\": \"Work 14\", \"score\": 0.6363636363636364}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 4.9274,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 4.931,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 10.8878,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.96s | in=6773 out=467 total=7240 | cost=$0.000325"
+    },
+    {
+      "elapsed_s": 10.8958,
+      "stage": "direct",
+      "kind": "RESULT",
+      "message": "needs_clarification: Для порівняння потрібен курс USD/UAH. Точка беззбитковості — 40 грн за долар: за курсом нижче 40 вигідніший варіант за $850, вище 40 — варіант за 34 000 грн. Різниця становить |34 000 − 850 × курс| грн. Уточніть, який курс використати (наприклад, курс банку/обмінника та дату); тоді скажу, який варіант вигідніший і на скільки."
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 10.9001,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 10.9001,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 13343,
+  "total_api_tokens": 13899
+}

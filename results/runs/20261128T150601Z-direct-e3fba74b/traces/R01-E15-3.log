@@ -1,0 +1,57 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.54s] LLM OK   2.41s | in=6590 out=133 total=6723 | cost=$0.000142
+[   2.54s] STAGE    tools
+[   2.55s] TOOL     resolve_product_identity {'product_name': 'Ноутбук Basic 15', 'category_id': None}
+[   2.55s] TOOL     resolve_product_identity {'product_name': 'монітор Office 27', 'category_id': None}
+[   2.55s] TOOL     resolve_product_identity {'product_name': 'док-станція Dock 65', 'category_id': None}
+[   2.86s] TOOL OK  resolve_product_identity | 0.316s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 0.6666666666666666}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.87s] TOOL OK  resolve_product_identity | 0.314s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 0.5384615384615384}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.87s] TOOL OK  resolve_product_identity | 0.316s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.6923076923076923}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.6153846153846154}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   2.87s] STAGE    execute
+[   2.87s] LLM      gpt-6-luna
+[   6.70s] LLM OK   3.82s | in=7137 out=272 total=7409 | cost=$0.000271
+[   6.70s] STAGE    tools
+[   6.71s] TOOL     check_device_compatibility {'product_ids': [103, 301, 201], 'requirements': 'Схема ноутбук DemoTech Basic 15 → док-станція DemoTech Dock 65 → монітор DemoTech Office 27; потрібні 2560×1440 при 75 Гц і заряджання ноутбука потужністю 65 W.'}
+[   6.71s] TOOL     check_display_mode_support {'product_ids': [103, 301, 201], 'resolution': '2560×1440', 'refresh_rate_hz': 75}
+[   6.71s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 103, 'required_power_w': 65, 'cable_product_id': None}
+[   7.36s] TOOL OK  check_power_delivery_support | 0.644s | {"supported": false, "port_power_supported": false, "source_output_w": 65, "target_input_w": 0, "cable_w": null, "cable_verified": false, "required_power_w": 65.0, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "up
+[   8.16s] TOOL OK  check_display_mode_support | 1.445s | {"compatible": false, "limitations": [{"product_id": 103, "condition": "USB-C DisplayPort Alt Mode"}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo
+[   8.16s] TOOL OK  check_device_compatibility | 1.456s | {"compatible": false, "limitations": [{"product_id": 103, "condition": "USB-C DisplayPort Alt Mode"}, {"product_id": 103, "condition": "USB-C charging unsupported"}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0, "power_w": 65.0}, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "ti
+[   8.17s] STAGE    execute
+[   8.17s] LLM      gpt-6-luna
+[  13.66s] LLM OK   5.49s | in=9659 out=418 total=10077 | cost=$0.000596
+[  13.67s] EXECUTION RETRY infeasible: Схема несумісна з ноутбуком Basic 15 (product_id 103). Монітор Office 27 (201) і Dock 65 (301) окремо підтримують потрібний режим 2560×1440 при 75 Гц, а док-станція видає до 65 W. Але USB-C ноутбука Basic 15 підтримує лише передачу даних: не має DisplayPort Alt Mode для відео через док і не приймає заряджання USB Power Delivery. Отже, через Dock 65 не запрацює ані відеовихід, ані заряд
+[  13.67s] STAGE    execute
+[  13.68s] LLM      gpt-6-luna
+[  18.79s] LLM OK   5.11s | in=10459 out=343 total=10802 | cost=$0.000368
+[  18.79s] STAGE    tools
+[  18.80s] TOOL     get_product_port_details {'product_id': 103, 'port_type': 'USB-C'}
+[  19.11s] TOOL OK  get_product_port_details | 0.316s | {"product_id": 103, "ports": [{"product_id": 103, "name": "USB-C", "count": 1, "specs": {"protocol": "USB 3.2", "displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  19.12s] STAGE    execute
+[  19.12s] LLM      gpt-6-luna
+[  23.22s] LLM OK   4.10s | in=10926 out=333 total=11259 | cost=$0.000330
+[  23.23s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 23.24s | LLM: 5 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=44771 | output=1499 | total=46270
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 46270
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=40341 | reasoning output=578
+Cache writes: 4415 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001706 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     20.96     5      0    44771     1499        0     $0.001706
+tools                        2.12     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,47 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    execute
+[   0.14s] LLM      gpt-6-luna
+[   1.73s] LLM OK   1.59s | in=6564 out=64 total=6628 | cost=$0.000098
+[   1.73s] STAGE    tools
+[   1.74s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}
+[   2.05s] TOOL OK  resolve_product_identity | 0.317s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.06s] STAGE    execute
+[   2.06s] LLM      gpt-6-luna
+[   5.48s] LLM OK   3.42s | in=6742 out=165 total=6907 | cost=$0.000171
+[   5.49s] STAGE    tools
+[   5.49s] TOOL     get_product {'product_id': 101}
+[   5.50s] TOOL     search_supplier_offers {'product_id': 101, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   5.52s] TOOL OK  get_product | 0.031s | {"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 101, "name": "USB-C", "c
+[   5.97s] TOOL OK  search_supplier_offers | 0.476s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_
+[   5.98s] STAGE    execute
+[   5.98s] LLM      gpt-6-luna
+[   8.36s] LLM OK   2.38s | in=7347 out=48 total=7395 | cost=$0.000167
+[   8.37s] STAGE    tools
+[   8.38s] TOOL     list_suppliers {'limit': 50, 'offset': 0}
+[   8.40s] TOOL OK  list_suppliers | 0.027s | [{"id": 1, "name": "Demo Supplier 1", "website": "https://supplier-1.example.invalid"}, {"id": 2, "name": "Demo Supplier 2", "website": "https://supplier-2.example.invalid"}]
+[   8.41s] STAGE    execute
+[   8.41s] LLM      gpt-6-luna
+[  12.41s] LLM OK   3.99s | in=7463 out=370 total=7833 | cost=$0.000273
+[  12.41s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 12.42s | LLM: 4 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=28116 | output=647 | total=28763
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 28763
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=27205 | reasoning output=161
+Cache writes: 899 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000709 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     11.42     4      0    28116      647        0     $0.000709
+tools                        0.85     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

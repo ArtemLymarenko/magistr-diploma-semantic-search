@@ -1,0 +1,1248 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 3,
+  "llm_errors": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "tool_call_requests": 12,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.0484,
+      "usage": {
+        "input_tokens": 6590,
+        "output_tokens": 123,
+        "total_tokens": 6713,
+        "input_token_details": {
+          "cache_creation": 79,
+          "cache_read": 6508
+        },
+        "output_token_details": {
+          "reasoning": 21
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.508e-05,
+        "cache_write_usd": 9.875e-06,
+        "output_usd": 6.15e-05,
+        "total_usd": 0.000136755
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 6.059,
+      "usage": {
+        "input_tokens": 7127,
+        "output_tokens": 534,
+        "total_tokens": 7661,
+        "input_token_details": {
+          "cache_creation": 537,
+          "cache_read": 6587
+        },
+        "output_token_details": {
+          "reasoning": 180
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.587e-05,
+        "cache_write_usd": 6.7125e-05,
+        "output_usd": 0.000267,
+        "total_usd": 0.000400295
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 6.7955,
+      "usage": {
+        "input_tokens": 11003,
+        "output_tokens": 411,
+        "total_tokens": 11414,
+        "input_token_details": {
+          "cache_creation": 3876,
+          "cache_read": 7124
+        },
+        "output_token_details": {
+          "reasoning": 55
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.124e-05,
+        "cache_write_usd": 0.0004845,
+        "output_usd": 0.0002055,
+        "total_usd": 0.00076154
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "монітор Office 27",
+        "category_id": null
+      },
+      "tool_call_id": "call_78eb81be1aac4837bdf46edb2500a601",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 201,
+            "name": "DemoTech Office 27",
+            "model": "Office 27",
+            "score": 0.6923076923076923
+          },
+          {
+            "product_id": 203,
+            "name": "DemoTech Office 24",
+            "model": "Office 24",
+            "score": 0.6153846153846154
+          },
+          {
+            "product_id": 106,
+            "name": "DemoTech Office 15",
+            "model": "Office 15",
+            "score": 0.5384615384615384
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3131,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Ноутбук Basic 15",
+        "category_id": null
+      },
+      "tool_call_id": "call_b2566306ce4d4298977541264734a3e3",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 103,
+            "name": "DemoTech Basic 15",
+            "model": "Basic 15",
+            "score": 0.6666666666666666
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3211,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "док-станція Dock 65",
+        "category_id": null
+      },
+      "tool_call_id": "call_29a0b1e9a81349e0bb118faa357b426f",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 301,
+            "name": "DemoTech Dock 65",
+            "model": "Dock 65",
+            "score": 0.5384615384615384
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3222,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 103,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ICWDhIUZ9hT7ngvuaA7vFvE8",
+      "output": {
+        "product": {
+          "id": 103,
+          "category_id": 1,
+          "name": "DemoTech Basic 15",
+          "manufacturer": "DemoTech",
+          "model": "Basic 15",
+          "ram_gb": 8,
+          "storage_gb": 256,
+          "diagonal_inches": 15.6,
+          "resolution": "1920x1080",
+          "refresh_rate_hz": 60.0,
+          "specs": {
+            "storage_type": "SSD"
+          },
+          "ports": [
+            {
+              "product_id": 103,
+              "name": "HDMI",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 103,
+              "name": "USB-C",
+              "count": 1,
+              "specs": {
+                "protocol": "USB 3.2",
+                "displayport_alt_mode": false,
+                "power_delivery_input_w": 0
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 3,
+            "title": "Basic 15 — документація",
+            "source_url": "https://docs.example.invalid/demo/3",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.478,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 301,
+        "query_text": "display resolution refresh rate power delivery",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_4JgiWfRDjYNvBxYIlTBzxbPU",
+      "output": {
+        "documents": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4841,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 201,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ay6mFL7ked7TYRAnrw5L9llH",
+      "output": {
+        "product": {
+          "id": 201,
+          "category_id": 2,
+          "name": "DemoTech Office 27",
+          "manufacturer": "DemoTech",
+          "model": "Office 27",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": 27.0,
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 75.0,
+          "specs": {},
+          "ports": [
+            {
+              "product_id": 201,
+              "name": "DisplayPort",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 201,
+              "name": "HDMI",
+              "count": 1,
+              "specs": {
+                "version": "2.0"
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 5,
+            "title": "Монітори та DP Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/5",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4978,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 201,
+        "query_text": "resolution refresh rate inputs",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_6tzMtoDr1rbKxX8XVgskN94w",
+      "output": {
+        "documents": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4962,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 301,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ykGosrIMruXV4RjMsNsRaD4Q",
+      "output": {
+        "product": {
+          "id": 301,
+          "category_id": 3,
+          "name": "DemoTech Dock 65",
+          "manufacturer": "DemoTech",
+          "model": "Dock 65",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": null,
+          "resolution": null,
+          "refresh_rate_hz": null,
+          "specs": {},
+          "ports": [
+            {
+              "product_id": 301,
+              "name": "DisplayPort",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 301,
+              "name": "USB-C upstream",
+              "count": 1,
+              "specs": {
+                "power_delivery_output_w": 65
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 4,
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4982,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 103,
+        "query_text": "video USB-C power delivery display",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_E4W5eDPrh0mrPI4ZLuMv7yum",
+      "output": {
+        "documents": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4972,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "check_power_delivery_support",
+      "arguments": {
+        "source_product_id": 301,
+        "target_product_id": 103,
+        "required_power_w": 65,
+        "cable_product_id": null
+      },
+      "tool_call_id": "call_E62aWV2Bi4mjO1s0QdFZzqKH",
+      "output": {
+        "supported": false,
+        "port_power_supported": false,
+        "source_output_w": 65,
+        "target_input_w": 0,
+        "cable_w": null,
+        "cable_verified": false,
+        "required_power_w": 65.0,
+        "evidence": [
+          {
+            "section_id": 31,
+            "document_id": 3,
+            "heading": "Обмеження USB-C",
+            "title": "Basic 15 — документація",
+            "source_url": "https://docs.example.invalid/demo/3",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо.",
+            "content": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо."
+          },
+          {
+            "section_id": 41,
+            "document_id": 4,
+            "heading": "Вимоги до підключення",
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується.",
+            "content": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується."
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 4,
+          "added_delay_ms": 600.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.6653,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "check_display_mode_support",
+      "arguments": {
+        "product_ids": [
+          103,
+          301,
+          201
+        ],
+        "resolution": "2560x1440",
+        "refresh_rate_hz": 75
+      },
+      "tool_call_id": "call_JSnfxvMU8p5oWscb3gEauTLR",
+      "output": {
+        "compatible": false,
+        "limitations": [
+          {
+            "product_id": 103,
+            "condition": "USB-C DisplayPort Alt Mode"
+          }
+        ],
+        "unverified": [],
+        "parsed_requirements": {
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 75.0
+        },
+        "evidence": [
+          {
+            "section_id": 31,
+            "document_id": 3,
+            "heading": "Обмеження USB-C",
+            "title": "Basic 15 — документація",
+            "source_url": "https://docs.example.invalid/demo/3",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо.",
+            "content": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо."
+          },
+          {
+            "section_id": 41,
+            "document_id": 4,
+            "heading": "Вимоги до підключення",
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується.",
+            "content": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується."
+          },
+          {
+            "section_id": 51,
+            "document_id": 5,
+            "heading": "Режими DisplayPort",
+            "title": "Монітори та DP Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/5",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Office 27 підтримує 2560x1440 75 Hz через DisplayPort. Game 27 підтримує 2560x1440 165 Hz, а також 75 Hz. DP Cable підтримує обидва режими. Через Dock 65 обидва монітори працюють лише до 75 Hz. Для 165 Hz потрібне інше джерело відеосигналу.",
+            "content": "Office 27 підтримує 2560x1440 75 Hz через DisplayPort. Game 27 підтримує 2560x1440 165 Hz, а також 75 Hz. DP Cable підтримує обидва режими. Через Dock 65 обидва монітори працюють лише до 75 Hz. Для 165 Hz потрібне інше джерело відеосигналу."
+          }
+        ],
+        "scope": "Catalog rules; omitted components and unparsed conditions require verification.",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 9,
+          "added_delay_ms": 1350.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 1.4529,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "check_device_compatibility",
+      "arguments": {
+        "product_ids": [
+          103,
+          301,
+          201
+        ],
+        "requirements": "Повна схема: ноутбук DemoTech Basic 15 підключений до монітора DemoTech Office 27 через док-станцію DemoTech Dock 65; режим монітора 2560×1440 при 75 Гц; заряджання ноутбука від док-станції потужністю 65 W."
+      },
+      "tool_call_id": "call_BsSQYOg7JuT2Tv0csVTjpZsv",
+      "output": {
+        "compatible": false,
+        "limitations": [
+          {
+            "product_id": 103,
+            "condition": "USB-C DisplayPort Alt Mode"
+          },
+          {
+            "product_id": 103,
+            "condition": "USB-C charging unsupported"
+          }
+        ],
+        "unverified": [],
+        "parsed_requirements": {
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 75.0,
+          "power_w": 65.0
+        },
+        "evidence": [
+          {
+            "section_id": 31,
+            "document_id": 3,
+            "heading": "Обмеження USB-C",
+            "title": "Basic 15 — документація",
+            "source_url": "https://docs.example.invalid/demo/3",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо.",
+            "content": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо."
+          },
+          {
+            "section_id": 41,
+            "document_id": 4,
+            "heading": "Вимоги до підключення",
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується.",
+            "content": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується."
+          },
+          {
+            "section_id": 51,
+            "document_id": 5,
+            "heading": "Режими DisplayPort",
+            "title": "Монітори та DP Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/5",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Office 27 підтримує 2560x1440 75 Hz через DisplayPort. Game 27 підтримує 2560x1440 165 Hz, а також 75 Hz. DP Cable підтримує обидва режими. Через Dock 65 обидва монітори працюють лише до 75 Hz. Для 165 Hz потрібне інше джерело відеосигналу.",
+            "content": "Office 27 підтримує 2560x1440 75 Hz через DisplayPort. Game 27 підтримує 2560x1440 165 Hz, а також 75 Hz. DP Cable підтримує обидва режими. Через Dock 65 обидва монітори працюють лише до 75 Hz. Для 165 Hz потрібне інше джерело відеосигналу."
+          }
+        ],
+        "scope": "Catalog rules; omitted components and unparsed conditions require verification.",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 9,
+          "added_delay_ms": 1350.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 1.4597,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Ноутбук Basic 15",
+        "category_id": null
+      },
+      "tool_call_id": "call_b2566306ce4d4298977541264734a3e3",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "монітор Office 27",
+        "category_id": null
+      },
+      "tool_call_id": "call_78eb81be1aac4837bdf46edb2500a601",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "док-станція Dock 65",
+        "category_id": null
+      },
+      "tool_call_id": "call_29a0b1e9a81349e0bb118faa357b426f",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 103,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ICWDhIUZ9hT7ngvuaA7vFvE8",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 201,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ay6mFL7ked7TYRAnrw5L9llH",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 301,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ykGosrIMruXV4RjMsNsRaD4Q",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "check_device_compatibility",
+      "arguments": {
+        "product_ids": [
+          103,
+          301,
+          201
+        ],
+        "requirements": "Повна схема: ноутбук DemoTech Basic 15 підключений до монітора DemoTech Office 27 через док-станцію DemoTech Dock 65; режим монітора 2560×1440 при 75 Гц; заряджання ноутбука від док-станції потужністю 65 W."
+      },
+      "tool_call_id": "call_BsSQYOg7JuT2Tv0csVTjpZsv",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "check_display_mode_support",
+      "arguments": {
+        "product_ids": [
+          103,
+          301,
+          201
+        ],
+        "resolution": "2560x1440",
+        "refresh_rate_hz": 75
+      },
+      "tool_call_id": "call_JSnfxvMU8p5oWscb3gEauTLR",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "check_power_delivery_support",
+      "arguments": {
+        "source_product_id": 301,
+        "target_product_id": 103,
+        "required_power_w": 65,
+        "cable_product_id": null
+      },
+      "tool_call_id": "call_E62aWV2Bi4mjO1s0QdFZzqKH",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 103,
+        "query_text": "video USB-C power delivery display",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_E4W5eDPrh0mrPI4ZLuMv7yum",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 301,
+        "query_text": "display resolution refresh rate power delivery",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_4JgiWfRDjYNvBxYIlTBzxbPU",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 201,
+        "query_text": "resolution refresh rate inputs",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_6tzMtoDr1rbKxX8XVgskN94w",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Ні, уся схема несумісна. Монітор DemoTech Office 27 (product_id 201) і док-станція DemoTech Dock 65 (301) підтримують 2560×1440 при 75 Гц через DisplayPort (док: до 75 Гц; монітор: 75 Гц), але ноутбук DemoTech Basic 15 (103) не підтримує USB-C DisplayPort Alt Mode, тож відео через док не працюватиме. Заряджання 65 W також не підтримується: ноутбук не приймає USB-C Power Delivery (вхід 0 W), попри вихід дока до 65 W. Підтверджено документацією: Basic 15, document_id 3 / section_id 31; Dock 65, document_id 4 / section_id 41; Office 27, document_id 5 / section_id 51. Не оформлював закупівлю.",
+        "data": {
+          "compatible": false,
+          "product_ids": {
+            "laptop": 103,
+            "monitor": 201,
+            "dock": 301
+          },
+          "requested_mode": {
+            "resolution": "2560x1440",
+            "refresh_rate_hz": 75
+          },
+          "requested_charging_w": 65,
+          "blockers": [
+            "Laptop USB-C does not support DisplayPort Alt Mode; video via Dock 65 does not work.",
+            "Laptop does not support USB-C Power Delivery input (0 W), so Dock 65 cannot charge it."
+          ],
+          "documentation": [
+            {
+              "document_id": 3,
+              "section_id": 31
+            },
+            {
+              "document_id": 4,
+              "section_id": 41
+            },
+            {
+              "document_id": 5,
+              "section_id": 51
+            }
+          ]
+        }
+      },
+      "tool_call_id": "call_tNKXSueYp9AKm9IGtXEglSat",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 24720,
+  "output_tokens": 1068,
+  "total_tokens": 25788,
+  "cached_input_tokens": 20219,
+  "reasoning_output_tokens": 256,
+  "cache_write_input_tokens": 4492,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 118,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.3475,
+      "input_tokens": 118,
+      "estimated_cost_usd": 1.534e-05,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.86,
+    "top_k": 5,
+    "intent_match": false,
+    "namespace": "98c1c4d6caf2b55f2db93ccc589cef157273e97f2cef808d7c6f8d914101d6bb",
+    "scope": "20261128T163205Z-cache-11e27082:repeat-1",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "compatibility",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00131393,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.6107408329844475,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 118,
+      "estimated_cost_usd": 1.534e-05,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 14.91495762579143,
+      "llm_calls": 3,
+      "tool_calls": 0,
+      "input_tokens": 24720,
+      "output_tokens": 1068,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00129859,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 1.808297417126596,
+      "llm_calls": 0,
+      "tool_calls": 12,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0006,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0009,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0012,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0759,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1398,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.7497,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.35s | input=118 | cost=$0.00001534"
+    },
+    {
+      "elapsed_s": 0.7513,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.7522,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 2.8006,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.05s | in=6590 out=123 total=6713 | cost=$0.000137"
+    },
+    {
+      "elapsed_s": 2.803,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 2.8053,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Ноутбук Basic 15', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.808,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'монітор Office 27', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.8101,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'док-станція Dock 65', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.1212,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.313s | {\"candidates\": [{\"product_id\": 201, \"name\": \"DemoTech Office 27\", \"model\": \"Office 27\", \"score\": 0.6923076923076923}, {\"product_id\": 203, \"name\": \"DemoTech Office 24\", \"model\": \"Office 24\", \"score\": 0.6153846153846154}, {\"product_id\": 106, \"name\": \"DemoTech Office 15\", \"model\": \"Office 15\", \"score\": 0.5384615384615384}], \"method\": \"string similarity; confirm amb"
+    },
+    {
+      "elapsed_s": 3.1264,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.321s | {\"candidates\": [{\"product_id\": 103, \"name\": \"DemoTech Basic 15\", \"model\": \"Basic 15\", \"score\": 0.6666666666666666}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 3.1324,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.322s | {\"candidates\": [{\"product_id\": 301, \"name\": \"DemoTech Dock 65\", \"model\": \"Dock 65\", \"score\": 0.5384615384615384}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 3.1346,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.1355,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 9.1945,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "6.06s | in=7127 out=534 total=7661 | cost=$0.000400"
+    },
+    {
+      "elapsed_s": 9.1983,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 9.2022,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 103, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 9.2107,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 201, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 9.214,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "check_device_compatibility {'product_ids': [103, 301, 201], 'requirements': 'Повна схема: ноутбук DemoTech Basic 15 підключений до монітора DemoTech Office 27 через док-станцію DemoTech Dock 65; режим монітора 2560×1440 при 75 Гц; заряджання ноутбука від док-станції потужністю 65 W.'}"
+    },
+    {
+      "elapsed_s": 9.2153,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 301, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 9.2163,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 103, 'query_text': 'video USB-C power delivery display', 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 9.2173,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 201, 'query_text': 'resolution refresh rate inputs', 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 9.2182,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "check_power_delivery_support {'source_product_id': 301, 'target_product_id': 103, 'required_power_w': 65, 'cable_product_id': None}"
+    },
+    {
+      "elapsed_s": 9.2192,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "check_display_mode_support {'product_ids': [103, 301, 201], 'resolution': '2560x1440', 'refresh_rate_hz': 75}"
+    },
+    {
+      "elapsed_s": 9.2201,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 301, 'query_text': 'display resolution refresh rate power delivery', 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 9.6803,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.478s | {\"product\": {\"id\": 103, \"category_id\": 1, \"name\": \"DemoTech Basic 15\", \"manufacturer\": \"DemoTech\", \"model\": \"Basic 15\", \"ram_gb\": 8, \"storage_gb\": 256, \"diagonal_inches\": 15.6, \"resolution\": \"1920x1080\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\"}, \"ports\": [{\"product_id\": 103, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": "
+    },
+    {
+      "elapsed_s": 9.7043,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.484s | {\"documents\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 9.7086,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.498s | {\"product\": {\"id\": 201, \"category_id\": 2, \"name\": \"DemoTech Office 27\", \"manufacturer\": \"DemoTech\", \"model\": \"Office 27\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": 27.0, \"resolution\": \"2560x1440\", \"refresh_rate_hz\": 75.0, \"specs\": {}, \"ports\": [{\"product_id\": 201, \"name\": \"DisplayPort\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 201, \"na"
+    },
+    {
+      "elapsed_s": 9.7136,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.496s | {\"documents\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 9.7154,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.498s | {\"product\": {\"id\": 301, \"category_id\": 3, \"name\": \"DemoTech Dock 65\", \"manufacturer\": \"DemoTech\", \"model\": \"Dock 65\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {}, \"ports\": [{\"product_id\": 301, \"name\": \"DisplayPort\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 301, \"name\": \"USB-C"
+    },
+    {
+      "elapsed_s": 9.7167,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.497s | {\"documents\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 9.8837,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "check_power_delivery_support | 0.665s | {\"supported\": false, \"port_power_supported\": false, \"source_output_w\": 65, \"target_input_w\": 0, \"cable_w\": null, \"cable_verified\": false, \"required_power_w\": 65.0, \"evidence\": [{\"section_id\": 31, \"document_id\": 3, \"heading\": \"Обмеження USB-C\", \"title\": \"Basic 15 — документація\", \"source_url\": \"https://docs.example.invalid/demo/3\", \"source_version\": \"v1\", \"up"
+    },
+    {
+      "elapsed_s": 10.6722,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "check_display_mode_support | 1.453s | {\"compatible\": false, \"limitations\": [{\"product_id\": 103, \"condition\": \"USB-C DisplayPort Alt Mode\"}], \"unverified\": [], \"parsed_requirements\": {\"resolution\": \"2560x1440\", \"refresh_rate_hz\": 75.0}, \"evidence\": [{\"section_id\": 31, \"document_id\": 3, \"heading\": \"Обмеження USB-C\", \"title\": \"Basic 15 — документація\", \"source_url\": \"https://docs.example.invalid/demo"
+    },
+    {
+      "elapsed_s": 10.6737,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "check_device_compatibility | 1.460s | {\"compatible\": false, \"limitations\": [{\"product_id\": 103, \"condition\": \"USB-C DisplayPort Alt Mode\"}, {\"product_id\": 103, \"condition\": \"USB-C charging unsupported\"}], \"unverified\": [], \"parsed_requirements\": {\"resolution\": \"2560x1440\", \"refresh_rate_hz\": 75.0, \"power_w\": 65.0}, \"evidence\": [{\"section_id\": 31, \"document_id\": 3, \"heading\": \"Обмеження USB-C\", \"ti"
+    },
+    {
+      "elapsed_s": 10.6759,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 10.6774,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 17.473,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "6.80s | in=11003 out=411 total=11414 | cost=$0.000762"
+    },
+    {
+      "elapsed_s": 17.4786,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 17.4834,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 17.4834,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 24838,
+  "total_api_tokens": 25906
+}

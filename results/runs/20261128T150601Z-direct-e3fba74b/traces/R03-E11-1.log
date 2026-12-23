@@ -1,0 +1,45 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.49s] LLM OK   2.36s | in=6564 out=77 total=6641 | cost=$0.000104
+[   2.49s] STAGE    tools
+[   2.49s] TOOL     resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}
+[   2.81s] TOOL OK  resolve_product_identity | 0.318s | {"candidates": [{"product_id": 402, "name": "DemoTech USB-C Cable", "model": "USB-C Cable", "score": 1.0}, {"product_id": 403, "name": "DemoTech USB-C Video 65 Cable", "model": "USB-C Video 65 Cable", "score": 0.7096774193548387}, {"product_id": 404, "name": "DemoTech USB-C Video 100 Cable", "model": "USB-C Video 100 Cable", "score": 0.6875}, {"product_id": 401,
+[   2.81s] STAGE    execute
+[   2.82s] LLM      gpt-6-luna
+[   6.46s] LLM OK   3.64s | in=6869 out=219 total=7088 | cost=$0.000214
+[   6.46s] STAGE    tools
+[   6.46s] TOOL     get_product_spec_sheet {'product_id': 402, 'language': 'uk'}
+[   6.46s] TOOL     get_product_port_details {'product_id': 402, 'port_type': 'USB-C'}
+[   6.46s] TOOL     search_manufacturer_documents {'product_id': 402, 'query_text': None, 'limit': 20, 'offset': 0}
+[   6.46s] TOOL     list_product_documents {'product_id': 402, 'limit': 20, 'offset': 0}
+[   6.49s] TOOL OK  list_product_documents | 0.024s | []
+[   6.77s] TOOL OK  get_product_port_details | 0.311s | {"product_id": 402, "ports": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.77s] TOOL OK  search_manufacturer_documents | 0.312s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.93s] TOOL OK  get_product_spec_sheet | 0.470s | {"product": {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}, "documents": [], "language": "uk", "requested_language": "uk", "translated": false, "simulatio
+[   6.93s] STAGE    execute
+[   6.93s] LLM      gpt-6-luna
+[  11.72s] LLM OK   4.79s | in=7398 out=415 total=7813 | cost=$0.000343
+[  11.72s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 11.72s | LLM: 3 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=20831 | output=711 | total=21542
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 21542
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=19988 | reasoning output=369
+Cache writes: 834 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000661 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     10.80     3      0    20831      711        0     $0.000661
+tools                        0.79     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

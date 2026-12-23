@@ -1,0 +1,54 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.59s] EMBED    text-embedding-3-large | 0.26s | input=91 | cost=$0.00001183
+[   0.59s] STAGE    execute
+[   0.60s] LLM      gpt-6-luna
+[   2.63s] LLM OK   2.03s | in=6577 out=113 total=6690 | cost=$0.000123
+[   2.63s] STAGE    tools
+[   2.64s] TOOL     resolve_product_identity {'product_name': 'Game 27', 'category_id': None}
+[   2.64s] TOOL     resolve_product_identity {'product_name': 'Pro 16', 'category_id': None}
+[   2.64s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   2.97s] TOOL OK  resolve_product_identity | 0.328s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 1.0}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5333333333333333}, {"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.46153846153846156}, {"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65"
+[   2.97s] TOOL OK  resolve_product_identity | 0.336s | {"candidates": [{"product_id": 202, "name": "DemoTech Game 27", "model": "Game 27", "score": 1.0}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5}, {"product_id": 204, "name": "DemoTech Creator 27", "model": "Creator 27", "score": 0.47058823529411764}], "method": "string similarity; confirm ambiguous candidates", "simulation
+[   2.98s] TOOL OK  resolve_product_identity | 0.331s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   2.98s] STAGE    execute
+[   2.98s] LLM      gpt-6-luna
+[   7.21s] LLM OK   4.23s | in=7340 out=319 total=7659 | cost=$0.000321
+[   7.22s] STAGE    tools
+[   7.22s] TOOL     check_display_mode_support {'product_ids': [102, 301, 202], 'resolution': '2560×1440', 'refresh_rate_hz': 165}
+[   7.23s] TOOL     search_documentation {'query_text': '2560×1440 165 Hz', 'product_ids': [102, 301, 202], 'limit': 50, 'offset': 0, 'include_content': True}
+[   7.23s] TOOL     get_product_port_details {'product_id': 301, 'port_type': None}
+[   7.23s] TOOL     get_product_port_details {'product_id': 202, 'port_type': None}
+[   7.23s] TOOL     get_product_port_details {'product_id': 102, 'port_type': None}
+[   7.25s] TOOL OK  search_documentation | 0.025s | [{"section_id": 51, "document_id": 5, "heading": "Режими DisplayPort", "title": "Монітори та DP Cable — документація", "source_url": "https://docs.example.invalid/demo/5", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Office 27 підтримує [2560x1440] 75 [Hz] через DisplayPort. Game 27 підтримує [2560x1440] [165] [Hz], а також 75 [Hz]. DP Cable підтр
+[   7.55s] TOOL OK  get_product_port_details | 0.315s | {"product_id": 102, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 102, "name": "USB-C", "count": 1, "specs": {"protocol": "Thunderbolt 4", "displayport_alt_mode": true, "power_delivery_input_w": 100}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0
+[   7.55s] TOOL OK  get_product_port_details | 0.325s | {"product_id": 301, "ports": [{"product_id": 301, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 301, "name": "USB-C upstream", "count": 1, "specs": {"power_delivery_output_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data
+[   7.56s] TOOL OK  get_product_port_details | 0.326s | {"product_id": 202, "ports": [{"product_id": 202, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 202, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLit
+[   8.64s] TOOL OK  check_display_mode_support | 1.422s | {"compatible": false, "limitations": [{"product_id": 301, "condition": "documented display modes", "modes": [["2560x1440", 75.0]]}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "ht
+[   8.65s] STAGE    execute
+[   8.66s] LLM      gpt-6-luna
+[  12.96s] LLM OK   4.30s | in=10387 out=319 total=10706 | cost=$0.000614
+[  12.97s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 12.97s | LLM: 3 | Tools: 8
+Запитані моделлю tool calls: 8
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=24304 | output=751 | total=25055
+Embeddings: calls=1 | input=91 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 25146
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "89a7f50929663453266059b5f0b110d2b69c91be659691b7c94fce7652d0644c", "scope": "20261128T155120Z-cache-4967d72c:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compatibility", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=20485 | reasoning output=251
+Cache writes: 3810 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001069 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.46     0      0        0        0       91     $0.000012
+execute                     10.59     3      0    24304      751        0     $0.001058
+tools                        1.78     0      8        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

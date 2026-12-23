@@ -1,0 +1,551 @@
+{
+  "mode": "direct",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 4,
+  "llm_errors": 0,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "tool_call_requests": 3,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.0182,
+      "usage": {
+        "input_tokens": 6558,
+        "output_tokens": 58,
+        "total_tokens": 6616,
+        "input_token_details": {
+          "cache_creation": 47,
+          "cache_read": 6508
+        },
+        "output_token_details": {
+          "reasoning": 29
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.508e-05,
+        "cache_write_usd": 5.875e-06,
+        "output_usd": 2.9e-05,
+        "total_usd": 0.000100255
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.9691,
+      "usage": {
+        "input_tokens": 6801,
+        "output_tokens": 73,
+        "total_tokens": 6874,
+        "input_token_details": {
+          "cache_creation": 243,
+          "cache_read": 6555
+        },
+        "output_token_details": {
+          "reasoning": 36
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.555e-05,
+        "cache_write_usd": 3.0375e-05,
+        "output_usd": 3.65e-05,
+        "total_usd": 0.000132725
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.4748,
+      "usage": {
+        "input_tokens": 6991,
+        "output_tokens": 59,
+        "total_tokens": 7050,
+        "input_token_details": {
+          "cache_creation": 190,
+          "cache_read": 6798
+        },
+        "output_token_details": {
+          "reasoning": 18
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.798e-05,
+        "cache_write_usd": 2.375e-05,
+        "output_usd": 2.95e-05,
+        "total_usd": 0.00012153
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.125,
+      "usage": {
+        "input_tokens": 7259,
+        "output_tokens": 227,
+        "total_tokens": 7486,
+        "input_token_details": {
+          "cache_creation": 268,
+          "cache_read": 6988
+        },
+        "output_token_details": {
+          "reasoning": 66
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.988e-05,
+        "cache_write_usd": 3.35e-05,
+        "output_usd": 0.0001135,
+        "total_usd": 0.00021718
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Basic 15",
+        "category_id": null
+      },
+      "tool_call_id": "call_5c03fadb7fc94d7487c4ce810f537409",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 103,
+            "name": "DemoTech Basic 15",
+            "model": "Basic 15",
+            "score": 1.0
+          },
+          {
+            "product_id": 106,
+            "name": "DemoTech Office 15",
+            "model": "Office 15",
+            "score": 0.5882352941176471
+          },
+          {
+            "product_id": 105,
+            "name": "DemoTech Studio 16",
+            "model": "Studio 16",
+            "score": 0.47058823529411764
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3118,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 103,
+        "query_text": "USB-C",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_NRN9MWehdKbYvpfk60aUihxD",
+      "output": {
+        "documents": [
+          {
+            "id": 3,
+            "title": "Basic 15 — документація",
+            "source_url": "https://docs.example.invalid/demo/3",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4755,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "USB-C",
+        "product_id": 103,
+        "document_id": 3,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_zRVpdMLPHZdWH3l1UfDGOZnm",
+      "output": {
+        "sections": [
+          {
+            "section_id": 31,
+            "document_id": 3,
+            "heading": "Обмеження USB-C",
+            "title": "Basic 15 — документація",
+            "source_url": "https://docs.example.invalid/demo/3",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "[USB]-[C] Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній монітор можна підключити безпосередньо через HDMI, але режим слід перевірити окремо."
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3176,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Basic 15",
+        "category_id": null
+      },
+      "tool_call_id": "call_5c03fadb7fc94d7487c4ce810f537409",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 103,
+        "query_text": "USB-C",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_NRN9MWehdKbYvpfk60aUihxD",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_document_sections",
+      "arguments": {
+        "query_text": "USB-C",
+        "product_id": 103,
+        "document_id": 3,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_zRVpdMLPHZdWH3l1UfDGOZnm",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Знайдено документацію DemoTech Basic 15 (product_id 103), документ ID 3, версія v1. Розділ «Обмеження USB-C», ID 31: USB-C передає лише дані — не підтримує DisplayPort Alt Mode (відеовихід) і заряджання Power Delivery. Зокрема, відеовихід через Dock 65 не працює. Нічого не купував.",
+        "data": {
+          "product_id": 103,
+          "document_id": 3,
+          "source_version": "v1",
+          "section_id": 31,
+          "unsupported": [
+            "DisplayPort Alt Mode / відеовихід",
+            "USB Power Delivery / заряджання"
+          ]
+        }
+      },
+      "tool_call_id": "call_i9bd4oP2NonEvYyXpHkhxKNh",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 27609,
+  "output_tokens": 417,
+  "total_tokens": 28026,
+  "cached_input_tokens": 26849,
+  "reasoning_output_tokens": 149,
+  "cache_write_input_tokens": 748,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 0,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 0,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [],
+  "cache": {
+    "status": "disabled",
+    "stored": false
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00057169,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "execute": {
+      "duration_s": 11.606165875215083,
+      "llm_calls": 4,
+      "tool_calls": 0,
+      "input_tokens": 27609,
+      "output_tokens": 417,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00057169,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 1.1200718334876,
+      "llm_calls": 0,
+      "tool_calls": 3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "direct",
+      "kind": "START",
+      "message": "direct | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0007,
+      "stage": "direct",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0011,
+      "stage": "direct",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "direct",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0749,
+      "stage": "direct",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1285,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.1295,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 2.1477,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.02s | in=6558 out=58 total=6616 | cost=$0.000100"
+    },
+    {
+      "elapsed_s": 2.1503,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 2.153,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Basic 15', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.4648,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.312s | {\"candidates\": [{\"product_id\": 103, \"name\": \"DemoTech Basic 15\", \"model\": \"Basic 15\", \"score\": 1.0}, {\"product_id\": 106, \"name\": \"DemoTech Office 15\", \"model\": \"Office 15\", \"score\": 0.5882352941176471}, {\"product_id\": 105, \"name\": \"DemoTech Studio 16\", \"model\": \"Studio 16\", \"score\": 0.47058823529411764}], \"method\": \"string similarity; confirm ambiguous candidate"
+    },
+    {
+      "elapsed_s": 2.4665,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 2.4676,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 5.4367,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.97s | in=6801 out=73 total=6874 | cost=$0.000133"
+    },
+    {
+      "elapsed_s": 5.4397,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 5.4416,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 103, 'query_text': 'USB-C', 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 5.9171,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.476s | {\"documents\": [{\"id\": 3, \"title\": \"Basic 15 — документація\", \"source_url\": \"https://docs.example.invalid/demo/3\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\"}], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 5.9185,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 5.9193,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 8.3941,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.47s | in=6991 out=59 total=7050 | cost=$0.000122"
+    },
+    {
+      "elapsed_s": 8.3997,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 8.4029,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_document_sections {'query_text': 'USB-C', 'product_id': 103, 'document_id': 3, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 8.7207,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_document_sections | 0.318s | {\"sections\": [{\"section_id\": 31, \"document_id\": 3, \"heading\": \"Обмеження USB-C\", \"title\": \"Basic 15 — документація\", \"source_url\": \"https://docs.example.invalid/demo/3\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\", \"excerpt\": \"[USB]-[C] Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 "
+    },
+    {
+      "elapsed_s": 8.7279,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 8.7324,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 12.8574,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.13s | in=7259 out=227 total=7486 | cost=$0.000217"
+    },
+    {
+      "elapsed_s": 12.8631,
+      "stage": "direct",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 12.8665,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 12.8665,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 27609,
+  "total_api_tokens": 28026
+}

@@ -1,0 +1,64 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.73s] EMBED    text-embedding-3-large | 0.41s | input=90 | cost=$0.00001170
+[   0.73s] PLAN     1. Знайти монітори за технічними вимогами
+[   0.73s] PLAN TOOL search_products: Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id.
+[   0.73s] PLAN     2. Обрати найдешевшу придатну пропозицію
+[   0.73s] PLAN TOOL search_offers: Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію.
+[   0.73s] PLAN     3. За потреби перевірити загальну вартість
+[   0.73s] PLAN TOOL check_budget: Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора.
+[   0.73s] PLAN     4. Завершити задачу підтвердженим висновком
+[   0.73s] PLAN TOOL submit_result: Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій.
+[   0.73s] STAGE    execute
+[   0.73s] LLM      gpt-6-luna
+[   3.05s] LLM OK   2.32s | in=6871 out=138 total=7009 | cost=$0.000138
+[   3.05s] STAGE    tools
+[   3.06s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '2560×1440', 'min_refresh_rate_hz': 165, 'limit': 50, 'offset': 0}
+[   3.09s] TOOL OK  search_products | 0.029s | []
+[   3.09s] STAGE    execute
+[   3.10s] LLM      gpt-6-luna
+[   6.82s] LLM OK   3.72s | in=7011 out=113 total=7124 | cost=$0.000139
+[   6.83s] STAGE    tools
+[   6.83s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': None, 'min_refresh_rate_hz': 165, 'limit': 50, 'offset': 0}
+[   6.85s] TOOL OK  search_products | 0.026s | [{"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 165.0, "specs": {}}]
+[   6.86s] STAGE    execute
+[   6.86s] LLM      gpt-6-luna
+[   9.12s] LLM OK   2.26s | in=7226 out=65 total=7291 | cost=$0.000146
+[   9.13s] STAGE    tools
+[   9.13s] TOOL     search_offers {'product_ids': [202], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': 1600000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   9.17s] TOOL OK  search_offers | 0.033s | {"offers": [{"id": 2003, "product_id": 202, "supplier_id": 1, "price_minor": 1500000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "15 000,00 UAH"}]}
+[   9.17s] STAGE    execute
+[   9.18s] LLM      gpt-6-luna
+[  12.35s] LLM OK   3.17s | in=7399 out=147 total=7546 | cost=$0.000168
+[  12.35s] STAGE    tools
+[  12.36s] TOOL     get_offer_availability {'offer_id': 2003, 'quantity': 1}
+[  12.36s] TOOL     verify_offer_price {'offer_id': 2003, 'expected_price_minor': 1500000, 'currency': 'UAH'}
+[  12.68s] TOOL OK  get_offer_availability | 0.322s | {"offer_id": 2003, "stock": 4, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  12.69s] TOOL OK  verify_offer_price | 0.322s | {"offer": {"id": 2003, "product_id": 202, "supplier_id": 1, "price_minor": 1500000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "15 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  12.69s] STAGE    execute
+[  12.70s] LLM      gpt-6-luna
+[  16.66s] LLM OK   3.96s | in=7818 out=308 total=8126 | cost=$0.000281
+[  16.67s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 16.67s | LLM: 5 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=36325 | output=771 | total=37096
+Embeddings: calls=1 | input=90 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 37186
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "cheapest", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:5068f8b9-5f3b-52cf-aeb3-565f3e3e15e7", "similarity": 0.81713474, "plan_intent": "cheapest", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Знайти монітори за технічними вимогами", "tools": [{"name": "search_products", "note": "Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id."}]}, {"goal": "Обрати найдешевшу придатну пропозицію", "tools": [{"name": "search_offers", "note": "Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію."}]}, {"goal": "За потреби перевірити загальну вартість", "tools": [{"name": "check_budget", "note": "Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій."}]}]}}
+Із них: cached input=35223 | reasoning output=187
+Cache writes: 947 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000883 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.59     0      0        0        0       90     $0.000012
+execute                     15.47     5      0    36325      771        0     $0.000872
+tools                        0.45     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

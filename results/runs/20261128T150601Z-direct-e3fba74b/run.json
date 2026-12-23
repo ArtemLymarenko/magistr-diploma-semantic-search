@@ -1,0 +1,625 @@
+{
+  "protocol_version": 8,
+  "run_id": "20261128T150601Z-direct-e3fba74b",
+  "git": {
+    "commit": "3cc0c3645176a81deb5ac62c27871a2af4941491",
+    "dirty": true
+  },
+  "label": "D",
+  "mode": "direct",
+  "scenario": "prewarmed",
+  "db": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3",
+  "query_file": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/questions.json",
+  "warmup_policy": "fixed_plans",
+  "seed_file": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/plans.json",
+  "seeds_sha256": "22630347dbfbab596194c92a19aa78472385ca39bf35d3408a990b0a7c085c0f",
+  "seed_count": 15,
+  "seed_cache_fingerprints": {},
+  "seed_entries": {},
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "latency_metric": "workflow_without_gliner_initialization",
+  "measurement_scope": "evaluation_only",
+  "db_sha256": "ff7eca01c6b1edc48073eda8f58c87bbe528a33bf845ecf565ff1a5fc08871fa",
+  "questions_sha256": "04c2b76cc8ee92715864ae018b1bd3eb026dc4c321d9ebb5fcf1857dbab6301e",
+  "repeat": 3,
+  "seed": 1,
+  "shuffle": true,
+  "model": "gpt-6-luna",
+  "execution_policy": "ready_plans_or_direct",
+  "execution_runtime": "persistent_worker",
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "plan_format": "step_tool_hints_v1",
+  "llm_prompt_cache_policy": "default",
+  "max_steps": 100,
+  "timeout": 300,
+  "pricing_overrides": {
+    "cost_embedding_per_million": null,
+    "cost_input_per_million": null,
+    "cost_cached_input_per_million": null,
+    "cost_output_per_million": null,
+    "cost_cache_write_per_million": null,
+    "model_rates": {}
+  },
+  "cache_settings": null,
+  "orders": [
+    {
+      "repeat": 1,
+      "seed": 1,
+      "cache_scope": null,
+      "questions": [
+        {
+          "phase": "evaluation",
+          "query_id": "E15-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-1"
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "seed": 2,
+      "cache_scope": null,
+      "questions": [
+        {
+          "phase": "evaluation",
+          "query_id": "E14-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-3"
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "seed": 3,
+      "cache_scope": null,
+      "questions": [
+        {
+          "phase": "evaluation",
+          "query_id": "E3-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E2-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E9-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E5-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E10-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E6-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E14-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E8-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E3-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E15-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E4-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E7-2"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E12-3"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E11-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E13-1"
+        },
+        {
+          "phase": "evaluation",
+          "query_id": "E1-3"
+        }
+      ]
+    }
+  ]
+}

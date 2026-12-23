@@ -1,0 +1,61 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.16s] STAGE    execute
+[   0.17s] LLM      gpt-6-luna
+[   2.11s] LLM OK   1.94s | in=6589 out=128 total=6717 | cost=$0.000139
+[   2.11s] STAGE    tools
+[   2.12s] TOOL     resolve_product_identity {'product_name': 'ноутбук Pro 16', 'category_id': None}
+[   2.12s] TOOL     resolve_product_identity {'product_name': 'док-станція Dock 100', 'category_id': None}
+[   2.12s] TOOL     resolve_product_identity {'product_name': 'монітор Game 27', 'category_id': None}
+[   2.44s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 202, "name": "DemoTech Game 27", "model": "Game 27", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.45s] TOOL OK  resolve_product_identity | 0.332s | {"candidates": [{"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5714285714285714}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.45s] TOOL OK  resolve_product_identity | 0.335s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.6}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.45s] STAGE    execute
+[   2.46s] LLM      gpt-6-luna
+[   8.06s] LLM OK   5.60s | in=7050 out=484 total=7534 | cost=$0.000366
+[   8.07s] STAGE    tools
+[   8.07s] TOOL     check_device_compatibility {'product_ids': [102, 302, 202], 'requirements': 'Схема: ноутбук DemoTech Pro 16, док-станція DemoTech Dock 100, монітор DemoTech Game 27. Потрібно 2560×1440 на 165 Гц і штатне заряджання ноутбука 100 W. Перевірте підтримку та обмеження за документацією.'}
+[   8.07s] TOOL     check_display_mode_support {'product_ids': [102, 302, 202], 'resolution': '2560×1440', 'refresh_rate_hz': 165}
+[   8.08s] TOOL     find_compatible_cables {'source_product_id': 102, 'target_product_id': 302, 'video_required': True, 'required_power_w': None, 'limit': 10}
+[   8.08s] TOOL     find_compatible_cables {'source_product_id': 302, 'target_product_id': 102, 'video_required': False, 'required_power_w': 100, 'limit': 10}
+[   8.08s] TOOL     check_power_delivery_support {'source_product_id': 302, 'target_product_id': 102, 'required_power_w': 100, 'cable_product_id': None}
+[   8.08s] TOOL     compare_product_specs {'product_ids': [102, 302, 202], 'include_ports': True}
+[   8.08s] TOOL     find_compatible_cables {'source_product_id': 302, 'target_product_id': 202, 'video_required': True, 'required_power_w': None, 'limit': 10}
+[   8.73s] TOOL OK  check_power_delivery_support | 0.649s | {"supported": null, "port_power_supported": true, "source_output_w": 100, "target_input_w": 100, "cable_w": null, "cable_verified": false, "required_power_w": 100.0, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "https://docs.example.invalid/demo/2", "source_version": "v1", "
+[   8.74s] TOOL OK  compare_product_specs | 0.657s | {"products": [{"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 
+[   8.91s] TOOL OK  find_compatible_cables | 0.824s | {"cables": [{"product": {"id": 401, "category_id": 4, "name": "DemoTech DP Cable", "manufacturer": "DemoTech", "model": "DP Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 2, "standard": "DisplayPort 1.4"}}, "evidence": [{"section_id": 51, "documen
+[   8.91s] TOOL OK  find_compatible_cables | 0.834s | {"cables": [{"product": {"id": 404, "category_id": 4, "name": "DemoTech USB-C Video 100 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 100 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 2, "video_supported": true, "power_delivery_w": 10
+[   9.54s] TOOL OK  check_display_mode_support | 1.467s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "https://docs.example.invalid/demo/2", "source_version": "v1", "updated_at": "2026-10-05", "exce
+[   9.55s] TOOL OK  check_device_compatibility | 1.482s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0, "power_w": 100.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "https://docs.example.invalid/demo/2", "source_version": "v1", "updated_at": "
+[   9.56s] TOOL OK  find_compatible_cables | 1.476s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[   9.56s] STAGE    execute
+[   9.57s] LLM      gpt-6-luna
+[  13.58s] LLM OK   4.01s | in=13162 out=152 total=13314 | cost=$0.000911
+[  13.58s] STAGE    tools
+[  13.59s] TOOL     check_power_delivery_support {'source_product_id': 302, 'target_product_id': 102, 'required_power_w': 100, 'cable_product_id': 404}
+[  14.39s] TOOL OK  check_power_delivery_support | 0.803s | {"supported": true, "port_power_supported": true, "source_output_w": 100, "target_input_w": 100, "cable_w": 100, "cable_verified": true, "required_power_w": 100.0, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "https://docs.example.invalid/demo/2", "source_version": "v1", "up
+[  14.40s] STAGE    execute
+[  14.41s] LLM      gpt-6-luna
+[  19.31s] LLM OK   4.90s | in=14168 out=414 total=14582 | cost=$0.000465
+[  19.31s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 19.32s | LLM: 4 | Tools: 11
+Запитані моделлю tool calls: 11
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=40969 | output=1178 | total=42147
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 42147
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=33300 | reasoning output=317
+Cache writes: 7657 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001880 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     16.48     4      0    40969     1178        0     $0.001880
+tools                        2.65     0     11        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

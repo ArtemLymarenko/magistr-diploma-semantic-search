@@ -1,0 +1,295 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "needs_clarification",
+  "llm_calls": 1,
+  "llm_errors": 0,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "tool_call_requests": 0,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.0334,
+      "usage": {
+        "input_tokens": 6640,
+        "output_tokens": 191,
+        "total_tokens": 6831,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6637
+        },
+        "output_token_details": {
+          "reasoning": 48
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.637e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 9.55e-05,
+        "total_usd": 0.00016217
+      }
+    }
+  ],
+  "tool_runs": [],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [
+    {
+      "plan": {
+        "steps": [
+          {
+            "goal": "Уточнити відсутні потреби без вибору моделі",
+            "tools": [
+              {
+                "name": "submit_result",
+                "note": "Поверни needs_clarification із короткими питаннями про бюджет і валюту, задачі, пам’ять, портативність, підключення та доставку; пошук товарів не потрібен."
+              }
+            ]
+          }
+        ]
+      },
+      "replanned": false,
+      "candidate_id": "semantic_cache_plans_8f8d7635dd0c_3072:95306168-64a5-5718-a6f0-bb8ac6737b1e"
+    }
+  ],
+  "tool_requests": [
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "needs_clarification",
+        "answer": "Перш ніж радити моделі, уточніть, будь ласка: який бюджет і валюта? Для яких робочих задач потрібен ноутбук? Який мінімум оперативної пам’яті та накопичувача бажаний? Наскільки важливі мала вага й автономність? Які підключення потрібні (наприклад, USB‑C/док-станція, HDMI, зовнішні монітори)? Куди потрібно доставити й який максимальний строк доставки прийнятний?",
+        "data": {}
+      },
+      "tool_call_id": "call_275f1972c4e340cabe354f6fc70e8158",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 6640,
+  "output_tokens": 191,
+  "total_tokens": 6831,
+  "cached_input_tokens": 6637,
+  "reasoning_output_tokens": 48,
+  "cache_write_input_tokens": 0,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 56,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.2735,
+      "input_tokens": 56,
+      "estimated_cost_usd": 7.28e-06,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "hit",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "a3ba7cce6beecf149e50443431b49890c2159e1df975a4c5e519f9cbfa8fd790",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-3",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "clarify",
+    "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:95306168-64a5-5718-a6f0-bb8ac6737b1e",
+    "similarity": 0.8245385,
+    "plan_intent": "clarify",
+    "selection_reason": "план відібрано Go-сервісом",
+    "accepted_plan": {
+      "steps": [
+        {
+          "goal": "Уточнити відсутні потреби без вибору моделі",
+          "tools": [
+            {
+              "name": "submit_result",
+              "note": "Поверни needs_clarification із короткими питаннями про бюджет і валюту, задачі, пам’ять, портативність, підключення та доставку; пошук товарів не потрібен."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00016945,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.4598312918096781,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 56,
+      "estimated_cost_usd": 7.28e-06,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 3.0387977501377463,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "input_tokens": 6640,
+      "output_tokens": 191,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00016217,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0009,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0021,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0685,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1288,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.5869,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.27s | input=56 | cost=$0.00000728"
+    },
+    {
+      "elapsed_s": 0.5897,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "1. Уточнити відсутні потреби без вибору моделі"
+    },
+    {
+      "elapsed_s": 0.5903,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "submit_result: Поверни needs_clarification із короткими питаннями про бюджет і валюту, задачі, пам’ять, портативність, підключення та доставку; пошук товарів не потрібен."
+    },
+    {
+      "elapsed_s": 0.5915,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.5936,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.6269,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.03s | in=6640 out=191 total=6831 | cost=$0.000162"
+    },
+    {
+      "elapsed_s": 3.6322,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "needs_clarification: Перш ніж радити моделі, уточніть, будь ласка: який бюджет і валюта? Для яких робочих задач потрібен ноутбук? Який мінімум оперативної пам’яті та накопичувача бажаний? Наскільки важливі мала вага й автономність? Які підключення потрібні (наприклад, USB‑C/док-станція, HDMI, зовнішні монітори)? Куди потрібно доставити й який максимальний строк доставки прийнятний?"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 3.6382,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 3.6382,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 6696,
+  "total_api_tokens": 6887
+}

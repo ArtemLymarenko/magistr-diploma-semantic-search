@@ -1,0 +1,29 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.59s] EMBED    text-embedding-3-large | 0.27s | input=77 | cost=$0.00001001
+[   0.59s] STAGE    execute
+[   0.59s] LLM      gpt-6-luna
+[   4.40s] LLM OK   3.81s | in=6570 out=350 total=6920 | cost=$0.000241
+[   4.41s] RESULT   needs_clarification: Щоб точно визначити, який варіант вигідніший і на скільки, потрібен курс USD/UAH (грн за 1 долар). Точка рівності — 40 грн/$: за курсом нижче 40 вигідніший варіант за $850, вище 40 — за 34 000 грн; різниця дорівнює |34 000 − 850 × курс| грн. Який курс використати?
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 4.42s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6570 | output=350 | total=6920
+Embeddings: calls=1 | input=77 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 6997
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "currency_compare", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=6567 | reasoning output=197
+Cache writes: 0 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000251 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.45     0      0        0        0       77     $0.000010
+execute                      3.82     1      0     6570      350        0     $0.000241
+─────────────────────────────────────────────────────────────

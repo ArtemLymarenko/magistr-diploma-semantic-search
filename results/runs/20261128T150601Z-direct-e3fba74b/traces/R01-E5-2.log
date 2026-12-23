@@ -1,0 +1,63 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.66s] LLM OK   2.53s | in=6573 out=162 total=6735 | cost=$0.000154
+[   2.66s] STAGE    tools
+[   2.67s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '3840×2160', 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 0}
+[   2.70s] TOOL OK  search_products | 0.033s | []
+[   2.71s] STAGE    execute
+[   2.71s] LLM      gpt-6-luna
+[   5.19s] LLM OK   2.47s | in=6737 out=107 total=6844 | cost=$0.000136
+[   5.19s] STAGE    tools
+[   5.19s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': None, 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 0}
+[   5.23s] TOOL OK  search_products | 0.036s | [{"id": 201, "category_id": 2, "name": "DemoTech Office 27", "manufacturer": "DemoTech", "model": "Office 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 75.0, "specs": {}}, {"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb":
+[   5.23s] STAGE    execute
+[   5.24s] LLM      gpt-6-luna
+[   8.83s] LLM OK   3.60s | in=7124 out=203 total=7327 | cost=$0.000236
+[   8.84s] STAGE    tools
+[   8.84s] TOOL     search_supplier_offers {'product_id': 204, 'currency': 'UAH', 'max_price_minor': 1300000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   8.84s] TOOL     list_product_documents {'product_id': 204, 'limit': 50, 'offset': 0}
+[   8.88s] TOOL OK  list_product_documents | 0.031s | [{"id": 8, "title": "Dock 100 — документація", "source_url": "https://docs.example.invalid/demo/8", "source_version": "v1", "updated_at": "2026-10-05"}, {"id": 9, "title": "Нові монітори — документація", "source_url": "https://docs.example.invalid/demo/9", "source_version": "v1", "updated_at": "2026-10-05"}]
+[   9.32s] TOOL OK  search_supplier_offers | 0.482s | {"offers": [{"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "externa
+[   9.33s] STAGE    execute
+[   9.34s] LLM      gpt-6-luna
+[  13.09s] LLM OK   3.75s | in=7601 out=216 total=7817 | cost=$0.000239
+[  13.09s] STAGE    tools
+[  13.10s] TOOL     get_offer_availability {'offer_id': 2005, 'quantity': 1}
+[  13.10s] TOOL     verify_offer_price {'offer_id': 2005, 'expected_price_minor': 1250000, 'currency': 'UAH'}
+[  13.10s] TOOL     search_documentation {'query_text': None, 'product_ids': [204], 'limit': 50, 'offset': 0, 'include_content': True}
+[  13.13s] TOOL OK  search_documentation | 0.029s | [{"section_id": 81, "document_id": 8, "heading": "Відео та 100 W", "title": "Dock 100 — документація", "source_url": "https://docs.example.invalid/demo/8", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Dock 100 вимагає DisplayPort Alt Mode і відеокабель USB-C; подає до 100 W. Pro 16 і Studio 16 підтримуються для штатного заряджання під навантаження
+[  13.41s] TOOL OK  verify_offer_price | 0.310s | {"offer": {"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  13.42s] TOOL OK  get_offer_availability | 0.321s | {"offer_id": 2005, "stock": 4, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  13.43s] STAGE    execute
+[  13.44s] LLM      gpt-6-luna
+[  16.74s] LLM OK   3.31s | in=8577 out=195 total=8772 | cost=$0.000296
+[  16.75s] STAGE    tools
+[  16.76s] TOOL     check_budget {'items': [{'offer_id': 2005, 'quantity': 1}], 'budget_minor': 1300000, 'currency': 'UAH', 'max_delivery_days': 3}
+[  16.79s] TOOL OK  check_budget | 0.031s | {"order": {"lines": [{"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH", "quantity": 1, "subtotal_minor": 1250000, "subtotal_display": "12 500,00 UAH", "stock_ok": true, "delivery_ok": true}
+[  16.79s] STAGE    execute
+[  16.79s] LLM      gpt-6-luna
+[  20.76s] LLM OK   3.97s | in=9078 out=331 total=9409 | cost=$0.000314
+[  20.77s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 20.77s | LLM: 6 | Tools: 8
+Запитані моделлю tool calls: 8
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=45690 | output=1214 | total=46904
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 46904
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=42941 | reasoning output=524
+Cache writes: 2567 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001375 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     19.68     6      0    45690     1214        0     $0.001375
+tools                        0.95     0      8        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

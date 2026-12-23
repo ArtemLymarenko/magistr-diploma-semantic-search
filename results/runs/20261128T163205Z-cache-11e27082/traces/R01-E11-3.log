@@ -1,0 +1,64 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.66s] EMBED    text-embedding-3-large | 0.33s | input=129 | cost=$0.00001677
+[   0.66s] STAGE    execute
+[   0.66s] LLM      gpt-6-luna
+[   3.26s] LLM OK   2.59s | in=6590 out=159 total=6749 | cost=$0.000146
+[   3.26s] STAGE    tools
+[   3.27s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   3.27s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   3.58s] TOOL OK  resolve_product_identity | 0.317s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   3.59s] TOOL OK  resolve_product_identity | 0.320s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   3.59s] STAGE    execute
+[   3.60s] LLM      gpt-6-luna
+[   6.14s] LLM OK   2.55s | in=7183 out=110 total=7293 | cost=$0.000195
+[   6.15s] STAGE    tools
+[   6.15s] TOOL     find_compatible_cables {'source_product_id': 101, 'target_product_id': 301, 'video_required': True, 'required_power_w': 65, 'limit': 50}
+[   7.56s] TOOL OK  find_compatible_cables | 1.413s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[   7.57s] STAGE    execute
+[   7.57s] LLM      gpt-6-luna
+[  10.96s] LLM OK   3.39s | in=8150 out=113 total=8263 | cost=$0.000249
+[  10.96s] STAGE    tools
+[  10.97s] TOOL     search_supplier_offers {'product_id': 403, 'currency': 'UAH', 'max_price_minor': 100000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[  11.44s] TOOL OK  search_supplier_offers | 0.468s | {"offers": [{"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_ac
+[  11.44s] STAGE    execute
+[  11.44s] LLM      gpt-6-luna
+[  15.55s] LLM OK   4.11s | in=8418 out=300 total=8718 | cost=$0.000265
+[  15.56s] STAGE    tools
+[  15.56s] TOOL     verify_offer_price {'offer_id': 4003, 'expected_price_minor': 70000, 'currency': 'UAH'}
+[  15.57s] TOOL     get_offer_availability {'offer_id': 4003, 'quantity': 1}
+[  15.57s] TOOL     validate_order_budget {'items': [{'offer_id': 4003, 'quantity': 1}], 'budget_minor': 100000, 'currency': 'UAH', 'max_delivery_days': 3}
+[  15.88s] TOOL OK  validate_order_budget | 0.314s | {"order": {"lines": [{"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH", "quantity": 1, "subtotal_minor": 70000, "subtotal_display": "700,00 UAH", "stock_ok": true, "delivery_ok": true}
+[  15.90s] TOOL OK  get_offer_availability | 0.328s | {"offer_id": 4003, "stock": 20, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  15.90s] TOOL OK  verify_offer_price | 0.337s | {"offer": {"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  15.90s] STAGE    execute
+[  15.91s] LLM      gpt-6-luna
+[  20.92s] LLM OK   5.02s | in=9329 out=432 total=9761 | cost=$0.000414
+[  20.93s] EXECUTION RETRY infeasible: Підібрано найдешевшу підтверджену заміну, що відповідає вимогам: DemoTech USB-C Video 65 Cable (product_id 403). Документація підтверджує DisplayPort Alt Mode, USB Power Delivery 65 W і сумісність Work 14 (product_id 101) ↔ Dock 65 (product_id 301): джерело document_id 6, section_id 61, версія v1. Ціна підтверджена: 700,00 UAH за offer_id 4003 від постачальника 1; є 20 шт., доставка 2 
+[  20.93s] STAGE    execute
+[  20.94s] LLM      gpt-6-luna
+[  26.97s] LLM OK   6.04s | in=10164 out=539 total=10703 | cost=$0.000467
+[  26.98s] RESULT   infeasible: Підтверджена заміна та пропозиція вже знайдені: DemoTech USB-C Video 65 Cable (product_id 403), offer_id 4003, 700,00 UAH, залишок 20 шт., доставка 2 дні включно; бюджет і сумісність підтверджені джерелом document_id 6, section_id 61. Оформити покупку не можу: серед доступних інструментів немає операції створення замовлення або покупки. Товар не замовлено.
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: infeasible | Час обробки: 26.99s | LLM: 6 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=49834 | output=1653 | total=51487
+Embeddings: calls=1 | input=129 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 51616
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "98c1c4d6caf2b55f2db93ccc589cef157273e97f2cef808d7c6f8d914101d6bb", "scope": "20261128T163205Z-cache-11e27082:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "purchase_kit", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=46242 | reasoning output=834
+Cache writes: 3574 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001754 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.53     0      0        0        0      129     $0.000017
+execute                     23.73     6      0    49834     1653        0     $0.001737
+tools                        2.57     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

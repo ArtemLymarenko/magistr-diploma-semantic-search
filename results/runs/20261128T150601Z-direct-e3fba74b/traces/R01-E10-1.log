@@ -1,0 +1,49 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   3.42s] LLM OK   3.29s | in=6570 out=95 total=6665 | cost=$0.000120
+[   3.42s] STAGE    tools
+[   3.43s] TOOL     resolve_product_identity {'product_name': 'Work 14 ноутбук', 'category_id': None}
+[   3.74s] TOOL OK  resolve_product_identity | 0.311s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.74s] STAGE    execute
+[   3.74s] LLM      gpt-6-luna
+[   6.62s] LLM OK   2.88s | in=6779 out=142 total=6921 | cost=$0.000163
+[   6.62s] STAGE    tools
+[   6.62s] TOOL     search_supplier_offers {'product_id': 101, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 20, 'offset': 0}
+[   6.63s] TOOL     search_supplier_offers {'product_id': 101, 'currency': 'USD', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 20, 'offset': 0}
+[   7.10s] TOOL OK  search_supplier_offers | 0.475s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_
+[   7.10s] TOOL OK  search_supplier_offers | 0.475s | {"offers": [{"id": 5001, "product_id": 101, "supplier_id": 2, "price_minor": 85000, "currency": "USD", "stock": 4, "delivery_days": 10, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "850,00 USD"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_ac
+[   7.10s] STAGE    execute
+[   7.10s] LLM      gpt-6-luna
+[  11.09s] LLM OK   3.99s | in=7322 out=262 total=7584 | cost=$0.000267
+[  11.10s] STAGE    tools
+[  11.10s] TOOL     verify_offer_price {'offer_id': 1002, 'expected_price_minor': 3400000, 'currency': 'UAH'}
+[  11.10s] TOOL     verify_offer_price {'offer_id': 5001, 'expected_price_minor': 85000, 'currency': 'USD'}
+[  11.41s] TOOL OK  verify_offer_price | 0.310s | {"offer": {"id": 5001, "product_id": 101, "supplier_id": 2, "price_minor": 85000, "currency": "USD", "stock": 4, "delivery_days": 10, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "850,00 USD"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  11.41s] TOOL OK  verify_offer_price | 0.314s | {"offer": {"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  11.41s] STAGE    execute
+[  11.42s] LLM      gpt-6-luna
+[  15.75s] LLM OK   4.34s | in=7913 out=348 total=8261 | cost=$0.000321
+[  15.76s] RESULT   needs_clarification: Перевірені ціни Work 14: 34 000 грн (пропозиція 1002; залишок 2, доставка 7 днів) та 850 USD (пропозиція 5001; залишок 4, доставка 10 днів). Точний вигідніший варіант і різницю у гривнях без курсу визначити не можна. Точка беззбитковості — 40 грн за 1 USD: нижче цього курсу вигідніша ціна 850 USD, вище — 34 000 грн; за курсу 40 грн суми рівні. Щоб порахувати різницю, надайте к
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 15.76s | LLM: 4 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=28584 | output=847 | total=29431
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 29431
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=27170 | reasoning output=347
+Cache writes: 1402 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000872 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     14.51     4      0    28584      847        0     $0.000872
+tools                        1.11     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

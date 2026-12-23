@@ -1,0 +1,37 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.06s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    cache_lookup
+[   0.76s] EMBED    text-embedding-3-large | 0.45s | input=83 | cost=$0.00001079
+[   0.76s] PLAN     1. Перевірити, чи достатньо даних для валютного порівняння
+[   0.76s] PLAN TOOL submit_result: Якщо ціни вже задано, але курсу немає, одразу заверши з needs_clarification і запитом курсу; решту кроків пропусти.
+[   0.76s] PLAN     2. Лише за відсутності пропозицій отримати потрібні ціни
+[   0.76s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.77s] PLAN TOOL search_offers: Після встановлення product_id знайди пропозиції в заданих валютах; не шукай повторно вже наведені в запиті ціни.
+[   0.77s] PLAN TOOL get_offer: Альтернатива за відомим offer_id, якщо його умов бракує. Пропусти, коли дані вже отримано через search_offers.
+[   0.77s] PLAN     3. Завершити задачу підтвердженим висновком
+[   0.77s] PLAN TOOL submit_result: Для порівняння різних валют потрібні явний курс і доступний tool перерахунку. Якщо їх бракує, поясни обмеження; check_budget не конвертує валюти.
+[   0.77s] STAGE    execute
+[   0.77s] LLM      gpt-6-luna
+[   3.36s] LLM OK   2.59s | in=6886 out=133 total=7019 | cost=$0.000136
+[   3.36s] RESULT   needs_clarification: Щоб порівняти 850 USD із 35 000 UAH та порахувати економію, потрібен курс USD→UAH (скільки гривень за 1 долар). Надайте курс, за яким рахувати.
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 3.37s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6886 | output=133 | total=7019
+Embeddings: calls=1 | input=83 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 7102
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "currency_compare", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:04b75e15-b0fc-5283-be49-d42f40f25093", "similarity": 0.9185604, "plan_intent": "currency_compare", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Перевірити, чи достатньо даних для валютного порівняння", "tools": [{"name": "submit_result", "note": "Якщо ціни вже задано, але курсу немає, одразу заверши з needs_clarification і запитом курсу; решту кроків пропусти."}]}, {"goal": "Лише за відсутності пропозицій отримати потрібні ціни", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}, {"name": "search_offers", "note": "Після встановлення product_id знайди пропозиції в заданих валютах; не шукай повторно вже наведені в запиті ціни."}, {"name": "get_offer", "note": "Альтернатива за відомим offer_id, якщо його умов бракує. Пропусти, коли дані вже отримано через search_offers."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Для порівняння різних валют потрібні явний курс і доступний tool перерахунку. Якщо їх бракує, поясни обмеження; check_budget не конвертує валюти."}]}]}}
+Із них: cached input=6883 | reasoning output=52
+Cache writes: 0 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000146 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.64     0      0        0        0       83     $0.000011
+execute                      2.60     1      0     6886      133        0     $0.000136
+─────────────────────────────────────────────────────────────

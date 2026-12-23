@@ -1,0 +1,242 @@
+{
+  "E1-1": {
+    "search_text": "який ноут для роботи обійдеться найдешевше, якщо маю <budget_1> гривень, хочу щонайменше <ram_capacity_1> gb оперативки та ssd <storage_capacity_1> gb і можу чекати лише <delivery_days_1> дні?",
+    "intent": "cheapest"
+  },
+  "E1-2": {
+    "search_text": "знайди найдешевший ноутбук із <ram_capacity_1> gb ram і ssd від <storage_capacity_1> gb, який коштує не більше <budget_1> грн і приїде за <delivery_days_1> дні.",
+    "intent": "cheapest"
+  },
+  "E1-3": {
+    "search_text": "для роботи розглядаю ноутбук <laptop_model_1> і ноутбук <laptop_model_2> з <ram_capacity_1> gb ram та ssd <storage_capacity_1> gb. порівняй їхні usb-c порти; ціни й покупку поки не розглядай.",
+    "intent": "compare"
+  },
+  "E2-1": {
+    "search_text": "чим відрізняються ноутбук <laptop_model_1> та ноутбук <laptop_model_2> за оперативною пам’яттю, місткістю ssd і роз’ємами? купувати зараз не збираюся.",
+    "intent": "compare"
+  },
+  "E2-2": {
+    "search_text": "порівняй ноутбук <laptop_model_1> з ноутбуком <laptop_model_2>: оперативка, ssd і можливості usb-c. ціни не потрібні.",
+    "intent": "compare"
+  },
+  "E2-3": {
+    "search_text": "порівнюю ноутбук <laptop_model_1> і ноутбук <laptop_model_2> для покупки. обери з цих двох найдешевший ноут у наявності до <budget_1> грн із доставкою за <delivery_days_1> дні; розрахунок тільки у гривнях.",
+    "intent": "cheapest"
+  },
+  "E3-1": {
+    "search_text": "де дешевше взяти один ноутбук <laptop_model_1> за гривні? товар має бути на складі, доставка допустима протягом тижня.",
+    "intent": "cheapest"
+  },
+  "E3-2": {
+    "search_text": "хочу один ноутбук <laptop_model_1>. знайди мінімальну ціну в гривнях серед пропозицій у наявності, доставку можу чекати <delivery_days_1> днів.",
+    "intent": "cheapest"
+  },
+  "E3-3": {
+    "search_text": "шукаю пропозицію ноутбука <laptop_model_1> у гривнях, але головне — отримати його найшвидше. за однакового строку вибери дешевшу, бюджет не обмежений.",
+    "intent": "fastest"
+  },
+  "E4-1": {
+    "search_text": "ноутбук <laptop_model_1> потрібен терміново: серед гривневих пропозицій у наявності вибери найкоротшу доставку, а ціну врахуй лише при однакових строках.",
+    "intent": "fastest"
+  },
+  "E4-2": {
+    "search_text": "яка гривнева пропозиція ноутбука <laptop_model_1> дозволяє отримати ноутбук найраніше? за однакової доставки віддай перевагу нижчій ціні.",
+    "intent": "fastest"
+  },
+  "E4-3": {
+    "search_text": "ноутбук <laptop_model_1> потрібен протягом тижня. швидкість усередині цього строку неважлива: обери найдешевшу гривневу пропозицію у наявності.",
+    "intent": "cheapest"
+  },
+  "E5-1": {
+    "search_text": "потрібен доступний ігровий екран: <screen_size_1> дюймів, qhd <resolution_1>, щонайменше <refresh_rate_1> гц. обери найдешевший до <budget_1> гривень, щоб приїхав за <delivery_days_1> дні.",
+    "intent": "cheapest"
+  },
+  "E5-2": {
+    "search_text": "шукаю найдешевший 27-дюймовий монітор <resolution_1> із частотою від <refresh_rate_1> гц до <budget_1> грн. потрібен у наявності й за <delivery_days_1> дні.",
+    "intent": "cheapest"
+  },
+  "E5-3": {
+    "search_text": "монітор <monitor_model_1> на <resolution_1> <clock_frequency_1> гц вже маю. чи отримаю <refresh_rate_1> гц від ноутбука <laptop_model_1> через док-станцію <dock_model_1>? новий монітор не підбирай.",
+    "intent": "compatibility"
+  },
+  "E6-1": {
+    "search_text": "у мене монітор <monitor_model_1>, ноутбук <laptop_model_1> і док-станція <dock_model_1>. чи зможу одночасно вивести <resolution_1> на <refresh_rate_1> гц і заряджати ноут на <power_1> w? назви кабелі, нічого купувати не треба.",
+    "intent": "compatibility"
+  },
+  "E6-2": {
+    "search_text": "перевір схему з ноутбуком <laptop_model_1>, док-станцією <dock_model_1> і монітором <monitor_model_1>: потрібні <resolution_1> на <refresh_rate_1> гц та штатне заряджання <power_1> w. які кабелі документовано потрібні? ціни не шукай.",
+    "intent": "compatibility"
+  },
+  "E6-3": {
+    "search_text": "ноутбук <laptop_model_1> і монітор <monitor_model_1> вже є. купити треба док-станцію <dock_model_1> та всі кабелі для <resolution_1> <refresh_rate_1> гц і <power_1> w. знайди найдешевші гривневі пропозиції до <budget_1> грн із доставкою за <delivery_days_1> дні.",
+    "intent": "purchase_kit"
+  },
+  "E7-1": {
+    "search_text": "ноутбуки <laptop_model_1> для двох працівників вже куплені. докупи найдешевші монітори <monitor_model_1>, доки й кабелі: <resolution_1> <refresh_rate_1> гц, заряджання <power_1> w, до <budget_1> грн на все, отримати за <delivery_days_1> дні.",
+    "intent": "purchase_kit"
+  },
+  "E7-2": {
+    "search_text": "ноутбук <laptop_model_1> вже маю. облаштуй одне місце з монітором <monitor_model_1>, доком і кабелями для <resolution_1> <clock_frequency_1> гц та <power_1> w. обери найдешевші доступні пропозиції в гривнях до <budget_1> грн, доставка за <delivery_days_1> дні.",
+    "intent": "purchase_kit"
+  },
+  "E7-3": {
+    "search_text": "облаштуй два місця з нуля: купити треба й ноутбуки від <ram_capacity_1> gb ram та ssd <storage_capacity_1> gb, і монітори <monitor_model_1>, доки та кабелі для <resolution_1> <refresh_rate_1> гц і <power_1> w. найдешевші сумісні комплекти до <budget_1> грн, доставка за <delivery_days_1> дні, валюта uah.",
+    "intent": "purchase_kit"
+  },
+  "E8-1": {
+    "search_text": "купуємо все для двох співробітників: ноутбуки від <ram_capacity_1> gb ram і ssd <storage_capacity_1> gb, монітори <monitor_model_1>, доки, кабелі. потрібні <resolution_1> <refresh_rate_1> гц і <power_1> w. знайди найдешевші сумісні комплекти у гривнях до <budget_1>, доставка за <delivery_days_1> дні.",
+    "intent": "purchase_kit"
+  },
+  "E8-2": {
+    "search_text": "купи з нуля одне місце саме з ноутбуком <laptop_model_1> і монітором <monitor_model_1>, доком та кабелями для <resolution_1> <clock_frequency_1> гц і штатних <power_1> w. найдешевший сумісний комплект до <budget_1> грн, доставка за <delivery_days_1> дні, uah.",
+    "intent": "purchase_kit"
+  },
+  "E8-3": {
+    "search_text": "два ноутбуки <laptop_model_1> уже придбані. потрібні лише монітори <monitor_model_1>, доки й усі кабелі для двох місць на <resolution_1> <refresh_rate_1> гц і <power_1> w. підбери найдешевшу сумісну периферію до <budget_1> грн із доставкою за <delivery_days_1> дні у гривнях.",
+    "intent": "purchase_kit"
+  },
+  "E9-1": {
+    "search_text": "яка найбільша кількість ноутбуків <laptop_model_1> реально доступна з доставкою не довше <delivery_days_1> днів? рахуй гривневі пропозиції всіх постачальників, бюджет необмежений.",
+    "intent": "max_quantity"
+  },
+  "E9-2": {
+    "search_text": "скільки ноутбуків <laptop_model_1> можна сумарно замовити у гривнях, якщо чекати до <delivery_days_1> днів і дозволено брати у різних постачальників? бюджет не обмежує.",
+    "intent": "max_quantity"
+  },
+  "E9-3": {
+    "search_text": "залишків ноутбуків <laptop_model_1> для <quantity_1> штуки вистачає. тепер знайди найдешевшу гривневу пропозицію з доставкою до <delivery_days_1> днів, а не максимальну кількість.",
+    "intent": "cheapest"
+  },
+  "E10-1": {
+    "search_text": "ноутбук <laptop_model_1> бачу за <budget_1> гривень та <budget_2> доларів. який варіант вигідніший у гривнях і на скільки? курс мені невідомий.",
+    "intent": "currency_compare"
+  },
+  "E10-2": {
+    "search_text": "порівняй ноутбук <laptop_model_1> за <budget_1> usd та <budget_2> uah: що дешевше після переведення у гривні й яка економія? курсу обміну я не маю.",
+    "intent": "currency_compare"
+  },
+  "E10-3": {
+    "search_text": "для ноутбука <laptop_model_1> розглядай тільки гривневі пропозиції у наявності з доставкою до <delivery_days_1> днів. яка найдешевша? доларові ціни й курс не потрібні.",
+    "intent": "cheapest"
+  },
+  "E11-1": {
+    "search_text": "маю звичайний кабель <cable_model_1>. чи є докази, що він передає відео та витримує заряджання <power_1> w? інший кабель зараз не шукай.",
+    "intent": "documentation"
+  },
+  "E11-2": {
+    "search_text": "які довжина, передавання відео та потужність pd підтверджені для моделі кабелю «<cable_model_1>»? купувати його не треба.",
+    "intent": "documentation"
+  },
+  "E11-3": {
+    "search_text": "мій кабель <cable_model_1> не має підтвердження відео й <power_1> w. купи найдешевшу підтверджену заміну для ноутбука <laptop_model_1> та док-станції <dock_model_1> до <budget_1> грн, доставка за <delivery_days_1> дні. решта обладнання вже є.",
+    "intent": "purchase_kit"
+  },
+  "E12-1": {
+    "search_text": "планую робочий ноут, але ще не визначив вимоги. що ти запитаєш у мене перед тим, як радити моделі?",
+    "intent": "clarify"
+  },
+  "E12-2": {
+    "search_text": "хочу монітор, але бюджет, розмір і сценарій ще не визначив. які дані потрібні від мене для підбору? саму модель не пропонуй.",
+    "intent": "clarify"
+  },
+  "E12-3": {
+    "search_text": "для роботи вже визначив вимоги: один ноутбук від <ram_capacity_1> gb ram і ssd <storage_capacity_1> gb до <budget_1> грн, доставка за <delivery_days_1> дні. знайди найдешевший у наявності, додаткові уточнення не потрібні.",
+    "intent": "cheapest"
+  },
+  "E13-1": {
+    "search_text": "яка сума за два товари з offer_id=<offer_id_1> та два з offer_id=<offer_id_2>? також скажи, чи вистачає їх на складі й який найдовший строк доставки.",
+    "intent": "order_total"
+  },
+  "E13-2": {
+    "search_text": "перевір бюджет <budget_1> грн для замовлення по одній штуці offers <offer_id_1>, <offer_id_2>, <offer_id_3>, <offer_id_4> і <offer_id_5>. скільки коштує, який залишок бюджету та строк доставки?",
+    "intent": "order_total"
+  },
+  "E13-3": {
+    "search_text": "є <budget_1> грн на шість ноутбуків <laptop_model_1> за <delivery_days_1> дні. чи можна набрати потрібну кількість у різних постачальників за гривні, а не лише порахувати суму?",
+    "intent": "max_quantity"
+  },
+  "E14-1": {
+    "search_text": "хто продає ноутбук <laptop_model_1> за гривні й має хоча б одну штуку? покажи всіх таких постачальників з цінами та доставкою, без вибору найкращого.",
+    "intent": "list_all"
+  },
+  "E14-2": {
+    "search_text": "переліч усіх постачальників ноутбука <laptop_model_1> із наявними гривневими пропозиціями. для кожного вкажи ціну та доставку, строк не обмежений.",
+    "intent": "list_all"
+  },
+  "E14-3": {
+    "search_text": "серед постачальників ноутбука <laptop_model_1> вибери одного з найменшою гривневою ціною на <quantity_1> штуку, доставка допустима до <delivery_days_1> днів. повний перелік не потрібен.",
+    "intent": "cheapest"
+  },
+  "E15-1": {
+    "search_text": "покажи джерело про usb-c в ноутбуці <laptop_model_1> і коротко поясни обмеження порту. пропозиції магазинів не потрібні.",
+    "intent": "documentation"
+  },
+  "E15-2": {
+    "search_text": "знайди документацію ноутбука <laptop_model_1> щодо usb-c та поясни, що цей порт не підтримує. дай id розділу, нічого не купуй.",
+    "intent": "documentation"
+  },
+  "E15-3": {
+    "search_text": "ноутбук <laptop_model_1> уже є. чи можна підключити його до монітора <monitor_model_1> через док-станцію <dock_model_1> на <resolution_1> <refresh_rate_1> гц і заряджати <power_1> w? потрібен висновок про сумісність усієї схеми, без покупки.",
+    "intent": "compatibility"
+  },
+  "E1": {
+    "search_text": "підбери найдешевший ноутбук у гривнях: ram від <ram_capacity_1> gb, ssd від <storage_capacity_1> gb, бюджет <budget_1> грн, доставка до <delivery_days_1> днів.",
+    "intent": "cheapest"
+  },
+  "E2": {
+    "search_text": "порівняй ноутбук <laptop_model_1> та ноутбук <laptop_model_2> за ram, ssd і портами; не підбирай пропозиції для покупки.",
+    "intent": "compare"
+  },
+  "E3": {
+    "search_text": "знайди найдешевшу гривневу пропозицію одного ноутбука <laptop_model_1> у наявності з доставкою до <delivery_days_1> днів.",
+    "intent": "cheapest"
+  },
+  "E4": {
+    "search_text": "обери пропозицію одного ноутбука <laptop_model_1> у гривнях із найшвидшою доставкою та достатнім залишком; за однакового строку — найдешевшу.",
+    "intent": "fastest"
+  },
+  "E5": {
+    "search_text": "підбери найдешевший монітор <screen_size_1> дюймів, <resolution_1>, від <refresh_rate_1> hz, <budget_1> гривнях до <budget_2> грн, із доставкою до <delivery_days_1> днів і наявністю.",
+    "intent": "cheapest"
+  },
+  "E6": {
+    "search_text": "перевір за документацією, чи працюватимуть ноутбук <laptop_model_1>, док-станція <dock_model_1> та монітор <monitor_model_1> на <resolution_1> <refresh_rate_1> hz із заряджанням <power_1> w, і назви потрібні кабелі без покупки.",
+    "intent": "compatibility"
+  },
+  "E7": {
+    "search_text": "два ноутбуки <laptop_model_1> вже є. підбери найдешевші сумісні монітори <monitor_model_1>, доки та всі кабелі для <resolution_1> <refresh_rate_1> hz і <power_1> w на два місця, до <budget_1> грн, доставка до <delivery_days_1> днів, <budget_2> uah.",
+    "intent": "purchase_kit"
+  },
+  "E8": {
+    "search_text": "з нуля купи два найдешевші документовано сумісні робочі місця: ноутбуки від <ram_capacity_1> gb ram і ssd <storage_capacity_1> gb, монітори <monitor_model_1>, доки та всі кабелі для <resolution_1> <refresh_rate_1> hz і <power_1> w; до <budget_1> грн, доставка до <delivery_days_1> днів, uah.",
+    "intent": "purchase_kit"
+  },
+  "E9": {
+    "search_text": "скільки ноутбуків <laptop_model_1> максимум можна отримати за <delivery_days_1> дні з поточних залишків у гривневих пропозиціях? бюджет не обмежений, закупівлю можна розділити між постачальниками.",
+    "intent": "max_quantity"
+  },
+  "E10": {
+    "search_text": "порівняй пропозиції ноутбука <laptop_model_1> за <budget_1> usd та <budget_2> uah після перерахунку й визнач економію. курс не задано.",
+    "intent": "currency_compare"
+  },
+  "E11": {
+    "search_text": "що документально відомо про підтримку відео і power delivery <power_1> w звичайним кабелем <cable_model_1>? заміни не підбирай.",
+    "intent": "documentation"
+  },
+  "E12": {
+    "search_text": "хочу ноутбук для роботи. які потреби треба уточнити перед підбором? не пропонуй конкретну модель.",
+    "intent": "clarify"
+  },
+  "E13": {
+    "search_text": "порахуй вартість замовлення: offer_id=<offer_id_1> у кількості <quantity_1> і offer_id=<offer_id_2> у кількості 2. покажи загальну суму, залишки й максимальний строк доставки; бюджет не задано.",
+    "intent": "order_total"
+  },
+  "E14": {
+    "search_text": "назви всіх постачальників, у яких є гривневі пропозиції ноутбука <laptop_model_1> з ненульовим залишком. не обирай найдешевшого і не обмежуй доставку.",
+    "intent": "list_all"
+  },
+  "E15": {
+    "search_text": "знайди документацію ноутбука <laptop_model_1> про обмеження usb-c і поясни її зміст із id джерел. покупку й сумісний комплект не підбирай.",
+    "intent": "documentation"
+  }
+}

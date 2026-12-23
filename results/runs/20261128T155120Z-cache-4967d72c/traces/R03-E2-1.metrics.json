@@ -1,0 +1,808 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 4,
+  "llm_errors": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "tool_call_requests": 5,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.3459,
+      "usage": {
+        "input_tokens": 6566,
+        "output_tokens": 113,
+        "total_tokens": 6679,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6563
+        },
+        "output_token_details": {
+          "reasoning": 39
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.563e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 5.65e-05,
+        "total_usd": 0.00012243
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.9623,
+      "usage": {
+        "input_tokens": 6900,
+        "output_tokens": 125,
+        "total_tokens": 7025,
+        "input_token_details": {
+          "cache_creation": 334,
+          "cache_read": 6563
+        },
+        "output_token_details": {
+          "reasoning": 96
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.563e-05,
+        "cache_write_usd": 4.175e-05,
+        "output_usd": 6.25e-05,
+        "total_usd": 0.00017018
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.682,
+      "usage": {
+        "input_tokens": 7462,
+        "output_tokens": 198,
+        "total_tokens": 7660,
+        "input_token_details": {
+          "cache_creation": 562,
+          "cache_read": 6897
+        },
+        "output_token_details": {
+          "reasoning": 132
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.897e-05,
+        "cache_write_usd": 7.025e-05,
+        "output_usd": 9.9e-05,
+        "total_usd": 0.00023852
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.3748,
+      "usage": {
+        "input_tokens": 7968,
+        "output_tokens": 377,
+        "total_tokens": 8345,
+        "input_token_details": {
+          "cache_creation": 506,
+          "cache_read": 7459
+        },
+        "output_token_details": {
+          "reasoning": 22
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.459e-05,
+        "cache_write_usd": 6.325e-05,
+        "output_usd": 0.0001885,
+        "total_usd": 0.00032664
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "ноутбук Pro 16",
+        "category_id": null
+      },
+      "tool_call_id": "call_5e193e213de8470091d3f0ce4c36b553",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 102,
+            "name": "DemoTech Pro 16",
+            "model": "Pro 16",
+            "score": 0.6
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.314,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "ноутбук Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_54107df64df94421b3396b073c6381b8",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 101,
+            "name": "DemoTech Work 14",
+            "model": "Work 14",
+            "score": 0.6363636363636364
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.319,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "compare_product_specs",
+      "arguments": {
+        "product_ids": [
+          102,
+          101
+        ],
+        "include_ports": true
+      },
+      "tool_call_id": "call_G3b0FfcikdDrqefdqUkpImHJ",
+      "output": {
+        "products": [
+          {
+            "id": 102,
+            "category_id": 1,
+            "name": "DemoTech Pro 16",
+            "manufacturer": "DemoTech",
+            "model": "Pro 16",
+            "ram_gb": 32,
+            "storage_gb": 1024,
+            "diagonal_inches": 16.0,
+            "resolution": "2560x1600",
+            "refresh_rate_hz": 120.0,
+            "specs": {
+              "storage_type": "SSD"
+            },
+            "ports": [
+              {
+                "product_id": 102,
+                "name": "HDMI",
+                "count": 1,
+                "specs": {
+                  "version": "2.1"
+                }
+              },
+              {
+                "product_id": 102,
+                "name": "USB-C",
+                "count": 1,
+                "specs": {
+                  "protocol": "Thunderbolt 4",
+                  "displayport_alt_mode": true,
+                  "power_delivery_input_w": 100
+                }
+              }
+            ]
+          },
+          {
+            "id": 101,
+            "category_id": 1,
+            "name": "DemoTech Work 14",
+            "manufacturer": "DemoTech",
+            "model": "Work 14",
+            "ram_gb": 16,
+            "storage_gb": 512,
+            "diagonal_inches": 14.0,
+            "resolution": "1920x1200",
+            "refresh_rate_hz": 60.0,
+            "specs": {
+              "storage_type": "SSD"
+            },
+            "ports": [
+              {
+                "product_id": 101,
+                "name": "HDMI",
+                "count": 1,
+                "specs": {
+                  "version": "2.0"
+                }
+              },
+              {
+                "product_id": 101,
+                "name": "USB-C",
+                "count": 1,
+                "specs": {
+                  "protocol": "USB4",
+                  "displayport_alt_mode": true,
+                  "power_delivery_input_w": 65
+                }
+              }
+            ]
+          }
+        ],
+        "selection_performed": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4748,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 102,
+        "port_type": null
+      },
+      "tool_call_id": "call_gKAFSBuTBvpLQvzMJzvFldd9",
+      "output": {
+        "product_id": 102,
+        "ports": [
+          {
+            "product_id": 102,
+            "name": "HDMI",
+            "count": 1,
+            "specs": {
+              "version": "2.1"
+            }
+          },
+          {
+            "product_id": 102,
+            "name": "USB-C",
+            "count": 1,
+            "specs": {
+              "protocol": "Thunderbolt 4",
+              "displayport_alt_mode": true,
+              "power_delivery_input_w": 100
+            }
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.321,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 101,
+        "port_type": null
+      },
+      "tool_call_id": "call_QUMv5IPjUHHuwhuuIbpN3fmq",
+      "output": {
+        "product_id": 101,
+        "ports": [
+          {
+            "product_id": 101,
+            "name": "HDMI",
+            "count": 1,
+            "specs": {
+              "version": "2.0"
+            }
+          },
+          {
+            "product_id": 101,
+            "name": "USB-C",
+            "count": 1,
+            "specs": {
+              "protocol": "USB4",
+              "displayport_alt_mode": true,
+              "power_delivery_input_w": 65
+            }
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3261,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "ноутбук Pro 16",
+        "category_id": null
+      },
+      "tool_call_id": "call_5e193e213de8470091d3f0ce4c36b553",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "ноутбук Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_54107df64df94421b3396b073c6381b8",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "compare_product_specs",
+      "arguments": {
+        "product_ids": [
+          102,
+          101
+        ],
+        "include_ports": true
+      },
+      "tool_call_id": "call_G3b0FfcikdDrqefdqUkpImHJ",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 102,
+        "port_type": null
+      },
+      "tool_call_id": "call_gKAFSBuTBvpLQvzMJzvFldd9",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 101,
+        "port_type": null
+      },
+      "tool_call_id": "call_QUMv5IPjUHHuwhuuIbpN3fmq",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "За даними каталогу, DemoTech Pro 16 (product_id 102) має 32 ГБ оперативної пам’яті та SSD на 1024 ГБ; DemoTech Work 14 (product_id 101) — 16 ГБ і SSD на 512 ГБ. За роз’ємами: обидва мають по одному HDMI та USB‑C із підтримкою DisplayPort Alt Mode. У Pro 16 це HDMI 2.1 і Thunderbolt 4 USB‑C з PD-входом до 100 Вт; у Work 14 — HDMI 2.0 і USB4 USB‑C з PD-входом до 65 Вт. Джерело характеристик та портів: порівняння product_id 102 і 101; деталі портів підтверджені для обох моделей.",
+        "data": {
+          "products": [
+            {
+              "product_id": 102,
+              "name": "DemoTech Pro 16",
+              "ram_gb": 32,
+              "ssd_gb": 1024,
+              "ports": [
+                {
+                  "name": "HDMI",
+                  "count": 1,
+                  "version": "2.1"
+                },
+                {
+                  "name": "USB-C",
+                  "count": 1,
+                  "protocol": "Thunderbolt 4",
+                  "displayport_alt_mode": true,
+                  "power_delivery_input_w": 100
+                }
+              ]
+            },
+            {
+              "product_id": 101,
+              "name": "DemoTech Work 14",
+              "ram_gb": 16,
+              "ssd_gb": 512,
+              "ports": [
+                {
+                  "name": "HDMI",
+                  "count": 1,
+                  "version": "2.0"
+                },
+                {
+                  "name": "USB-C",
+                  "count": 1,
+                  "protocol": "USB4",
+                  "displayport_alt_mode": true,
+                  "power_delivery_input_w": 65
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "tool_call_id": "call_SlHksusdIMy2He6QpMqnKOLO",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 28896,
+  "output_tokens": 813,
+  "total_tokens": 29709,
+  "cached_input_tokens": 27482,
+  "reasoning_output_tokens": 289,
+  "cache_write_input_tokens": 1402,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 84,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.4027,
+      "input_tokens": 84,
+      "estimated_cost_usd": 1.092e-05,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "a3ba7cce6beecf149e50443431b49890c2159e1df975a4c5e519f9cbfa8fd790",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-3",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "compare",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00086869,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.6012407499365509,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 84,
+      "estimated_cost_usd": 1.092e-05,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 15.395066708792001,
+      "llm_calls": 4,
+      "tool_calls": 0,
+      "input_tokens": 28896,
+      "output_tokens": 813,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00085777,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 1.1473497077822685,
+      "llm_calls": 0,
+      "tool_calls": 5,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0001,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0012,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0019,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0029,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0793,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1389,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.7383,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.40s | input=84 | cost=$0.00001092"
+    },
+    {
+      "elapsed_s": 0.742,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.7439,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.0898,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.35s | in=6566 out=113 total=6679 | cost=$0.000122"
+    },
+    {
+      "elapsed_s": 3.0935,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 3.0961,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'ноутбук Pro 16', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.0987,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.4101,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.314s | {\"candidates\": [{\"product_id\": 102, \"name\": \"DemoTech Pro 16\", \"model\": \"Pro 16\", \"score\": 0.6}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 3.4177,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.319s | {\"candidates\": [{\"product_id\": 101, \"name\": \"DemoTech Work 14\", \"model\": \"Work 14\", \"score\": 0.6363636363636364}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 3.4207,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.4231,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 6.3854,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.96s | in=6900 out=125 total=7025 | cost=$0.000170"
+    },
+    {
+      "elapsed_s": 6.3887,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 6.3922,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "compare_product_specs {'product_ids': [102, 101], 'include_ports': True}"
+    },
+    {
+      "elapsed_s": 6.8672,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "compare_product_specs | 0.475s | {\"products\": [{\"id\": 102, \"category_id\": 1, \"name\": \"DemoTech Pro 16\", \"manufacturer\": \"DemoTech\", \"model\": \"Pro 16\", \"ram_gb\": 32, \"storage_gb\": 1024, \"diagonal_inches\": 16.0, \"resolution\": \"2560x1600\", \"refresh_rate_hz\": 120.0, \"specs\": {\"storage_type\": \"SSD\"}, \"ports\": [{\"product_id\": 102, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"2.1\"}}, {\"product_id\": "
+    },
+    {
+      "elapsed_s": 6.8748,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 6.8785,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 12.5605,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.68s | in=7462 out=198 total=7660 | cost=$0.000239"
+    },
+    {
+      "elapsed_s": 12.5668,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 12.5702,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_port_details {'product_id': 102, 'port_type': None}"
+    },
+    {
+      "elapsed_s": 12.5728,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_port_details {'product_id': 101, 'port_type': None}"
+    },
+    {
+      "elapsed_s": 12.8913,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_port_details | 0.321s | {\"product_id\": 102, \"ports\": [{\"product_id\": 102, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"2.1\"}}, {\"product_id\": 102, \"name\": \"USB-C\", \"count\": 1, \"specs\": {\"protocol\": \"Thunderbolt 4\", \"displayport_alt_mode\": true, \"power_delivery_input_w\": 100}}], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0"
+    },
+    {
+      "elapsed_s": 12.899,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_port_details | 0.326s | {\"product_id\": 101, \"ports\": [{\"product_id\": 101, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"2.0\"}}, {\"product_id\": 101, \"name\": \"USB-C\", \"count\": 1, \"specs\": {\"protocol\": \"USB4\", \"displayport_alt_mode\": true, \"power_delivery_input_w\": 65}}], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"externa"
+    },
+    {
+      "elapsed_s": 12.9057,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 12.9129,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 17.2877,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.37s | in=7968 out=377 total=8345 | cost=$0.000327"
+    },
+    {
+      "elapsed_s": 17.2936,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 17.2995,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 17.2995,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 28980,
+  "total_api_tokens": 29793
+}

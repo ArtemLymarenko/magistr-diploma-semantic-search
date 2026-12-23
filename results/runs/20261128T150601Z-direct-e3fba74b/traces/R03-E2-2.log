@@ -1,0 +1,53 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    execute
+[   0.14s] LLM      gpt-6-luna
+[   2.59s] LLM OK   2.45s | in=6554 out=109 total=6663 | cost=$0.000120
+[   2.59s] STAGE    tools
+[   2.60s] TOOL     resolve_product_identity {'product_name': 'Basic 15', 'category_id': None}
+[   2.60s] TOOL     resolve_product_identity {'product_name': 'Office 15', 'category_id': None}
+[   2.92s] TOOL OK  resolve_product_identity | 0.316s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 1.0}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.7777777777777778}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.7777777777777778}, {"product_id": 103, "name": "DemoTech Basic 15", "model":
+[   2.92s] TOOL OK  resolve_product_identity | 0.321s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 1.0}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.5882352941176471}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.47058823529411764}], "method": "string similarity; confirm ambiguous candidate
+[   2.92s] STAGE    execute
+[   2.92s] LLM      gpt-6-luna
+[   6.32s] LLM OK   3.40s | in=7140 out=172 total=7312 | cost=$0.000225
+[   6.33s] STAGE    tools
+[   6.33s] TOOL     get_product_spec_sheet {'product_id': 103, 'language': 'uk'}
+[   6.34s] TOOL     get_product_port_details {'product_id': 103, 'port_type': 'USB-C'}
+[   6.35s] TOOL     get_product_port_details {'product_id': 106, 'port_type': 'USB-C'}
+[   6.35s] TOOL     get_product_spec_sheet {'product_id': 106, 'language': 'uk'}
+[   6.66s] TOOL OK  get_product_port_details | 0.320s | {"product_id": 103, "ports": [{"product_id": 103, "name": "USB-C", "count": 1, "specs": {"protocol": "USB 3.2", "displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.67s] TOOL OK  get_product_port_details | 0.323s | {"product_id": 106, "ports": [{"product_id": 106, "name": "USB-C", "count": 1, "specs": {"displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.82s] TOOL OK  get_product_spec_sheet | 0.482s | {"product": {"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 103, "name": "HDMI", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 
+[   6.82s] TOOL OK  get_product_spec_sheet | 0.473s | {"product": {"id": 106, "category_id": 1, "name": "DemoTech Office 15", "manufacturer": "DemoTech", "model": "Office 15", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD", "weight_kg": 1.8}, "ports": [{"product_id": 106, "name": "HDMI", "count": 1, "specs": {"version": "2.
+[   6.83s] STAGE    execute
+[   6.84s] LLM      gpt-6-luna
+[   9.45s] LLM OK   2.61s | in=8193 out=109 total=8302 | cost=$0.000258
+[   9.45s] STAGE    tools
+[   9.45s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [103, 106], 'limit': 10, 'offset': 0, 'include_content': True}
+[   9.49s] TOOL OK  search_documentation | 0.038s | [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x1440 до 75 Hz через
+[   9.49s] STAGE    execute
+[   9.49s] LLM      gpt-6-luna
+[  19.58s] LLM OK   10.08s | in=9176 out=464 total=9640 | cost=$0.000437
+[  19.58s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 19.58s | LLM: 4 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=31063 | output=854 | total=31917
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 31917
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=28429 | reasoning output=244
+Cache writes: 2622 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001040 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     18.57     4      0    31063      854        0     $0.001040
+tools                        0.87     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

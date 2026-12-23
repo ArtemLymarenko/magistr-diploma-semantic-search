@@ -1,0 +1,47 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.12s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.18s] STAGE    execute
+[   0.18s] LLM      gpt-6-luna
+[   2.27s] LLM OK   2.09s | in=6590 out=127 total=6717 | cost=$0.000130
+[   2.27s] STAGE    tools
+[   2.28s] TOOL     resolve_product_identity {'product_name': 'Ноутбук Basic 15', 'category_id': None}
+[   2.28s] TOOL     resolve_product_identity {'product_name': 'монітор Office 27', 'category_id': None}
+[   2.28s] TOOL     resolve_product_identity {'product_name': 'док-станція Dock 65', 'category_id': None}
+[   2.60s] TOOL OK  resolve_product_identity | 0.321s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 0.6666666666666666}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.60s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.6923076923076923}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.6153846153846154}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   2.61s] TOOL OK  resolve_product_identity | 0.320s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 0.5384615384615384}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.61s] STAGE    execute
+[   2.61s] LLM      gpt-6-luna
+[   6.42s] LLM OK   3.81s | in=7131 out=284 total=7415 | cost=$0.000276
+[   6.43s] STAGE    tools
+[   6.43s] TOOL     check_device_compatibility {'product_ids': [103, 301, 201], 'requirements': 'Вся схема: ноутбук DemoTech Basic 15 → док-станція DemoTech Dock 65 → монітор DemoTech Office 27. Перевірте необхідні інтерфейси та підтримку відеопередавання через док.'}
+[   6.44s] TOOL     check_display_mode_support {'product_ids': [103, 301, 201], 'resolution': '2560×1440', 'refresh_rate_hz': 75}
+[   6.44s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 103, 'required_power_w': 65, 'cable_product_id': None}
+[   7.09s] TOOL OK  check_power_delivery_support | 0.648s | {"supported": false, "port_power_supported": false, "source_output_w": 65, "target_input_w": 0, "cable_w": null, "cable_verified": false, "required_power_w": 65.0, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "up
+[   7.87s] TOOL OK  check_display_mode_support | 1.433s | {"compatible": false, "limitations": [{"product_id": 103, "condition": "USB-C DisplayPort Alt Mode"}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo
+[   7.88s] TOOL OK  check_device_compatibility | 1.443s | {"compatible": false, "limitations": [{"product_id": 103, "condition": "USB-C DisplayPort Alt Mode"}], "unverified": [], "parsed_requirements": {}, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-1
+[   7.88s] STAGE    execute
+[   7.89s] LLM      gpt-6-luna
+[  12.32s] LLM OK   4.43s | in=9620 out=364 total=9984 | cost=$0.000565
+[  12.32s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 12.33s | LLM: 3 | Tools: 6
+Запитані моделлю tool calls: 6
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=23341 | output=775 | total=24116
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 24116
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=20302 | reasoning output=198
+Cache writes: 3030 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000970 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     10.35     3      0    23341      775        0     $0.000970
+tools                        1.79     0      6        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

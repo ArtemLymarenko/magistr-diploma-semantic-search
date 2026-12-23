@@ -1,0 +1,26 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   3.96s] LLM OK   3.83s | in=6561 out=269 total=6830 | cost=$0.000206
+[   3.96s] RESULT   needs_clarification: Щоб підібрати монітор, повідомте, будь ласка: 1) максимальний бюджет і валюту; 2) бажаний розмір екрана або допустимий діапазон; 3) для чого він буде використовуватися (офіс/навчання, ігри, робота з фото чи відео); 4) якщо маєте вимоги — роздільність, частоту оновлення та потрібні роз’єми (наприклад, HDMI, DisplayPort або USB‑C). Можна відповісти лише на перші три пункти — мод
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 3.97s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6561 | output=269 | total=6830
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 6830
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=6508 | reasoning output=102
+Cache writes: 50 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000206 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                      3.83     1      0     6561      269        0     $0.000206
+─────────────────────────────────────────────────────────────

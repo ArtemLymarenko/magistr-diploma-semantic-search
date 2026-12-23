@@ -1,0 +1,179 @@
+{
+  "intent_version": "operator_rules_v1",
+  "embedding_model": "text-embedding-3-large",
+  "calibration_families": [
+    "E1",
+    "E3",
+    "E5",
+    "E7",
+    "E9",
+    "E11",
+    "E13"
+  ],
+  "test_families": [
+    "E10",
+    "E12",
+    "E14",
+    "E15",
+    "E2",
+    "E4",
+    "E6",
+    "E8"
+  ],
+  "min_precision": 0.95,
+  "max_absent_false_hit_rate": 0.1,
+  "embedding_calls": 0,
+  "embedding_tokens": 0,
+  "policies": {
+    "similarity": {
+      "selected_threshold": 0.86,
+      "calibration": {
+        "policy": "similarity",
+        "threshold": 0.86,
+        "n": 21,
+        "correct_hit": 8,
+        "false_hit": 0,
+        "missed": 13,
+        "correct_miss": 0,
+        "hits": 8,
+        "hit_rate": 0.38095238095238093,
+        "false_hit_share": 0.0,
+        "false_hit_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.38095238095238093,
+        "f05": 0.7547169811320754,
+        "absent_false_hits": 0,
+        "absent_false_hit_rate": 0.0
+      },
+      "test": {
+        "policy": "similarity",
+        "threshold": 0.86,
+        "n": 24,
+        "correct_hit": 7,
+        "false_hit": 0,
+        "missed": 17,
+        "correct_miss": 0,
+        "hits": 7,
+        "hit_rate": 0.2916666666666667,
+        "false_hit_share": 0.0,
+        "false_hit_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.2916666666666667,
+        "f05": 0.673076923076923,
+        "absent_false_hits": 0,
+        "absent_false_hit_rate": 0.0
+      },
+      "test_ci95": {
+        "hit_rate": [
+          0.125,
+          0.4583333333333333
+        ],
+        "false_hit_share": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.125,
+          0.4583333333333333
+        ],
+        "precision": [
+          1.0,
+          1.0
+        ]
+      },
+      "reference_0_80": {
+        "policy": "similarity",
+        "threshold": 0.8,
+        "n": 45,
+        "correct_hit": 33,
+        "false_hit": 1,
+        "missed": 11,
+        "correct_miss": 0,
+        "hits": 34,
+        "hit_rate": 0.7555555555555555,
+        "false_hit_share": 0.029411764705882353,
+        "false_hit_rate": 0.022222222222222223,
+        "precision": 0.9705882352941176,
+        "recall": 0.75,
+        "f05": 0.9166666666666666,
+        "absent_false_hits": 8,
+        "absent_false_hit_rate": 0.17777777777777778
+      }
+    },
+    "similarity+intent": {
+      "selected_threshold": 0.81,
+      "calibration": {
+        "policy": "similarity+intent",
+        "threshold": 0.81,
+        "n": 21,
+        "correct_hit": 14,
+        "false_hit": 0,
+        "missed": 7,
+        "correct_miss": 0,
+        "hits": 14,
+        "hit_rate": 0.6666666666666666,
+        "false_hit_share": 0.0,
+        "false_hit_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f05": 0.9090909090909091,
+        "absent_false_hits": 2,
+        "absent_false_hit_rate": 0.09523809523809523
+      },
+      "test": {
+        "policy": "similarity+intent",
+        "threshold": 0.81,
+        "n": 24,
+        "correct_hit": 19,
+        "false_hit": 0,
+        "missed": 5,
+        "correct_miss": 0,
+        "hits": 19,
+        "hit_rate": 0.7916666666666666,
+        "false_hit_share": 0.0,
+        "false_hit_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.7916666666666666,
+        "f05": 0.9500000000000001,
+        "absent_false_hits": 2,
+        "absent_false_hit_rate": 0.08333333333333333
+      },
+      "test_ci95": {
+        "hit_rate": [
+          0.7083333333333334,
+          0.9166666666666666
+        ],
+        "false_hit_share": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.7083333333333334,
+          0.9166666666666666
+        ],
+        "precision": [
+          1.0,
+          1.0
+        ]
+      },
+      "reference_0_80": {
+        "policy": "similarity+intent",
+        "threshold": 0.8,
+        "n": 45,
+        "correct_hit": 34,
+        "false_hit": 0,
+        "missed": 11,
+        "correct_miss": 0,
+        "hits": 34,
+        "hit_rate": 0.7555555555555555,
+        "false_hit_share": 0.0,
+        "false_hit_rate": 0.0,
+        "precision": 1.0,
+        "recall": 0.7555555555555555,
+        "f05": 0.9392265193370166,
+        "absent_false_hits": 5,
+        "absent_false_hit_rate": 0.1111111111111111
+      }
+    }
+  }
+}

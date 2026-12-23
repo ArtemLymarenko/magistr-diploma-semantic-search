@@ -1,0 +1,59 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   1.78s] LLM OK   1.66s | in=6566 out=54 total=6620 | cost=$0.000093
+[   1.78s] STAGE    tools
+[   1.78s] TOOL     resolve_product_identity {'product_name': 'Ноутбук Work 14', 'category_id': None}
+[   2.11s] TOOL OK  resolve_product_identity | 0.325s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.11s] STAGE    execute
+[   2.12s] LLM      gpt-6-luna
+[   4.63s] LLM OK   2.51s | in=6734 out=66 total=6800 | cost=$0.000120
+[   4.63s] STAGE    tools
+[   4.64s] TOOL     get_product_spec_sheet {'product_id': 101, 'language': 'uk'}
+[   5.12s] TOOL OK  get_product_spec_sheet | 0.477s | {"product": {"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 1
+[   5.12s] STAGE    execute
+[   5.13s] LLM      gpt-6-luna
+[   7.68s] LLM OK   2.55s | in=7119 out=50 total=7169 | cost=$0.000141
+[   7.68s] STAGE    tools
+[   7.69s] TOOL     search_supplier_offers {'product_id': 101, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   8.17s] TOOL OK  search_supplier_offers | 0.481s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_
+[   8.18s] STAGE    execute
+[   8.18s] LLM      gpt-6-luna
+[  11.75s] LLM OK   3.57s | in=7419 out=257 total=7676 | cost=$0.000237
+[  11.75s] STAGE    tools
+[  11.76s] TOOL     rank_offers_by_delivery {'offer_ids': [1002, 1001], 'quantity': 1, 'max_price_minor': None}
+[  11.76s] TOOL     get_offer_availability {'offer_id': 1002, 'quantity': 1}
+[  11.76s] TOOL     verify_offer_price {'offer_id': 1002, 'expected_price_minor': 3400000, 'currency': 'UAH'}
+[  11.76s] TOOL     get_offer_availability {'offer_id': 1001, 'quantity': 1}
+[  11.77s] TOOL     verify_offer_price {'offer_id': 1001, 'expected_price_minor': 3500000, 'currency': 'UAH'}
+[  12.08s] TOOL OK  get_offer_availability | 0.319s | {"offer_id": 1002, "stock": 2, "quantity": 1, "available": true, "delivery_days": 7, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  12.08s] TOOL OK  verify_offer_price | 0.317s | {"offer": {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "35 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  12.09s] TOOL OK  verify_offer_price | 0.321s | {"offer": {"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  12.09s] TOOL OK  get_offer_availability | 0.319s | {"offer_id": 1001, "stock": 5, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  12.23s] TOOL OK  rank_offers_by_delivery | 0.470s | {"offers_by_currency": {"UAH": [{"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "35 000,00 UAH"}, {"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "
+[  12.23s] STAGE    execute
+[  12.24s] LLM      gpt-6-luna
+[  16.05s] LLM OK   3.81s | in=8486 out=273 total=8759 | cost=$0.000344
+[  16.06s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 16.06s | LLM: 5 | Tools: 8
+Запитані моделлю tool calls: 8
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=36324 | output=700 | total=37024
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 37024
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=34389 | reasoning output=200
+Cache writes: 1920 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000935 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     14.13     5      0    36324      700        0     $0.000935
+tools                        1.79     0      8        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

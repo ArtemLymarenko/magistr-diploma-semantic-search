@@ -1,0 +1,49 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   3.11s] LLM OK   2.98s | in=6583 out=227 total=6810 | cost=$0.000180
+[   3.12s] STAGE    tools
+[   3.12s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': None, 'resolution': '2560x1440', 'min_refresh_rate_hz': 165, 'limit': 50, 'offset': 0}
+[   3.15s] TOOL OK  search_products | 0.028s | [{"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 165.0, "specs": {}}]
+[   3.15s] STAGE    execute
+[   3.16s] LLM      gpt-6-luna
+[   6.89s] LLM OK   3.73s | in=6912 out=161 total=7073 | cost=$0.000188
+[   6.90s] STAGE    tools
+[   6.90s] TOOL     get_product_spec_sheet {'product_id': 202, 'language': 'uk'}
+[   6.90s] TOOL     search_supplier_offers {'product_id': 202, 'currency': 'UAH', 'max_price_minor': 1600000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   7.38s] TOOL OK  search_supplier_offers | 0.476s | {"offers": [{"id": 2003, "product_id": 202, "supplier_id": 1, "price_minor": 1500000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "15 000,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "externa
+[   7.38s] TOOL OK  get_product_spec_sheet | 0.482s | {"product": {"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 165.0, "specs": {}, "ports": [{"product_id": 202, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 202, "name"
+[   7.39s] STAGE    execute
+[   7.39s] LLM      gpt-6-luna
+[  10.86s] LLM OK   3.47s | in=7578 out=182 total=7760 | cost=$0.000244
+[  10.86s] STAGE    tools
+[  10.86s] TOOL     verify_offer_price {'offer_id': 2003, 'expected_price_minor': 1500000, 'currency': 'UAH'}
+[  10.87s] TOOL     get_offer_availability {'offer_id': 2003, 'quantity': 1}
+[  11.18s] TOOL OK  verify_offer_price | 0.319s | {"offer": {"id": 2003, "product_id": 202, "supplier_id": 1, "price_minor": 1500000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "15 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  11.19s] TOOL OK  get_offer_availability | 0.321s | {"offer_id": 2003, "stock": 4, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  11.20s] STAGE    execute
+[  11.20s] LLM      gpt-6-luna
+[  16.03s] LLM OK   4.83s | in=8032 out=356 total=8388 | cost=$0.000311
+[  16.03s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 16.04s | LLM: 4 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=29105 | output=926 | total=30031
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 30031
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=27644 | reasoning output=435
+Cache writes: 1449 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000922 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     15.04     4      0    29105      926        0     $0.000922
+tools                        0.86     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,68 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.74s] EMBED    text-embedding-3-large | 0.41s | input=76 | cost=$0.00000988
+[   0.74s] STAGE    execute
+[   0.74s] LLM      gpt-6-luna
+[   2.34s] LLM OK   1.60s | in=6564 out=57 total=6621 | cost=$0.000094
+[   2.34s] STAGE    tools
+[   2.35s] TOOL     resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}
+[   2.66s] TOOL OK  resolve_product_identity | 0.312s | {"candidates": [{"product_id": 402, "name": "DemoTech USB-C Cable", "model": "USB-C Cable", "score": 1.0}, {"product_id": 403, "name": "DemoTech USB-C Video 65 Cable", "model": "USB-C Video 65 Cable", "score": 0.7096774193548387}, {"product_id": 404, "name": "DemoTech USB-C Video 100 Cable", "model": "USB-C Video 100 Cable", "score": 0.6875}, {"product_id": 401,
+[   2.66s] STAGE    execute
+[   2.67s] LLM      gpt-6-luna
+[   5.68s] LLM OK   3.01s | in=6849 out=140 total=6989 | cost=$0.000172
+[   5.68s] STAGE    tools
+[   5.68s] TOOL     get_product_port_details {'product_id': 402, 'port_type': 'USB-C'}
+[   5.69s] TOOL     get_product_spec_sheet {'product_id': 402, 'language': 'uk'}
+[   5.69s] TOOL     search_manufacturer_documents {'product_id': 402, 'query_text': None, 'limit': 20, 'offset': 0}
+[   6.00s] TOOL OK  search_manufacturer_documents | 0.310s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.01s] TOOL OK  get_product_port_details | 0.323s | {"product_id": 402, "ports": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.16s] TOOL OK  get_product_spec_sheet | 0.470s | {"product": {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}, "documents": [], "language": "uk", "requested_language": "uk", "translated": false, "simulatio
+[   6.16s] STAGE    execute
+[   6.17s] LLM      gpt-6-luna
+[  10.44s] LLM OK   4.27s | in=7299 out=365 total=7664 | cost=$0.000308
+[  10.44s] EXECUTION RETRY insufficient_data: Для DemoTech USB-C Cable (product_id 402) доказів передавання відео чи підтримки заряджання 100 W не знайдено. У паспорті вказана лише довжина 1 м; порти й документи виробника відсутні. Це означає, що можливості кабелю не підтверджені, а не що він точно несумісний. Інший кабель не шукав.
+[  10.45s] STAGE    execute
+[  10.45s] LLM      gpt-6-luna
+[  13.49s] LLM OK   3.04s | in=7953 out=152 total=8105 | cost=$0.000231
+[  13.50s] STAGE    tools
+[  13.50s] TOOL     list_product_documents {'product_id': 402, 'limit': 20, 'offset': 0}
+[  13.51s] TOOL     search_documentation {'query_text': None, 'product_ids': [402], 'limit': 50, 'offset': 0, 'include_content': True}
+[  13.51s] TOOL     get_product {'product_id': 402}
+[  13.53s] TOOL OK  list_product_documents | 0.031s | []
+[  13.54s] TOOL OK  search_documentation | 0.030s | []
+[  13.54s] TOOL OK  get_product | 0.031s | {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}
+[  13.54s] STAGE    execute
+[  13.55s] LLM      gpt-6-luna
+[  17.63s] LLM OK   4.08s | in=8204 out=28 total=8232 | cost=$0.000125
+[  17.64s] TOOL REUSE list_product_documents
+[  17.64s] STAGE    execute
+[  17.64s] LLM      gpt-6-luna
+[  19.90s] LLM OK   2.26s | in=8234 out=38 total=8272 | cost=$0.000104
+[  19.91s] TOOL REUSE search_documentation
+[  19.91s] STAGE    execute
+[  19.92s] LLM      gpt-6-luna
+[  26.24s] LLM OK   6.33s | in=8274 out=332 total=8606 | cost=$0.000255
+[  26.25s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 26.25s | LLM: 7 | Tools: 7
+Запитані моделлю tool calls: 9
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=53377 | output=1112 | total=54489
+Embeddings: calls=1 | input=76 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 54565
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "89a7f50929663453266059b5f0b110d2b69c91be659691b7c94fce7652d0644c", "scope": "20261128T155120Z-cache-4967d72c:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "documentation", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=51616 | reasoning output=375
+Cache writes: 1640 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001299 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.60     0      0        0        0       76     $0.000010
+execute                     24.64     7      0    53377     1112        0     $0.001289
+tools                        0.84     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

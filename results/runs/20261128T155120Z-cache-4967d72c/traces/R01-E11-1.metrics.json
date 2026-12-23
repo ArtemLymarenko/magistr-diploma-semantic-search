@@ -1,0 +1,983 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 7,
+  "llm_errors": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "tool_call_requests": 9,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 1.5966,
+      "usage": {
+        "input_tokens": 6564,
+        "output_tokens": 57,
+        "total_tokens": 6621,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6561
+        },
+        "output_token_details": {
+          "reasoning": 28
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.561e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 2.85e-05,
+        "total_usd": 9.441e-05
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.0127,
+      "usage": {
+        "input_tokens": 6849,
+        "output_tokens": 140,
+        "total_tokens": 6989,
+        "input_token_details": {
+          "cache_creation": 285,
+          "cache_read": 6561
+        },
+        "output_token_details": {
+          "reasoning": 44
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.561e-05,
+        "cache_write_usd": 3.5625e-05,
+        "output_usd": 7e-05,
+        "total_usd": 0.000171535
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.2676,
+      "usage": {
+        "input_tokens": 7299,
+        "output_tokens": 365,
+        "total_tokens": 7664,
+        "input_token_details": {
+          "cache_creation": 450,
+          "cache_read": 6846
+        },
+        "output_token_details": {
+          "reasoning": 149
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.846e-05,
+        "cache_write_usd": 5.625e-05,
+        "output_usd": 0.0001825,
+        "total_usd": 0.00030751
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.043,
+      "usage": {
+        "input_tokens": 7953,
+        "output_tokens": 152,
+        "total_tokens": 8105,
+        "input_token_details": {
+          "cache_creation": 654,
+          "cache_read": 7296
+        },
+        "output_token_details": {
+          "reasoning": 57
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.296e-05,
+        "cache_write_usd": 8.175e-05,
+        "output_usd": 7.6e-05,
+        "total_usd": 0.00023101
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.0838,
+      "usage": {
+        "input_tokens": 8204,
+        "output_tokens": 28,
+        "total_tokens": 8232,
+        "input_token_details": {
+          "cache_creation": 251,
+          "cache_read": 7950
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.95e-05,
+        "cache_write_usd": 3.1375e-05,
+        "output_usd": 1.4e-05,
+        "total_usd": 0.000125175
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.2602,
+      "usage": {
+        "input_tokens": 8234,
+        "output_tokens": 38,
+        "total_tokens": 8272,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 8201
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3.3e-06,
+        "cached_input_usd": 8.201e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 1.9e-05,
+        "total_usd": 0.00010431
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 6.3256,
+      "usage": {
+        "input_tokens": 8274,
+        "output_tokens": 332,
+        "total_tokens": 8606,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 8201
+        },
+        "output_token_details": {
+          "reasoning": 97
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 7.3e-06,
+        "cached_input_usd": 8.201e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 0.000166,
+        "total_usd": 0.00025531
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "USB-C Cable",
+        "category_id": null
+      },
+      "tool_call_id": "call_837e75e86bd0438388f03567354935bf",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 402,
+            "name": "DemoTech USB-C Cable",
+            "model": "USB-C Cable",
+            "score": 1.0
+          },
+          {
+            "product_id": 403,
+            "name": "DemoTech USB-C Video 65 Cable",
+            "model": "USB-C Video 65 Cable",
+            "score": 0.7096774193548387
+          },
+          {
+            "product_id": 404,
+            "name": "DemoTech USB-C Video 100 Cable",
+            "model": "USB-C Video 100 Cable",
+            "score": 0.6875
+          },
+          {
+            "product_id": 401,
+            "name": "DemoTech DP Cable",
+            "model": "DP Cable",
+            "score": 0.631578947368421
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3124,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 402,
+        "query_text": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_OlyFaijJFUgziZ8buv5uL0My",
+      "output": {
+        "documents": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3098,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 402,
+        "port_type": "USB-C"
+      },
+      "tool_call_id": "call_RaQsITx16yoJUwGLgFS0HBu1",
+      "output": {
+        "product_id": 402,
+        "ports": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3227,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 402,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ILoeTxnGhQncZq9ngWERFhOv",
+      "output": {
+        "product": {
+          "id": 402,
+          "category_id": 4,
+          "name": "DemoTech USB-C Cable",
+          "manufacturer": "DemoTech",
+          "model": "USB-C Cable",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": null,
+          "resolution": null,
+          "refresh_rate_hz": null,
+          "specs": {
+            "length_m": 1
+          },
+          "ports": []
+        },
+        "documents": [],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4696,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "list_product_documents",
+      "arguments": {
+        "product_id": 402,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_EXSgNFd3q0kpe385IO5vu7BG",
+      "output": [],
+      "duration_s": 0.0306,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_documentation",
+      "arguments": {
+        "query_text": null,
+        "product_ids": [
+          402
+        ],
+        "limit": 50,
+        "offset": 0,
+        "include_content": true
+      },
+      "tool_call_id": "call_XFxdsMnwcTqMuaV0j8i57r8w",
+      "output": [],
+      "duration_s": 0.0305,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product",
+      "arguments": {
+        "product_id": 402
+      },
+      "tool_call_id": "call_Z5GX7Fkq420U0MvOXvO273eN",
+      "output": {
+        "id": 402,
+        "category_id": 4,
+        "name": "DemoTech USB-C Cable",
+        "manufacturer": "DemoTech",
+        "model": "USB-C Cable",
+        "ram_gb": null,
+        "storage_gb": null,
+        "diagonal_inches": null,
+        "resolution": null,
+        "refresh_rate_hz": null,
+        "specs": {
+          "length_m": 1
+        },
+        "ports": []
+      },
+      "duration_s": 0.0309,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 2,
+  "result_retries": 0,
+  "execution_retries": 1,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "USB-C Cable",
+        "category_id": null
+      },
+      "tool_call_id": "call_837e75e86bd0438388f03567354935bf",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_port_details",
+      "arguments": {
+        "product_id": 402,
+        "port_type": "USB-C"
+      },
+      "tool_call_id": "call_RaQsITx16yoJUwGLgFS0HBu1",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 402,
+        "language": "uk"
+      },
+      "tool_call_id": "call_ILoeTxnGhQncZq9ngWERFhOv",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 402,
+        "query_text": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_OlyFaijJFUgziZ8buv5uL0My",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "insufficient_data",
+        "answer": "Для DemoTech USB-C Cable (product_id 402) доказів передавання відео чи підтримки заряджання 100 W не знайдено. У паспорті вказана лише довжина 1 м; порти й документи виробника відсутні. Це означає, що можливості кабелю не підтверджені, а не що він точно несумісний. Інший кабель не шукав.",
+        "data": {
+          "product_id": 402,
+          "model": "USB-C Cable",
+          "manufacturer": "DemoTech",
+          "length_m": 1,
+          "video_support": "не підтверджено",
+          "charging_100w_support": "не підтверджено",
+          "evidence_sources": [
+            "get_product_spec_sheet: product_id 402, ports порожні, documents порожні",
+            "get_product_port_details: product_id 402, ports порожні",
+            "search_manufacturer_documents: product_id 402, документів не знайдено"
+          ]
+        }
+      },
+      "tool_call_id": "call_EEnhIVFekJWVNEx8nlc9qiC9",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    },
+    {
+      "name": "list_product_documents",
+      "arguments": {
+        "product_id": 402,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_EXSgNFd3q0kpe385IO5vu7BG",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_documentation",
+      "arguments": {
+        "query_text": null,
+        "product_ids": [
+          402
+        ],
+        "limit": 50,
+        "offset": 0,
+        "include_content": true
+      },
+      "tool_call_id": "call_XFxdsMnwcTqMuaV0j8i57r8w",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product",
+      "arguments": {
+        "product_id": 402
+      },
+      "tool_call_id": "call_Z5GX7Fkq420U0MvOXvO273eN",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "list_product_documents",
+      "arguments": {
+        "product_id": 402,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_HQIPfjmrfqDbTrF9VBT9MR3l",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_documentation",
+      "arguments": {
+        "query_text": null,
+        "product_ids": [
+          402
+        ],
+        "limit": 50,
+        "offset": 0,
+        "include_content": true
+      },
+      "tool_call_id": "call_Mb2MbaJtquC1uyPSaCG9nYOE",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Для звичайного DemoTech USB-C Cable (product_id 402) у доступних даних немає доказів ані передавання відео, ані заряджання на 100 W. Картка показує лише довжину 1 м; порти та документи/розділи документації не знайдені. Тож ці характеристики не підтверджені — це не доказ несумісності. Інший кабель не шукав.",
+        "data": {
+          "product_id": 402,
+          "model": "USB-C Cable",
+          "manufacturer": "DemoTech",
+          "length_m": 1,
+          "video_support": "не підтверджено",
+          "charging_100w_support": "не підтверджено",
+          "evidence_sources": [
+            "get_product: картка без портів, specs містить лише length_m 1",
+            "get_product_spec_sheet: відсутні порти та документи",
+            "get_product_port_details: порти відсутні",
+            "list_product_documents: документів не повернуто",
+            "search_documentation: розділів не повернуто"
+          ]
+        }
+      },
+      "tool_call_id": "call_Q3rJimO2UsDCVcyghypAUqqB",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 53377,
+  "output_tokens": 1112,
+  "total_tokens": 54489,
+  "cached_input_tokens": 51616,
+  "reasoning_output_tokens": 375,
+  "cache_write_input_tokens": 1640,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 76,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.4073,
+      "input_tokens": 76,
+      "estimated_cost_usd": 9.88e-06,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "89a7f50929663453266059b5f0b110d2b69c91be659691b7c94fce7652d0644c",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-1",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "documentation",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.0012991399999999998,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.5965404161252081,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 76,
+      "estimated_cost_usd": 9.88e-06,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 24.638778208289295,
+      "llm_calls": 7,
+      "tool_calls": 0,
+      "input_tokens": 53377,
+      "output_tokens": 1112,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00128926,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 0.8393441252410412,
+      "llm_calls": 0,
+      "tool_calls": 7,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.001,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.002,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0781,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1416,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.7364,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.41s | input=76 | cost=$0.00000988"
+    },
+    {
+      "elapsed_s": 0.74,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.7419,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 2.3385,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "1.60s | in=6564 out=57 total=6621 | cost=$0.000094"
+    },
+    {
+      "elapsed_s": 2.3431,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 2.347,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.6595,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.312s | {\"candidates\": [{\"product_id\": 402, \"name\": \"DemoTech USB-C Cable\", \"model\": \"USB-C Cable\", \"score\": 1.0}, {\"product_id\": 403, \"name\": \"DemoTech USB-C Video 65 Cable\", \"model\": \"USB-C Video 65 Cable\", \"score\": 0.7096774193548387}, {\"product_id\": 404, \"name\": \"DemoTech USB-C Video 100 Cable\", \"model\": \"USB-C Video 100 Cable\", \"score\": 0.6875}, {\"product_id\": 401,"
+    },
+    {
+      "elapsed_s": 2.6635,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 2.667,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 5.6797,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.01s | in=6849 out=140 total=6989 | cost=$0.000172"
+    },
+    {
+      "elapsed_s": 5.6825,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 5.6844,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_port_details {'product_id': 402, 'port_type': 'USB-C'}"
+    },
+    {
+      "elapsed_s": 5.6865,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 402, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 5.6879,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 402, 'query_text': None, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 5.9978,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.310s | {\"documents\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 6.0072,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_port_details | 0.323s | {\"product_id\": 402, \"ports\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 6.1564,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.470s | {\"product\": {\"id\": 402, \"category_id\": 4, \"name\": \"DemoTech USB-C Cable\", \"manufacturer\": \"DemoTech\", \"model\": \"USB-C Cable\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {\"length_m\": 1}, \"ports\": []}, \"documents\": [], \"language\": \"uk\", \"requested_language\": \"uk\", \"translated\": false, \"simulatio"
+    },
+    {
+      "elapsed_s": 6.1633,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 6.1685,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 10.4361,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.27s | in=7299 out=365 total=7664 | cost=$0.000308"
+    },
+    {
+      "elapsed_s": 10.4427,
+      "stage": "cache",
+      "kind": "EXECUTION RETRY",
+      "message": "insufficient_data: Для DemoTech USB-C Cable (product_id 402) доказів передавання відео чи підтримки заряджання 100 W не знайдено. У паспорті вказана лише довжина 1 м; порти й документи виробника відсутні. Це означає, що можливості кабелю не підтверджені, а не що він точно несумісний. Інший кабель не шукав."
+    },
+    {
+      "elapsed_s": 10.4482,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 10.4507,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 13.4937,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.04s | in=7953 out=152 total=8105 | cost=$0.000231"
+    },
+    {
+      "elapsed_s": 13.5004,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 13.5036,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "list_product_documents {'product_id': 402, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 13.5065,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_documentation {'query_text': None, 'product_ids': [402], 'limit': 50, 'offset': 0, 'include_content': True}"
+    },
+    {
+      "elapsed_s": 13.5084,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product {'product_id': 402}"
+    },
+    {
+      "elapsed_s": 13.5342,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "list_product_documents | 0.031s | []"
+    },
+    {
+      "elapsed_s": 13.537,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_documentation | 0.030s | []"
+    },
+    {
+      "elapsed_s": 13.5394,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product | 0.031s | {\"id\": 402, \"category_id\": 4, \"name\": \"DemoTech USB-C Cable\", \"manufacturer\": \"DemoTech\", \"model\": \"USB-C Cable\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {\"length_m\": 1}, \"ports\": []}"
+    },
+    {
+      "elapsed_s": 13.5428,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 13.5451,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 17.6289,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.08s | in=8204 out=28 total=8232 | cost=$0.000125"
+    },
+    {
+      "elapsed_s": 17.6361,
+      "stage": "cache",
+      "kind": "TOOL REUSE",
+      "message": "list_product_documents"
+    },
+    {
+      "elapsed_s": 17.6401,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 17.6428,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 19.903,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.26s | in=8234 out=38 total=8272 | cost=$0.000104"
+    },
+    {
+      "elapsed_s": 19.9087,
+      "stage": "cache",
+      "kind": "TOOL REUSE",
+      "message": "search_documentation"
+    },
+    {
+      "elapsed_s": 19.9132,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 19.9161,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 26.2418,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "6.33s | in=8274 out=332 total=8606 | cost=$0.000255"
+    },
+    {
+      "elapsed_s": 26.2452,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 2,
+  "duration_s": 26.2508,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 26.2508,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 53453,
+  "total_api_tokens": 54565
+}

@@ -1,0 +1,731 @@
+{
+  "mode": "direct",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 5,
+  "llm_errors": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "tool_call_requests": 5,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 1.7234,
+      "usage": {
+        "input_tokens": 6566,
+        "output_tokens": 68,
+        "total_tokens": 6634,
+        "input_token_details": {
+          "cache_creation": 55,
+          "cache_read": 6508
+        },
+        "output_token_details": {
+          "reasoning": 36
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.508e-05,
+        "cache_write_usd": 6.875e-06,
+        "output_usd": 3.4e-05,
+        "total_usd": 0.000106255
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.3159,
+      "usage": {
+        "input_tokens": 6748,
+        "output_tokens": 61,
+        "total_tokens": 6809,
+        "input_token_details": {
+          "cache_creation": 182,
+          "cache_read": 6563
+        },
+        "output_token_details": {
+          "reasoning": 32
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.563e-05,
+        "cache_write_usd": 2.275e-05,
+        "output_usd": 3.05e-05,
+        "total_usd": 0.00011918
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.8463,
+      "usage": {
+        "input_tokens": 6971,
+        "output_tokens": 95,
+        "total_tokens": 7066,
+        "input_token_details": {
+          "cache_creation": 223,
+          "cache_read": 6745
+        },
+        "output_token_details": {
+          "reasoning": 43
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.745e-05,
+        "cache_write_usd": 2.7875e-05,
+        "output_usd": 4.75e-05,
+        "total_usd": 0.000143125
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.8656,
+      "usage": {
+        "input_tokens": 7316,
+        "output_tokens": 127,
+        "total_tokens": 7443,
+        "input_token_details": {
+          "cache_creation": 345,
+          "cache_read": 6968
+        },
+        "output_token_details": {
+          "reasoning": 53
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.968e-05,
+        "cache_write_usd": 4.3125e-05,
+        "output_usd": 6.35e-05,
+        "total_usd": 0.000176605
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.2524,
+      "usage": {
+        "input_tokens": 7715,
+        "output_tokens": 314,
+        "total_tokens": 8029,
+        "input_token_details": {
+          "cache_creation": 399,
+          "cache_read": 7313
+        },
+        "output_token_details": {
+          "reasoning": 73
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.313e-05,
+        "cache_write_usd": 4.9875e-05,
+        "output_usd": 0.000157,
+        "total_usd": 0.000280305
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Ноутбук Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_dd86289d947046bd9ac62ca2ca173218",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 101,
+            "name": "DemoTech Work 14",
+            "model": "Work 14",
+            "score": 0.6363636363636364
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3274,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "lookup_product_by_model",
+      "arguments": {
+        "model": "Work 14",
+        "manufacturer": "DemoTech"
+      },
+      "tool_call_id": "call_vz71sjtKqRtuCaIrp4FHHVRS",
+      "output": {
+        "products": [
+          {
+            "id": 101,
+            "category_id": 1,
+            "name": "DemoTech Work 14",
+            "manufacturer": "DemoTech",
+            "model": "Work 14",
+            "ram_gb": 16,
+            "storage_gb": 512,
+            "diagonal_inches": 14.0,
+            "resolution": "1920x1200",
+            "refresh_rate_hz": 60.0,
+            "specs": {
+              "storage_type": "SSD"
+            }
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3258,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_supplier_offers",
+      "arguments": {
+        "product_id": 101,
+        "currency": "UAH",
+        "max_price_minor": null,
+        "quantity": 1,
+        "max_delivery_days": null,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_WKuonoXGYe9lL2EurLxThjDB",
+      "output": {
+        "offers": [
+          {
+            "id": 1002,
+            "product_id": 101,
+            "supplier_id": 2,
+            "price_minor": 3400000,
+            "currency": "UAH",
+            "stock": 2,
+            "delivery_days": 7,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "34 000,00 UAH"
+          },
+          {
+            "id": 1001,
+            "product_id": 101,
+            "supplier_id": 1,
+            "price_minor": 3500000,
+            "currency": "UAH",
+            "stock": 5,
+            "delivery_days": 2,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "35 000,00 UAH"
+          }
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4907,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 1001,
+        "expected_price_minor": 3500000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_JJp6J5YinWksxYjF6lXlGCwu",
+      "output": {
+        "offer": {
+          "id": 1001,
+          "product_id": 101,
+          "supplier_id": 1,
+          "price_minor": 3500000,
+          "currency": "UAH",
+          "stock": 5,
+          "delivery_days": 2,
+          "url": null,
+          "terms": "Доставка включена в ціну.",
+          "updated_at": "2026-10-05",
+          "price_display": "35 000,00 UAH"
+        },
+        "price_matches": true,
+        "currency_matches": true,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3258,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 1001,
+        "quantity": 1
+      },
+      "tool_call_id": "call_n8yxAixO0R8JZ6ipdr8aKnAl",
+      "output": {
+        "offer_id": 1001,
+        "stock": 5,
+        "quantity": 1,
+        "available": true,
+        "delivery_days": 2,
+        "updated_at": "2026-10-05",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3378,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Ноутбук Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_dd86289d947046bd9ac62ca2ca173218",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "lookup_product_by_model",
+      "arguments": {
+        "model": "Work 14",
+        "manufacturer": "DemoTech"
+      },
+      "tool_call_id": "call_vz71sjtKqRtuCaIrp4FHHVRS",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_supplier_offers",
+      "arguments": {
+        "product_id": 101,
+        "currency": "UAH",
+        "max_price_minor": null,
+        "quantity": 1,
+        "max_delivery_days": null,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_WKuonoXGYe9lL2EurLxThjDB",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 1001,
+        "quantity": 1
+      },
+      "tool_call_id": "call_n8yxAixO0R8JZ6ipdr8aKnAl",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 1001,
+        "expected_price_minor": 3500000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_JJp6J5YinWksxYjF6lXlGCwu",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Обрано DemoTech Work 14 (product_id 101): пропозиція offer_id 1001 від постачальника supplier_id 1 — 35 000,00 грн за одиницю, підтверджена ціна; є 5 шт. у наявності, доставка за 2 дні. Це найкоротший строк серед знайдених гривневих пропозицій. Дешевша пропозиція — 34 000,00 грн — має доставку за 7 днів, тож за умовою ціна не вплинула на вибір. Замовлення не оформлював.",
+        "data": {
+          "product_id": 101,
+          "offer_id": 1001,
+          "supplier_id": 1,
+          "price_minor": 3500000,
+          "currency": "UAH",
+          "stock": 5,
+          "delivery_days": 2,
+          "price_matches": true,
+          "available_for_quantity": 1,
+          "alternative": {
+            "offer_id": 1002,
+            "supplier_id": 2,
+            "price_minor": 3400000,
+            "currency": "UAH",
+            "stock": 2,
+            "delivery_days": 7
+          }
+        }
+      },
+      "tool_call_id": "call_4gopYu9rfBnh8GbR8B2gEXBq",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 35316,
+  "output_tokens": 665,
+  "total_tokens": 35981,
+  "cached_input_tokens": 34097,
+  "reasoning_output_tokens": 237,
+  "cache_write_input_tokens": 1204,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 0,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 0,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [],
+  "cache": {
+    "status": "disabled",
+    "stored": false
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00082547,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "execute": {
+      "duration_s": 15.042539332993329,
+      "llm_calls": 5,
+      "tool_calls": 0,
+      "input_tokens": 35316,
+      "output_tokens": 665,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00082547,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 1.518736582249403,
+      "llm_calls": 0,
+      "tool_calls": 5,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "direct",
+      "kind": "START",
+      "message": "direct | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.001,
+      "stage": "direct",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "direct",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.002,
+      "stage": "direct",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.075,
+      "stage": "direct",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1624,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.1633,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 1.8867,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "1.72s | in=6566 out=68 total=6634 | cost=$0.000106"
+    },
+    {
+      "elapsed_s": 1.8917,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 1.8941,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Ноутбук Work 14', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.2216,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.327s | {\"candidates\": [{\"product_id\": 101, \"name\": \"DemoTech Work 14\", \"model\": \"Work 14\", \"score\": 0.6363636363636364}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 2.2288,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 2.2332,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 4.549,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.32s | in=6748 out=61 total=6809 | cost=$0.000119"
+    },
+    {
+      "elapsed_s": 4.5569,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 4.56,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "lookup_product_by_model {'model': 'Work 14', 'manufacturer': 'DemoTech'}"
+    },
+    {
+      "elapsed_s": 4.8859,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "lookup_product_by_model | 0.326s | {\"products\": [{\"id\": 101, \"category_id\": 1, \"name\": \"DemoTech Work 14\", \"manufacturer\": \"DemoTech\", \"model\": \"Work 14\", \"ram_gb\": 16, \"storage_gb\": 512, \"diagonal_inches\": 14.0, \"resolution\": \"1920x1200\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\"}}], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": "
+    },
+    {
+      "elapsed_s": 4.8926,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 4.8958,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 8.7422,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.85s | in=6971 out=95 total=7066 | cost=$0.000143"
+    },
+    {
+      "elapsed_s": 8.7478,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 8.7523,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_supplier_offers {'product_id': 101, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 9.2432,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_supplier_offers | 0.491s | {\"offers\": [{\"id\": 1002, \"product_id\": 101, \"supplier_id\": 2, \"price_minor\": 3400000, \"currency\": \"UAH\", \"stock\": 2, \"delivery_days\": 7, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"34 000,00 UAH\"}, {\"id\": 1001, \"product_id\": 101, \"supplier_id\": 1, \"price_minor\": 3500000, \"currency\": \"UAH\", \"stock\": 5, \"delivery_"
+    },
+    {
+      "elapsed_s": 9.2553,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 9.2604,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 12.1259,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.87s | in=7316 out=127 total=7443 | cost=$0.000177"
+    },
+    {
+      "elapsed_s": 12.1313,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 12.1343,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_offer_availability {'offer_id': 1001, 'quantity': 1}"
+    },
+    {
+      "elapsed_s": 12.1374,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "verify_offer_price {'offer_id': 1001, 'expected_price_minor': 3500000, 'currency': 'UAH'}"
+    },
+    {
+      "elapsed_s": 12.4634,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "verify_offer_price | 0.326s | {\"offer\": {\"id\": 1001, \"product_id\": 101, \"supplier_id\": 1, \"price_minor\": 3500000, \"currency\": \"UAH\", \"stock\": 5, \"delivery_days\": 2, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"35 000,00 UAH\"}, \"price_matches\": true, \"currency_matches\": true, \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_reque"
+    },
+    {
+      "elapsed_s": 12.4722,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_offer_availability | 0.338s | {\"offer_id\": 1001, \"stock\": 5, \"quantity\": 1, \"available\": true, \"delivery_days\": 2, \"updated_at\": \"2026-10-05\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 12.4787,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 12.4812,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 16.7336,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.25s | in=7715 out=314 total=8029 | cost=$0.000280"
+    },
+    {
+      "elapsed_s": 16.7409,
+      "stage": "direct",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 16.7454,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 16.7454,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 35316,
+  "total_api_tokens": 35981
+}

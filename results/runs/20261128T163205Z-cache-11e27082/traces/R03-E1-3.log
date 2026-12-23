@@ -1,0 +1,64 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.55s] EMBED    text-embedding-3-large | 0.24s | input=93 | cost=$0.00001209
+[   0.55s] STAGE    execute
+[   0.56s] LLM      gpt-6-luna
+[   3.85s] LLM OK   3.29s | in=6571 out=114 total=6685 | cost=$0.000123
+[   3.86s] STAGE    tools
+[   3.86s] TOOL     resolve_product_identity {'product_name': 'ноутбук Office 15', 'category_id': None}
+[   3.86s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14 з 16 GB RAM та SSD 512 GB', 'category_id': None}
+[   4.18s] TOOL OK  resolve_product_identity | 0.323s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.6923076923076923}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5384615384615384}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   4.19s] TOOL OK  resolve_product_identity | 0.329s | {"candidates": [], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   4.20s] STAGE    execute
+[   4.20s] LLM      gpt-6-luna
+[   7.95s] LLM OK   3.75s | in=6950 out=126 total=7076 | cost=$0.000176
+[   7.96s] STAGE    tools
+[   7.96s] TOOL     lookup_product_by_model {'model': 'Office 15', 'manufacturer': 'DemoTech'}
+[   7.96s] TOOL     lookup_product_by_model {'model': 'Work 14', 'manufacturer': None}
+[   7.96s] TOOL     search_product_catalog {'query_text': 'Work 14', 'category_id': None, 'limit': 20, 'offset': 0}
+[   8.28s] TOOL OK  lookup_product_by_model | 0.319s | {"products": [{"id": 106, "category_id": 1, "name": "DemoTech Office 15", "manufacturer": "DemoTech", "model": "Office 15", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD", "weight_kg": 1.8}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests":
+[   8.29s] TOOL OK  lookup_product_by_model | 0.324s | {"products": [{"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 
+[   8.29s] TOOL OK  search_product_catalog | 0.321s | {"products": [{"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "category_name": "Ноутбуки", "specs": {"storage_type": "SSD"}}], "total_matches": 1, "simulation": {"fixture_version": "business_fixture
+[   8.29s] STAGE    execute
+[   8.30s] LLM      gpt-6-luna
+[  11.63s] LLM OK   3.33s | in=7584 out=117 total=7701 | cost=$0.000208
+[  11.64s] STAGE    tools
+[  11.65s] TOOL     get_product_port_details {'product_id': 106, 'port_type': 'USB-C'}
+[  11.65s] TOOL     get_product_port_details {'product_id': 101, 'port_type': 'USB-C'}
+[  11.97s] TOOL OK  get_product_port_details | 0.322s | {"product_id": 106, "ports": [{"product_id": 106, "name": "USB-C", "count": 1, "specs": {"displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  11.98s] TOOL OK  get_product_port_details | 0.324s | {"product_id": 101, "ports": [{"product_id": 101, "name": "USB-C", "count": 1, "specs": {"protocol": "USB4", "displayport_alt_mode": true, "power_delivery_input_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  11.98s] STAGE    execute
+[  11.99s] LLM      gpt-6-luna
+[  14.99s] LLM OK   3.01s | in=7934 out=174 total=8108 | cost=$0.000207
+[  15.00s] STAGE    tools
+[  15.00s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [106], 'limit': 50, 'offset': 0, 'include_content': True}
+[  15.01s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [101], 'limit': 50, 'offset': 0, 'include_content': True}
+[  15.04s] TOOL OK  search_documentation | 0.030s | [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Work 14 підтримує USB4, DisplayPort Alt Mode та заряджання [USB] Power Delivery 65 W через [USB]-[C]. Dock 65 підтримується для одного зовнішнь
+[  15.04s] TOOL OK  search_documentation | 0.037s | [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x1440 до 75 Hz через
+[  15.05s] STAGE    execute
+[  15.05s] LLM      gpt-6-luna
+[  20.02s] LLM OK   4.97s | in=9009 out=461 total=9470 | cost=$0.000444
+[  20.02s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 20.03s | LLM: 5 | Tools: 9
+Запитані моделлю tool calls: 9
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=38048 | output=992 | total=39040
+Embeddings: calls=1 | input=93 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 39133
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compare", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=35595 | reasoning output=286
+Cache writes: 2438 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001170 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.43     0      0        0        0       93     $0.000012
+execute                     18.40     5      0    38048      992        0     $0.001158
+tools                        1.06     0      9        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

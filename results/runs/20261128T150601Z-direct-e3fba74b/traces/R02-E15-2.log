@@ -1,0 +1,55 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   1.83s] LLM OK   1.71s | in=6558 out=62 total=6620 | cost=$0.000097
+[   1.83s] STAGE    tools
+[   1.83s] TOOL     resolve_product_identity {'product_name': 'Basic 15 ноутбук', 'category_id': None}
+[   2.14s] TOOL OK  resolve_product_identity | 0.309s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 0.6666666666666666}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.14s] STAGE    execute
+[   2.14s] LLM      gpt-6-luna
+[   4.71s] LLM OK   2.57s | in=6734 out=77 total=6811 | cost=$0.000126
+[   4.72s] STAGE    tools
+[   4.73s] TOOL     lookup_product_by_model {'model': 'Basic 15', 'manufacturer': 'DemoTech'}
+[   5.05s] TOOL OK  lookup_product_by_model | 0.317s | {"products": [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms":
+[   5.05s] STAGE    execute
+[   5.06s] LLM      gpt-6-luna
+[   7.96s] LLM OK   2.91s | in=6973 out=193 total=7166 | cost=$0.000194
+[   7.97s] STAGE    tools
+[   7.97s] TOOL     search_manufacturer_documents {'product_id': 103, 'query_text': 'USB-C', 'limit': 20, 'offset': 0}
+[   7.97s] TOOL     search_document_sections {'query_text': 'USB-C', 'product_id': 103, 'document_id': None, 'limit': 20, 'offset': 0}
+[   7.98s] TOOL     get_product_port_details {'product_id': 103, 'port_type': 'USB-C'}
+[   8.30s] TOOL OK  search_document_sections | 0.321s | {"sections": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "[USB]-[C] Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 
+[   8.30s] TOOL OK  get_product_port_details | 0.324s | {"product_id": 103, "ports": [{"product_id": 103, "name": "USB-C", "count": 1, "specs": {"protocol": "USB 3.2", "displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.46s] TOOL OK  search_manufacturer_documents | 0.483s | {"documents": [{"id": 3, "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-10-05"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.46s] STAGE    execute
+[   8.47s] LLM      gpt-6-luna
+[  10.90s] LLM OK   2.43s | in=7612 out=39 total=7651 | cost=$0.000169
+[  10.91s] STAGE    tools
+[  10.91s] TOOL     read_document_excerpt {'section_id': 31, 'max_characters': 3000}
+[  11.23s] TOOL OK  read_document_excerpt | 0.317s | {"id": 31, "document_id": 3, "heading": "Обмеження USB-C", "document_title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-10-05", "content": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній
+[  11.23s] STAGE    execute
+[  11.23s] LLM      gpt-6-luna
+[  14.40s] LLM OK   3.17s | in=7859 out=181 total=8040 | cost=$0.000198
+[  14.40s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 14.41s | LLM: 5 | Tools: 6
+Запитані моделлю tool calls: 6
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=35736 | output=552 | total=36288
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 36288
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=34420 | reasoning output=194
+Cache writes: 1301 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000784 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     12.82     5      0    35736      552        0     $0.000784
+tools                        1.45     0      6        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

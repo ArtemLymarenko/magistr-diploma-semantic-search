@@ -1,0 +1,1015 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 3,
+  "llm_errors": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "tool_call_requests": 7,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.3362,
+      "usage": {
+        "input_tokens": 6577,
+        "output_tokens": 124,
+        "total_tokens": 6701,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6574
+        },
+        "output_token_details": {
+          "reasoning": 33
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.574e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 6.2e-05,
+        "total_usd": 0.00012804
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.2935,
+      "usage": {
+        "input_tokens": 7351,
+        "output_tokens": 256,
+        "total_tokens": 7607,
+        "input_token_details": {
+          "cache_creation": 774,
+          "cache_read": 6574
+        },
+        "output_token_details": {
+          "reasoning": 135
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.574e-05,
+        "cache_write_usd": 9.675e-05,
+        "output_usd": 0.000128,
+        "total_usd": 0.00029079
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.4957,
+      "usage": {
+        "input_tokens": 10032,
+        "output_tokens": 424,
+        "total_tokens": 10456,
+        "input_token_details": {
+          "cache_creation": 2681,
+          "cache_read": 7348
+        },
+        "output_token_details": {
+          "reasoning": 147
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.348e-05,
+        "cache_write_usd": 0.000335125,
+        "output_usd": 0.000212,
+        "total_usd": 0.000620905
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Pro 16",
+        "category_id": null
+      },
+      "tool_call_id": "call_41b8c65e0f24469b864e0b08b6cdd42a",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 102,
+            "name": "DemoTech Pro 16",
+            "model": "Pro 16",
+            "score": 1.0
+          },
+          {
+            "product_id": 105,
+            "name": "DemoTech Studio 16",
+            "model": "Studio 16",
+            "score": 0.5333333333333333
+          },
+          {
+            "product_id": 101,
+            "name": "DemoTech Work 14",
+            "model": "Work 14",
+            "score": 0.46153846153846156
+          },
+          {
+            "product_id": 301,
+            "name": "DemoTech Dock 65",
+            "model": "Dock 65",
+            "score": 0.46153846153846156
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.31,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Game 27",
+        "category_id": null
+      },
+      "tool_call_id": "call_4f97bb3ae19840fe80729f29eaccc244",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 202,
+            "name": "DemoTech Game 27",
+            "model": "Game 27",
+            "score": 1.0
+          },
+          {
+            "product_id": 201,
+            "name": "DemoTech Office 27",
+            "model": "Office 27",
+            "score": 0.5
+          },
+          {
+            "product_id": 204,
+            "name": "DemoTech Creator 27",
+            "model": "Creator 27",
+            "score": 0.47058823529411764
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3149,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Dock 65",
+        "category_id": null
+      },
+      "tool_call_id": "call_8a169de1a1bd4151adb8104cb4104812",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 301,
+            "name": "DemoTech Dock 65",
+            "model": "Dock 65",
+            "score": 1.0
+          },
+          {
+            "product_id": 302,
+            "name": "DemoTech Dock 100",
+            "model": "Dock 100",
+            "score": 0.6666666666666666
+          },
+          {
+            "product_id": 105,
+            "name": "DemoTech Studio 16",
+            "model": "Studio 16",
+            "score": 0.5
+          },
+          {
+            "product_id": 106,
+            "name": "DemoTech Office 15",
+            "model": "Office 15",
+            "score": 0.5
+          },
+          {
+            "product_id": 102,
+            "name": "DemoTech Pro 16",
+            "model": "Pro 16",
+            "score": 0.46153846153846156
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3113,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 102,
+        "language": "uk"
+      },
+      "tool_call_id": "call_X1qoJDHZn4jbZVIP0feafKJs",
+      "output": {
+        "product": {
+          "id": 102,
+          "category_id": 1,
+          "name": "DemoTech Pro 16",
+          "manufacturer": "DemoTech",
+          "model": "Pro 16",
+          "ram_gb": 32,
+          "storage_gb": 1024,
+          "diagonal_inches": 16.0,
+          "resolution": "2560x1600",
+          "refresh_rate_hz": 120.0,
+          "specs": {
+            "storage_type": "SSD"
+          },
+          "ports": [
+            {
+              "product_id": 102,
+              "name": "HDMI",
+              "count": 1,
+              "specs": {
+                "version": "2.1"
+              }
+            },
+            {
+              "product_id": 102,
+              "name": "USB-C",
+              "count": 1,
+              "specs": {
+                "protocol": "Thunderbolt 4",
+                "displayport_alt_mode": true,
+                "power_delivery_input_w": 100
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 2,
+            "title": "Pro 16 — документація",
+            "source_url": "https://docs.example.invalid/demo/2",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          },
+          {
+            "id": 8,
+            "title": "Dock 100 — документація",
+            "source_url": "https://docs.example.invalid/demo/8",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          },
+          {
+            "id": 10,
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4768,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 202,
+        "language": "uk"
+      },
+      "tool_call_id": "call_gPsIrHtTtwBewrzYDyI8oVTx",
+      "output": {
+        "product": {
+          "id": 202,
+          "category_id": 2,
+          "name": "DemoTech Game 27",
+          "manufacturer": "DemoTech",
+          "model": "Game 27",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": 27.0,
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 165.0,
+          "specs": {},
+          "ports": [
+            {
+              "product_id": 202,
+              "name": "DisplayPort",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 202,
+              "name": "HDMI",
+              "count": 1,
+              "specs": {
+                "version": "2.0"
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 5,
+            "title": "Монітори та DP Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/5",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          },
+          {
+            "id": 8,
+            "title": "Dock 100 — документація",
+            "source_url": "https://docs.example.invalid/demo/8",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4856,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 301,
+        "language": "uk"
+      },
+      "tool_call_id": "call_XAN0S0GRFWehrNaXpwQ09Ak6",
+      "output": {
+        "product": {
+          "id": 301,
+          "category_id": 3,
+          "name": "DemoTech Dock 65",
+          "manufacturer": "DemoTech",
+          "model": "Dock 65",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": null,
+          "resolution": null,
+          "refresh_rate_hz": null,
+          "specs": {},
+          "ports": [
+            {
+              "product_id": 301,
+              "name": "DisplayPort",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 301,
+              "name": "USB-C upstream",
+              "count": 1,
+              "specs": {
+                "power_delivery_output_w": 65
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 4,
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4759,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "check_display_mode_support",
+      "arguments": {
+        "product_ids": [
+          102,
+          301,
+          202
+        ],
+        "resolution": "2560×1440",
+        "refresh_rate_hz": 165
+      },
+      "tool_call_id": "call_ZZuyFmeT2loeINxhL7R3IPby",
+      "output": {
+        "compatible": false,
+        "limitations": [
+          {
+            "product_id": 301,
+            "condition": "documented display modes",
+            "modes": [
+              [
+                "2560x1440",
+                75.0
+              ]
+            ]
+          }
+        ],
+        "unverified": [],
+        "parsed_requirements": {
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 165.0
+        },
+        "evidence": [
+          {
+            "section_id": 21,
+            "document_id": 2,
+            "heading": "Живлення та відео",
+            "title": "Pro 16 — документація",
+            "source_url": "https://docs.example.invalid/demo/2",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Pro 16 має Thunderbolt 4, DisplayPort Alt Mode та потребує Power Delivery 100 W для штатного заряджання під навантаженням. Dock 65 передає відео 2560x1440 до 75 Hz, але його 65 W недостатньо для цієї вимоги живлення.",
+            "content": "Pro 16 має Thunderbolt 4, DisplayPort Alt Mode та потребує Power Delivery 100 W для штатного заряджання під навантаженням. Dock 65 передає відео 2560x1440 до 75 Hz, але його 65 W недостатньо для цієї вимоги живлення."
+          },
+          {
+            "section_id": 41,
+            "document_id": 4,
+            "heading": "Вимоги до підключення",
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується.",
+            "content": "Dock 65 потребує USB-C порту хоста з DisplayPort Alt Mode та кабелю з підтримкою відео. Док-станція постачає до 65 W Power Delivery. Один вихід DisplayPort підтримує 2560x1440 до 75 Hz; режим 165 Hz через цю док-станцію не підтримується."
+          },
+          {
+            "section_id": 51,
+            "document_id": 5,
+            "heading": "Режими DisplayPort",
+            "title": "Монітори та DP Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/5",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Office 27 підтримує 2560x1440 75 Hz через DisplayPort. Game 27 підтримує 2560x1440 165 Hz, а також 75 Hz. DP Cable підтримує обидва режими. Через Dock 65 обидва монітори працюють лише до 75 Hz. Для 165 Hz потрібне інше джерело відеосигналу.",
+            "content": "Office 27 підтримує 2560x1440 75 Hz через DisplayPort. Game 27 підтримує 2560x1440 165 Hz, а також 75 Hz. DP Cable підтримує обидва режими. Через Dock 65 обидва монітори працюють лише до 75 Hz. Для 165 Hz потрібне інше джерело відеосигналу."
+          },
+          {
+            "section_id": 81,
+            "document_id": 8,
+            "heading": "Відео та 100 W",
+            "title": "Dock 100 — документація",
+            "source_url": "https://docs.example.invalid/demo/8",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "Dock 100 вимагає DisplayPort Alt Mode і відеокабель USB-C; подає до 100 W. Pro 16 і Studio 16 підтримуються для штатного заряджання під навантаженням через USB-C Video 100 Cable. Один Game 27 через DisplayPort і DP Cable працює на 2560x1440",
+            "content": "Dock 100 вимагає DisplayPort Alt Mode і відеокабель USB-C; подає до 100 W. Pro 16 і Studio 16 підтримуються для штатного заряджання під навантаженням через USB-C Video 100 Cable. Один Game 27 через DisplayPort і DP Cable працює на 2560x1440 165 Hz; Creator 27 працює на 3840x2160 60 Hz."
+          },
+          {
+            "section_id": 101,
+            "document_id": 10,
+            "heading": "Відео та Power Delivery",
+            "title": "USB-C Video 100 Cable — документація",
+            "source_url": "https://docs.example.invalid/demo/10",
+            "source_version": "v1",
+            "updated_at": "2026-10-05",
+            "excerpt": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і моніто",
+            "content": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і монітором потрібен окремий DP Cable."
+          }
+        ],
+        "scope": "Catalog rules; omitted components and unparsed conditions require verification.",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 9,
+          "added_delay_ms": 1350.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 1.42,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Game 27",
+        "category_id": null
+      },
+      "tool_call_id": "call_4f97bb3ae19840fe80729f29eaccc244",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Pro 16",
+        "category_id": null
+      },
+      "tool_call_id": "call_41b8c65e0f24469b864e0b08b6cdd42a",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Dock 65",
+        "category_id": null
+      },
+      "tool_call_id": "call_8a169de1a1bd4151adb8104cb4104812",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 202,
+        "language": "uk"
+      },
+      "tool_call_id": "call_gPsIrHtTtwBewrzYDyI8oVTx",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 102,
+        "language": "uk"
+      },
+      "tool_call_id": "call_X1qoJDHZn4jbZVIP0feafKJs",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 301,
+        "language": "uk"
+      },
+      "tool_call_id": "call_XAN0S0GRFWehrNaXpwQ09Ak6",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "check_display_mode_support",
+      "arguments": {
+        "product_ids": [
+          102,
+          301,
+          202
+        ],
+        "resolution": "2560×1440",
+        "refresh_rate_hz": 165
+      },
+      "tool_call_id": "call_ZZuyFmeT2loeINxhL7R3IPby",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Ні. Через Dock 65 Game 27 обмежений режимом 2560×1440 до 75 Гц; 165 Гц через цю док-станцію не підтримується. Документація також зазначає, що Dock 65 подає до 65 Вт, тоді як Pro 16 потребує 100 Вт для штатного заряджання під навантаженням. Джерела: Pro 16, документ 2, розділ 21; Dock 65, документ 4, розділ 41; Game 27/кабелі, документ 5, розділ 51.",
+        "data": {
+          "product_ids": {
+            "laptop": 102,
+            "dock": 301,
+            "monitor": 202
+          },
+          "supported_mode_through_dock": {
+            "resolution": "2560x1440",
+            "max_refresh_rate_hz": 75
+          },
+          "requested_mode_supported": false,
+          "power_delivery": {
+            "dock_max_w": 65,
+            "laptop_required_w_under_load": 100
+          },
+          "source_documents": [
+            {
+              "document_id": 2,
+              "section_id": 21,
+              "version": "v1"
+            },
+            {
+              "document_id": 4,
+              "section_id": 41,
+              "version": "v1"
+            },
+            {
+              "document_id": 5,
+              "section_id": 51,
+              "version": "v1"
+            }
+          ]
+        }
+      },
+      "tool_call_id": "call_EFg4VJA7N2Lr5ZFW06vslhdY",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 23960,
+  "output_tokens": 804,
+  "total_tokens": 24764,
+  "cached_input_tokens": 20496,
+  "reasoning_output_tokens": 315,
+  "cache_write_input_tokens": 3455,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 91,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.4828,
+      "input_tokens": 91,
+      "estimated_cost_usd": 1.183e-05,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "a3ba7cce6beecf149e50443431b49890c2159e1df975a4c5e519f9cbfa8fd790",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-3",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "compatibility",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.001051565,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.6713631669990718,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 91,
+      "estimated_cost_usd": 1.183e-05,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 12.140367208980024,
+      "llm_calls": 3,
+      "tool_calls": 0,
+      "input_tokens": 23960,
+      "output_tokens": 804,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.001039735,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 1.7571221659891307,
+      "llm_calls": 0,
+      "tool_calls": 7,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.001,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0019,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0721,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1318,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.8018,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.48s | input=91 | cost=$0.00001183"
+    },
+    {
+      "elapsed_s": 0.8045,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.806,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.1421,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.34s | in=6577 out=124 total=6701 | cost=$0.000128"
+    },
+    {
+      "elapsed_s": 3.1435,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 3.1459,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Game 27', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.1486,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Pro 16', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.1506,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.4586,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.310s | {\"candidates\": [{\"product_id\": 102, \"name\": \"DemoTech Pro 16\", \"model\": \"Pro 16\", \"score\": 1.0}, {\"product_id\": 105, \"name\": \"DemoTech Studio 16\", \"model\": \"Studio 16\", \"score\": 0.5333333333333333}, {\"product_id\": 101, \"name\": \"DemoTech Work 14\", \"model\": \"Work 14\", \"score\": 0.46153846153846156}, {\"product_id\": 301, \"name\": \"DemoTech Dock 65\", \"model\": \"Dock 65\""
+    },
+    {
+      "elapsed_s": 3.4608,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.315s | {\"candidates\": [{\"product_id\": 202, \"name\": \"DemoTech Game 27\", \"model\": \"Game 27\", \"score\": 1.0}, {\"product_id\": 201, \"name\": \"DemoTech Office 27\", \"model\": \"Office 27\", \"score\": 0.5}, {\"product_id\": 204, \"name\": \"DemoTech Creator 27\", \"model\": \"Creator 27\", \"score\": 0.47058823529411764}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simulation"
+    },
+    {
+      "elapsed_s": 3.4619,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.311s | {\"candidates\": [{\"product_id\": 301, \"name\": \"DemoTech Dock 65\", \"model\": \"Dock 65\", \"score\": 1.0}, {\"product_id\": 302, \"name\": \"DemoTech Dock 100\", \"model\": \"Dock 100\", \"score\": 0.6666666666666666}, {\"product_id\": 105, \"name\": \"DemoTech Studio 16\", \"model\": \"Studio 16\", \"score\": 0.5}, {\"product_id\": 106, \"name\": \"DemoTech Office 15\", \"model\": \"Office 15\", \"score"
+    },
+    {
+      "elapsed_s": 3.4631,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.4639,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 7.7574,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.29s | in=7351 out=256 total=7607 | cost=$0.000291"
+    },
+    {
+      "elapsed_s": 7.761,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 7.7644,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 202, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 7.7682,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 102, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 7.772,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "check_display_mode_support {'product_ids': [102, 301, 202], 'resolution': '2560×1440', 'refresh_rate_hz': 165}"
+    },
+    {
+      "elapsed_s": 7.7741,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 301, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 8.2452,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.477s | {\"product\": {\"id\": 102, \"category_id\": 1, \"name\": \"DemoTech Pro 16\", \"manufacturer\": \"DemoTech\", \"model\": \"Pro 16\", \"ram_gb\": 32, \"storage_gb\": 1024, \"diagonal_inches\": 16.0, \"resolution\": \"2560x1600\", \"refresh_rate_hz\": 120.0, \"specs\": {\"storage_type\": \"SSD\"}, \"ports\": [{\"product_id\": 102, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"2.1\"}}, {\"product_id\": 1"
+    },
+    {
+      "elapsed_s": 8.2502,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.476s | {\"product\": {\"id\": 301, \"category_id\": 3, \"name\": \"DemoTech Dock 65\", \"manufacturer\": \"DemoTech\", \"model\": \"Dock 65\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {}, \"ports\": [{\"product_id\": 301, \"name\": \"DisplayPort\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 301, \"name\": \"USB-C"
+    },
+    {
+      "elapsed_s": 8.2537,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.486s | {\"product\": {\"id\": 202, \"category_id\": 2, \"name\": \"DemoTech Game 27\", \"manufacturer\": \"DemoTech\", \"model\": \"Game 27\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": 27.0, \"resolution\": \"2560x1440\", \"refresh_rate_hz\": 165.0, \"specs\": {}, \"ports\": [{\"product_id\": 202, \"name\": \"DisplayPort\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 202, \"name\""
+    },
+    {
+      "elapsed_s": 9.1927,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "check_display_mode_support | 1.420s | {\"compatible\": false, \"limitations\": [{\"product_id\": 301, \"condition\": \"documented display modes\", \"modes\": [[\"2560x1440\", 75.0]]}], \"unverified\": [], \"parsed_requirements\": {\"resolution\": \"2560x1440\", \"refresh_rate_hz\": 165.0}, \"evidence\": [{\"section_id\": 21, \"document_id\": 2, \"heading\": \"Живлення та відео\", \"title\": \"Pro 16 — документація\", \"source_url\": \"ht"
+    },
+    {
+      "elapsed_s": 9.2004,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 9.205,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 14.7007,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.50s | in=10032 out=424 total=10456 | cost=$0.000621"
+    },
+    {
+      "elapsed_s": 14.7069,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 14.7144,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 14.7144,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 24051,
+  "total_api_tokens": 24855
+}

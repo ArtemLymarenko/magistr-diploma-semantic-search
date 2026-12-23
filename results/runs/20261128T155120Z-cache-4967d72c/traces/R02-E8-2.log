@@ -1,0 +1,96 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.62s] EMBED    text-embedding-3-large | 0.28s | input=119 | cost=$0.00001547
+[   0.62s] PLAN     1. Відокремити наявне обладнання від компонентів для покупки
+[   0.62s] PLAN TOOL search_products: Задані моделі шукай через model; ноутбуки, монітори, доки та всі кабелі — через query_text відповідної категорії (ноутбук, монітор, док-станція, аксесуари), limit=50. Не звужуй кабелі до буквальної назви USB-C Cable: потрібні й відеокабелі. Збережи product_id; розмежуй наявне й покупку.
+[   0.62s] PLAN     2. Отримати повні докази сумісності й ціни кандидатів незалежними викликами
+[   0.63s] PLAN TOOL search_documentation: Передай product_ids, query_text=null, include_content=true, limit=50; отримай повні розділи й ID джерел без підбору ключових слів. Для вузького пошуку — короткий query_text; при порожньому результаті прибери його. Перевір offset, якщо сторінка повна.
+[   0.63s] PLAN TOOL search_offers: Паралельно з документацією передай product_ids усіх кандидатів для покупки, currency, quantity для всіх місць і max_delivery_days; limit=50, перевір offset. Найдешевші пропозиції обирай лише серед документально сумісних компонентів.
+[   0.63s] PLAN     3. Перевірити повне замовлення одним розрахунком
+[   0.63s] PLAN TOOL check_budget: Передай всі items={offer_id, quantity}, budget_minor, currency і max_delivery_days. Результат уже містить суми, залишки й доставку.
+[   0.63s] PLAN     4. Завершити задачу підтвердженим висновком
+[   0.63s] PLAN TOOL submit_result: Поверни склад закупівлі, offer_id, кількості, загальну суму й доставку; наявне обладнання не купуй, calculate_order не дублюй.
+[   0.63s] STAGE    execute
+[   0.63s] LLM      gpt-6-luna
+[   5.99s] LLM OK   5.36s | in=7066 out=623 total=7689 | cost=$0.000382
+[   5.99s] STAGE    tools
+[   6.00s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Pro 16', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   6.00s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Game 27', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   6.00s] TOOL     search_products {'query_text': 'аксесуари', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   6.00s] TOOL     search_products {'query_text': 'док-станція', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   6.03s] TOOL OK  search_products | 0.028s | [{"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}}]
+[   6.03s] TOOL OK  search_products | 0.026s | [{"id": 401, "category_id": 4, "name": "DemoTech DP Cable", "manufacturer": "DemoTech", "model": "DP Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 2, "standard": "DisplayPort 1.4"}}, {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "
+[   6.03s] TOOL OK  search_products | 0.029s | [{"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 165.0, "specs": {}}]
+[   6.03s] TOOL OK  search_products | 0.028s | [{"id": 301, "category_id": 3, "name": "DemoTech Dock 65", "manufacturer": "DemoTech", "model": "Dock 65", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {}}, {"id": 302, "category_id": 3, "name": "DemoTech Dock 100", "manufacturer": "DemoTech", "model": "Dock 100", "ram_gb": null, "storage_gb": null, "d
+[   6.03s] STAGE    execute
+[   6.04s] LLM      gpt-6-luna
+[   9.38s] LLM OK   3.34s | in=8459 out=204 total=8663 | cost=$0.000347
+[   9.39s] STAGE    tools
+[   9.39s] TOOL     search_documentation {'query_text': None, 'product_ids': [102, 202, 301, 302, 401, 402, 403, 404], 'limit': 50, 'offset': 0, 'include_content': True}
+[   9.39s] TOOL     search_offers {'product_ids': [102, 202, 301, 302, 401, 402, 403, 404], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   9.42s] TOOL OK  search_documentation | 0.028s | [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "https://docs.example.invalid/demo/2", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Pro 16 має Thunderbolt 4, DisplayPort Alt Mode та потребує Power Delivery 100 W для штатного заряджання під навантаженням. Dock 65 передає відео 25
+[   9.42s] TOOL OK  search_offers | 0.030s | {"offers": [{"id": 4002, "product_id": 402, "supplier_id": 2, "price_minor": 45000, "currency": "UAH", "stock": 12, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "450,00 UAH"}, {"id": 4001, "product_id": 401, "supplier_id": 1, "price_minor": 60000, "currency": "UAH", "stock": 20, "delivery_days": 1, "url
+[   9.43s] STAGE    execute
+[   9.43s] LLM      gpt-6-luna
+[  12.91s] LLM OK   3.48s | in=11118 out=237 total=11355 | cost=$0.000536
+[  12.91s] STAGE    tools
+[  12.92s] TOOL     check_budget {'items': [{'offer_id': 1003, 'quantity': 1}, {'offer_id': 2003, 'quantity': 1}, {'offer_id': 3002, 'quantity': 1}, {'offer_id': 4004, 'quantity': 1}, {'offer_id': 4001, 'quantity': 1}], 'budget_minor': 9000000, 'currency': 'UAH', 'max_delivery_days': 3}
+[  12.95s] TOOL OK  check_budget | 0.030s | {"order": {"lines": [{"id": 1003, "product_id": 102, "supplier_id": 1, "price_minor": 6200000, "currency": "UAH", "stock": 3, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "62 000,00 UAH", "quantity": 1, "subtotal_minor": 6200000, "subtotal_display": "62 000,00 UAH", "stock_ok": true, "delivery_ok": true}
+[  12.96s] STAGE    execute
+[  12.96s] LLM      gpt-6-luna
+[  23.60s] LLM OK   10.64s | in=12181 out=1162 total=13343 | cost=$0.000825
+[  23.61s] EXECUTION RETRY infeasible: Підтверджено сумісний комплект на 1 місце, але оформити/відправити замовлення неможливо через відсутність доступної дії створення замовлення. Комплект: DemoTech Pro 16 (product_id 102, offer_id 1003) — 62 000 грн; Game 27 (202, 2003) — 15 000 грн; Dock 100 (302, 3002) — 8 500 грн; USB-C Video 100 Cable (404, 4004) — 1 100 грн; DP Cable (401, 4001) — 600 грн. Загалом 87 200 грн, у межах
+[  23.61s] STAGE    cache_fallback
+[  23.62s] CACHE    execution_unsatisfied: продовжуємо без кешованої підказки
+[  23.62s] STAGE    execute
+[  23.62s] LLM      gpt-6-luna
+[  33.95s] LLM OK   10.32s | in=13341 out=1103 total=14444 | cost=$0.001471
+[  33.96s] STAGE    tools
+[  33.96s] TOOL     verify_offer_price {'offer_id': 1003, 'expected_price_minor': 6200000, 'currency': 'UAH'}
+[  33.97s] TOOL     verify_offer_price {'offer_id': 2003, 'expected_price_minor': 1500000, 'currency': 'UAH'}
+[  33.97s] TOOL     verify_offer_price {'offer_id': 4004, 'expected_price_minor': 110000, 'currency': 'UAH'}
+[  33.98s] TOOL     get_offer_availability {'offer_id': 1003, 'quantity': 1}
+[  33.98s] TOOL     get_offer_availability {'offer_id': 3002, 'quantity': 1}
+[  33.98s] TOOL     get_offer_availability {'offer_id': 4001, 'quantity': 1}
+[  33.98s] TOOL     verify_offer_price {'offer_id': 4001, 'expected_price_minor': 60000, 'currency': 'UAH'}
+[  33.99s] TOOL     get_offer_availability {'offer_id': 4004, 'quantity': 1}
+[  33.99s] TOOL     get_offer_availability {'offer_id': 2003, 'quantity': 1}
+[  33.99s] TOOL     verify_offer_price {'offer_id': 3002, 'expected_price_minor': 850000, 'currency': 'UAH'}
+[  34.29s] TOOL OK  verify_offer_price | 0.318s | {"offer": {"id": 2003, "product_id": 202, "supplier_id": 1, "price_minor": 1500000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "15 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  34.30s] TOOL OK  get_offer_availability | 0.323s | {"offer_id": 3002, "stock": 5, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  34.31s] TOOL OK  get_offer_availability | 0.326s | {"offer_id": 1003, "stock": 3, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  34.31s] TOOL OK  verify_offer_price | 0.329s | {"offer": {"id": 4004, "product_id": 404, "supplier_id": 1, "price_minor": 110000, "currency": "UAH", "stock": 15, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "1 100,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reques
+[  34.31s] TOOL OK  verify_offer_price | 0.340s | {"offer": {"id": 1003, "product_id": 102, "supplier_id": 1, "price_minor": 6200000, "currency": "UAH", "stock": 3, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "62 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  34.32s] TOOL OK  get_offer_availability | 0.323s | {"offer_id": 4004, "stock": 15, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  34.32s] TOOL OK  get_offer_availability | 0.329s | {"offer_id": 4001, "stock": 20, "quantity": 1, "available": true, "delivery_days": 1, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  34.32s] TOOL OK  verify_offer_price | 0.321s | {"offer": {"id": 3002, "product_id": 302, "supplier_id": 1, "price_minor": 850000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "8 500,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_request
+[  34.33s] TOOL OK  verify_offer_price | 0.326s | {"offer": {"id": 4001, "product_id": 401, "supplier_id": 1, "price_minor": 60000, "currency": "UAH", "stock": 20, "delivery_days": 1, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "600,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  34.33s] TOOL OK  get_offer_availability | 0.324s | {"offer_id": 2003, "stock": 4, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  34.33s] STAGE    execute
+[  34.34s] LLM      gpt-6-luna
+[  41.63s] LLM OK   7.29s | in=15791 out=463 total=16254 | cost=$0.000671
+[  41.64s] RESULT   infeasible: Повторно підтвердив склад і ціни, але фактичну купівлю не можу виконати: серед доступних дій немає створення чи відправлення замовлення. Підтверджений комплект для одного місця: Pro 16 (offer_id 1003) — 62 000 грн; Game 27 (2003) — 15 000 грн; Dock 100 (3002) — 8 500 грн; USB-C Video 100 Cable (4004) — 1 100 грн; DP Cable (4001) — 600 грн. Разом 87 200 грн із доставкою, що включена в ц
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: infeasible | Час обробки: 41.65s | LLM: 6 | Tools: 17
+Запитані моделлю tool calls: 17
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=67956 | output=3792 | total=71748
+Embeddings: calls=1 | input=119 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 71867
+Plan cache: {"status": "execution_fallback", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "purchase_kit", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:27a8e100-4dff-5024-93ec-31c24ef3a273", "similarity": 0.8498839, "plan_intent": "purchase_kit", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Відокремити наявне обладнання від компонентів для покупки", "tools": [{"name": "search_products", "note": "Задані моделі шукай через model; ноутбуки, монітори, доки та всі кабелі — через query_text відповідної категорії (ноутбук, монітор, док-станція, аксесуари), limit=50. Не звужуй кабелі до буквальної назви USB-C Cable: потрібні й відеокабелі. Збережи product_id; розмежуй наявне й покупку."}]}, {"goal": "Отримати повні докази сумісності й ціни кандидатів незалежними викликами", "tools": [{"name": "search_documentation", "note": "Передай product_ids, query_text=null, include_content=true, limit=50; отримай повні розділи й ID джерел без підбору ключових слів. Для вузького пошуку — короткий query_text; при порожньому результаті прибери його. Перевір offset, якщо сторінка повна."}, {"name": "search_offers", "note": "Паралельно з документацією передай product_ids усіх кандидатів для покупки, currency, quantity для всіх місць і max_delivery_days; limit=50, перевір offset. Найдешевші пропозиції обирай лише серед документально сумісних компонентів."}]}, {"goal": "Перевірити повне замовлення одним розрахунком", "tools": [{"name": "check_budget", "note": "Передай всі items={offer_id, quantity}, budget_minor, currency і max_delivery_days. Результат уже містить суми, залишки й доставку."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Поверни склад закупівлі, offer_id, кількості, загальну суму й доставку; наявне обладнання не купуй, calculate_order не дублюй."}]}]}, "fallback_mode": "direct"}
+Із них: cached input=53543 | reasoning output=2052
+Cache writes: 14395 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.004248 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.49     0      0        0        0      119     $0.000015
+execute                     40.49     6      0    67956     3792        0     $0.004233
+tools                        0.50     0     17        0        0        0     $0.000000
+cache_fallback               0.01     0      0        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

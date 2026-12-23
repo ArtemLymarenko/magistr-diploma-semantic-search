@@ -1,0 +1,1430 @@
+{
+  "mode": "direct",
+  "model": "gpt-6-luna",
+  "status": "infeasible",
+  "llm_calls": 7,
+  "llm_errors": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "tool_call_requests": 12,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.6633,
+      "usage": {
+        "input_tokens": 6590,
+        "output_tokens": 158,
+        "total_tokens": 6748,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6587
+        },
+        "output_token_details": {
+          "reasoning": 67
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.587e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 7.9e-05,
+        "total_usd": 0.00014517
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.5336,
+      "usage": {
+        "input_tokens": 7408,
+        "output_tokens": 292,
+        "total_tokens": 7700,
+        "input_token_details": {
+          "cache_creation": 818,
+          "cache_read": 6587
+        },
+        "output_token_details": {
+          "reasoning": 120
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.587e-05,
+        "cache_write_usd": 0.00010225,
+        "output_usd": 0.000146,
+        "total_usd": 0.00031442
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.2985,
+      "usage": {
+        "input_tokens": 9286,
+        "output_tokens": 156,
+        "total_tokens": 9442,
+        "input_token_details": {
+          "cache_creation": 1878,
+          "cache_read": 7405
+        },
+        "output_token_details": {
+          "reasoning": 117
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.405e-05,
+        "cache_write_usd": 0.00023475,
+        "output_usd": 7.8e-05,
+        "total_usd": 0.0003871
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.2765,
+      "usage": {
+        "input_tokens": 9597,
+        "output_tokens": 170,
+        "total_tokens": 9767,
+        "input_token_details": {
+          "cache_creation": 311,
+          "cache_read": 9283
+        },
+        "output_token_details": {
+          "reasoning": 97
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 9.283e-05,
+        "cache_write_usd": 3.8875e-05,
+        "output_usd": 8.5e-05,
+        "total_usd": 0.000217005
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.5942,
+      "usage": {
+        "input_tokens": 10036,
+        "output_tokens": 71,
+        "total_tokens": 10107,
+        "input_token_details": {
+          "cache_creation": 439,
+          "cache_read": 9594
+        },
+        "output_token_details": {
+          "reasoning": 23
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 9.594e-05,
+        "cache_write_usd": 5.4875e-05,
+        "output_usd": 3.55e-05,
+        "total_usd": 0.000186615
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.6095,
+      "usage": {
+        "input_tokens": 10451,
+        "output_tokens": 500,
+        "total_tokens": 10951,
+        "input_token_details": {
+          "cache_creation": 415,
+          "cache_read": 10033
+        },
+        "output_token_details": {
+          "reasoning": 184
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 0.00010033,
+        "cache_write_usd": 5.1875e-05,
+        "output_usd": 0.00025,
+        "total_usd": 0.000402505
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.1092,
+      "usage": {
+        "input_tokens": 11330,
+        "output_tokens": 431,
+        "total_tokens": 11761,
+        "input_token_details": {
+          "cache_creation": 879,
+          "cache_read": 10448
+        },
+        "output_token_details": {
+          "reasoning": 186
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 0.00010448,
+        "cache_write_usd": 0.000109875,
+        "output_usd": 0.0002155,
+        "total_usd": 0.000430155
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "USB-C Cable",
+        "category_id": null
+      },
+      "tool_call_id": "call_c74e6443fe334b5297f735a1e96d3c59",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 402,
+            "name": "DemoTech USB-C Cable",
+            "model": "USB-C Cable",
+            "score": 1.0
+          },
+          {
+            "product_id": 403,
+            "name": "DemoTech USB-C Video 65 Cable",
+            "model": "USB-C Video 65 Cable",
+            "score": 0.7096774193548387
+          },
+          {
+            "product_id": 404,
+            "name": "DemoTech USB-C Video 100 Cable",
+            "model": "USB-C Video 100 Cable",
+            "score": 0.6875
+          },
+          {
+            "product_id": 401,
+            "name": "DemoTech DP Cable",
+            "model": "DP Cable",
+            "score": 0.631578947368421
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3218,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_402ab9fe651c4435b740b62659d012f4",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 101,
+            "name": "DemoTech Work 14",
+            "model": "Work 14",
+            "score": 1.0
+          },
+          {
+            "product_id": 302,
+            "name": "DemoTech Dock 100",
+            "model": "Dock 100",
+            "score": 0.5333333333333333
+          },
+          {
+            "product_id": 102,
+            "name": "DemoTech Pro 16",
+            "model": "Pro 16",
+            "score": 0.46153846153846156
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3213,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Dock 65",
+        "category_id": null
+      },
+      "tool_call_id": "call_554bb23f91e04ac083e7f065ebaebdec",
+      "output": {
+        "candidates": [
+          {
+            "product_id": 301,
+            "name": "DemoTech Dock 65",
+            "model": "Dock 65",
+            "score": 1.0
+          },
+          {
+            "product_id": 302,
+            "name": "DemoTech Dock 100",
+            "model": "Dock 100",
+            "score": 0.6666666666666666
+          },
+          {
+            "product_id": 105,
+            "name": "DemoTech Studio 16",
+            "model": "Studio 16",
+            "score": 0.5
+          },
+          {
+            "product_id": 106,
+            "name": "DemoTech Office 15",
+            "model": "Office 15",
+            "score": 0.5
+          },
+          {
+            "product_id": 102,
+            "name": "DemoTech Pro 16",
+            "model": "Pro 16",
+            "score": 0.46153846153846156
+          }
+        ],
+        "method": "string similarity; confirm ambiguous candidates",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3194,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 301,
+        "query_text": "USB-C video power delivery",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_gFHY5OmNh7O7emfRtcIlbBSy",
+      "output": {
+        "documents": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.479,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 101,
+        "query_text": "USB-C video power delivery",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_uIqZwIS9VXQRFPM0TdCxf3G1",
+      "output": {
+        "documents": [],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4883,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 301,
+        "language": "uk"
+      },
+      "tool_call_id": "call_zwrE5UabgW1z0txrU3vKBfBk",
+      "output": {
+        "product": {
+          "id": 301,
+          "category_id": 3,
+          "name": "DemoTech Dock 65",
+          "manufacturer": "DemoTech",
+          "model": "Dock 65",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": null,
+          "resolution": null,
+          "refresh_rate_hz": null,
+          "specs": {},
+          "ports": [
+            {
+              "product_id": 301,
+              "name": "DisplayPort",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 301,
+              "name": "USB-C upstream",
+              "count": 1,
+              "specs": {
+                "power_delivery_output_w": 65
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 4,
+            "title": "Dock 65 — документація",
+            "source_url": "https://docs.example.invalid/demo/4",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4859,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 101,
+        "language": "uk"
+      },
+      "tool_call_id": "call_GY85aXGGG4WZHkbG1N8wKv1I",
+      "output": {
+        "product": {
+          "id": 101,
+          "category_id": 1,
+          "name": "DemoTech Work 14",
+          "manufacturer": "DemoTech",
+          "model": "Work 14",
+          "ram_gb": 16,
+          "storage_gb": 512,
+          "diagonal_inches": 14.0,
+          "resolution": "1920x1200",
+          "refresh_rate_hz": 60.0,
+          "specs": {
+            "storage_type": "SSD"
+          },
+          "ports": [
+            {
+              "product_id": 101,
+              "name": "HDMI",
+              "count": 1,
+              "specs": {
+                "version": "2.0"
+              }
+            },
+            {
+              "product_id": 101,
+              "name": "USB-C",
+              "count": 1,
+              "specs": {
+                "protocol": "USB4",
+                "displayport_alt_mode": true,
+                "power_delivery_input_w": 65
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 1,
+            "title": "Work 14 — документація",
+            "source_url": "https://docs.example.invalid/demo/1",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4903,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "find_compatible_cables",
+      "arguments": {
+        "source_product_id": 101,
+        "target_product_id": 301,
+        "video_required": true,
+        "required_power_w": 65,
+        "limit": 10
+      },
+      "tool_call_id": "call_yvmXbrsjKNAahBWnGkxScj1k",
+      "output": {
+        "cables": [
+          {
+            "product": {
+              "id": 403,
+              "category_id": 4,
+              "name": "DemoTech USB-C Video 65 Cable",
+              "manufacturer": "DemoTech",
+              "model": "USB-C Video 65 Cable",
+              "ram_gb": null,
+              "storage_gb": null,
+              "diagonal_inches": null,
+              "resolution": null,
+              "refresh_rate_hz": null,
+              "category_name": "Аксесуари",
+              "specs": {
+                "length_m": 1,
+                "video_supported": true,
+                "power_delivery_w": 65
+              }
+            },
+            "evidence": [
+              {
+                "section_id": 61,
+                "document_id": 6,
+                "heading": "Відео та Power Delivery",
+                "title": "USB-C Video 65 Cable — документація",
+                "source_url": "https://docs.example.invalid/demo/6",
+                "source_version": "v1",
+                "updated_at": "2026-10-05",
+                "excerpt": "USB-C Video 65 Cable підтримує передавання відео DisplayPort Alt Mode та USB Power Delivery 65 W. Кабель підтримується для підключення Work 14 до Dock 65: один зовнішній монітор 2560x1440 до 75 Hz і заряджання ноутбука 65 W. Між Dock 65 та ",
+                "content": "USB-C Video 65 Cable підтримує передавання відео DisplayPort Alt Mode та USB Power Delivery 65 W. Кабель підтримується для підключення Work 14 до Dock 65: один зовнішній монітор 2560x1440 до 75 Hz і заряджання ноутбука 65 W. Між Dock 65 та Office 27 використовується окремий DP Cable. Це не підтверджує властивості іншого продукту USB-C Cable."
+              }
+            ]
+          },
+          {
+            "product": {
+              "id": 404,
+              "category_id": 4,
+              "name": "DemoTech USB-C Video 100 Cable",
+              "manufacturer": "DemoTech",
+              "model": "USB-C Video 100 Cable",
+              "ram_gb": null,
+              "storage_gb": null,
+              "diagonal_inches": null,
+              "resolution": null,
+              "refresh_rate_hz": null,
+              "category_name": "Аксесуари",
+              "specs": {
+                "length_m": 2,
+                "video_supported": true,
+                "power_delivery_w": 100
+              }
+            },
+            "evidence": [
+              {
+                "section_id": 101,
+                "document_id": 10,
+                "heading": "Відео та Power Delivery",
+                "title": "USB-C Video 100 Cable — документація",
+                "source_url": "https://docs.example.invalid/demo/10",
+                "source_version": "v1",
+                "updated_at": "2026-10-05",
+                "excerpt": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і моніто",
+                "content": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і монітором потрібен окремий DP Cable."
+              }
+            ]
+          }
+        ],
+        "endpoint_interfaces": [
+          "displayport",
+          "hdmi",
+          "usb-c"
+        ],
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 9,
+          "added_delay_ms": 1350.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 1.4377,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_lowest_price_offer",
+      "arguments": {
+        "product_id": 403,
+        "currency": "UAH",
+        "quantity": 1,
+        "max_delivery_days": 3
+      },
+      "tool_call_id": "call_jVpLJH8crqQNgq0dTqvAV6VD",
+      "output": {
+        "offer": {
+          "id": 4003,
+          "product_id": 403,
+          "supplier_id": 1,
+          "price_minor": 70000,
+          "currency": "UAH",
+          "stock": 20,
+          "delivery_days": 2,
+          "url": null,
+          "terms": "Доставка включена в ціну.",
+          "updated_at": "2026-10-05",
+          "price_display": "700,00 UAH"
+        },
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4736,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 4003,
+        "quantity": 1
+      },
+      "tool_call_id": "call_vyQn1lPEGDmNiayrlE5OIdYb",
+      "output": {
+        "offer_id": 4003,
+        "stock": 20,
+        "quantity": 1,
+        "available": true,
+        "delivery_days": 2,
+        "updated_at": "2026-10-05",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3118,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 4003,
+        "expected_price_minor": 70000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_8suFk47IAJubz6L2g2BGqWJy",
+      "output": {
+        "offer": {
+          "id": 4003,
+          "product_id": 403,
+          "supplier_id": 1,
+          "price_minor": 70000,
+          "currency": "UAH",
+          "stock": 20,
+          "delivery_days": 2,
+          "url": null,
+          "terms": "Доставка включена в ціну.",
+          "updated_at": "2026-10-05",
+          "price_display": "700,00 UAH"
+        },
+        "price_matches": true,
+        "currency_matches": true,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3302,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "validate_order_budget",
+      "arguments": {
+        "items": [
+          {
+            "offer_id": 4003,
+            "quantity": 1
+          }
+        ],
+        "budget_minor": 100000,
+        "currency": "UAH",
+        "max_delivery_days": 3
+      },
+      "tool_call_id": "call_BbDWd7lOwq6n35HKMgI8hpKZ",
+      "output": {
+        "order": {
+          "lines": [
+            {
+              "id": 4003,
+              "product_id": 403,
+              "supplier_id": 1,
+              "price_minor": 70000,
+              "currency": "UAH",
+              "stock": 20,
+              "delivery_days": 2,
+              "url": null,
+              "terms": "Доставка включена в ціну.",
+              "updated_at": "2026-10-05",
+              "price_display": "700,00 UAH",
+              "quantity": 1,
+              "subtotal_minor": 70000,
+              "subtotal_display": "700,00 UAH",
+              "stock_ok": true,
+              "delivery_ok": true
+            }
+          ],
+          "missing_offer_ids": [],
+          "complete": true,
+          "totals_minor_by_currency": {
+            "UAH": 70000
+          },
+          "totals_display_by_currency": {
+            "UAH": "700,00 UAH"
+          },
+          "max_delivery_days": 2,
+          "fulfillable": true,
+          "note": "Суми окремо за валютами; лише ціни пропозицій, без додаткових витрат доставки."
+        },
+        "budget_minor": 100000,
+        "currency": "UAH",
+        "within_budget": true,
+        "remaining_minor": 30000,
+        "budget_display": "1 000,00 UAH",
+        "total_display": "700,00 UAH",
+        "remaining_display": "300,00 UAH",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3137,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 2,
+  "result_retries": 0,
+  "execution_retries": 1,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "USB-C Cable",
+        "category_id": null
+      },
+      "tool_call_id": "call_c74e6443fe334b5297f735a1e96d3c59",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Work 14",
+        "category_id": null
+      },
+      "tool_call_id": "call_402ab9fe651c4435b740b62659d012f4",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "resolve_product_identity",
+      "arguments": {
+        "product_name": "Dock 65",
+        "category_id": null
+      },
+      "tool_call_id": "call_554bb23f91e04ac083e7f065ebaebdec",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "find_compatible_cables",
+      "arguments": {
+        "source_product_id": 101,
+        "target_product_id": 301,
+        "video_required": true,
+        "required_power_w": 65,
+        "limit": 10
+      },
+      "tool_call_id": "call_yvmXbrsjKNAahBWnGkxScj1k",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 101,
+        "language": "uk"
+      },
+      "tool_call_id": "call_GY85aXGGG4WZHkbG1N8wKv1I",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 301,
+        "language": "uk"
+      },
+      "tool_call_id": "call_zwrE5UabgW1z0txrU3vKBfBk",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 101,
+        "query_text": "USB-C video power delivery",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_uIqZwIS9VXQRFPM0TdCxf3G1",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_manufacturer_documents",
+      "arguments": {
+        "product_id": 301,
+        "query_text": "USB-C video power delivery",
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_gFHY5OmNh7O7emfRtcIlbBSy",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_lowest_price_offer",
+      "arguments": {
+        "product_id": 403,
+        "currency": "UAH",
+        "quantity": 1,
+        "max_delivery_days": 3
+      },
+      "tool_call_id": "call_jVpLJH8crqQNgq0dTqvAV6VD",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 4003,
+        "expected_price_minor": 70000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_8suFk47IAJubz6L2g2BGqWJy",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 4003,
+        "quantity": 1
+      },
+      "tool_call_id": "call_vyQn1lPEGDmNiayrlE5OIdYb",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "validate_order_budget",
+      "arguments": {
+        "items": [
+          {
+            "offer_id": 4003,
+            "quantity": 1
+          }
+        ],
+        "budget_minor": 100000,
+        "currency": "UAH",
+        "max_delivery_days": 3
+      },
+      "tool_call_id": "call_BbDWd7lOwq6n35HKMgI8hpKZ",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "infeasible",
+        "answer": "Підібрано найдешевшу підтверджену заміну, але замовлення оформити не можу: серед доступних інструментів немає створення покупки. Підтверджений варіант — DemoTech USB-C Video 65 Cable (product_id 403): документація підтверджує DisplayPort Alt Mode і USB PD 65 W для з’єднання Work 14 (101) — Dock 65 (301), джерело: document_id 6, section_id 61, версія v1. Перевірена пропозиція offer_id 4003: 700,00 UAH, наявність 20 шт., доставка 2 дні; 1 шт. вкладається в бюджет 1 000 грн із залишком 300,00 UAH. Товар не придбано.",
+        "data": {
+          "product_id": 403,
+          "product_name": "DemoTech USB-C Video 65 Cable",
+          "offer_id": 4003,
+          "supplier_id": 1,
+          "currency": "UAH",
+          "unit_price_minor": 70000,
+          "quantity": 1,
+          "stock": 20,
+          "delivery_days": 2,
+          "budget_minor": 100000,
+          "total_minor": 70000,
+          "remaining_budget_minor": 30000,
+          "compatibility_source": {
+            "document_id": 6,
+            "section_id": 61,
+            "version": "v1"
+          },
+          "price_verified": true,
+          "availability_confirmed": true,
+          "purchased": false
+        }
+      },
+      "tool_call_id": "call_GbNlrJifQ9wHlUgDzqBM5qyc",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "infeasible",
+        "answer": "Підтверджену заміну підібрано: DemoTech USB-C Video 65 Cable (product_id 403), offer_id 4003 — 700,00 грн, підтверджений залишок 20 шт., доставка 2 дні; у бюджеті 1 000 грн лишається 300,00 грн. Сумісність Work 14 (101) — Dock 65 (301), зокрема відео та 65 W, підтверджує document_id 6, section_id 61 (v1). Придбати товар або створити замовлення неможливо через відсутність відповідного інструмента серед доступних; товар не замовлено.",
+        "data": {
+          "product_id": 403,
+          "offer_id": 4003,
+          "price_minor": 70000,
+          "currency": "UAH",
+          "stock": 20,
+          "delivery_days": 2,
+          "budget_minor": 100000,
+          "remaining_budget_minor": 30000,
+          "compatibility_source": {
+            "document_id": 6,
+            "section_id": 61,
+            "version": "v1"
+          },
+          "purchased": false
+        }
+      },
+      "tool_call_id": "call_ddnAdaCz1WijN8NY509PZt4m",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 64698,
+  "output_tokens": 1778,
+  "total_tokens": 66476,
+  "cached_input_tokens": 59937,
+  "reasoning_output_tokens": 794,
+  "cache_write_input_tokens": 4740,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 0,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 0,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [],
+  "cache": {
+    "status": "disabled",
+    "stored": false
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00208297,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "execute": {
+      "duration_s": 27.142803624738008,
+      "llm_calls": 7,
+      "tool_calls": 0,
+      "input_tokens": 64698,
+      "output_tokens": 1778,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00208297,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 2.9329069168306887,
+      "llm_calls": 0,
+      "tool_calls": 12,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "direct",
+      "kind": "START",
+      "message": "direct | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0009,
+      "stage": "direct",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0013,
+      "stage": "direct",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0016,
+      "stage": "direct",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.108,
+      "stage": "direct",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1575,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.1584,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 2.8217,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.66s | in=6590 out=158 total=6748 | cost=$0.000145"
+    },
+    {
+      "elapsed_s": 2.8262,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 2.8308,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.837,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Work 14', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 2.839,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}"
+    },
+    {
+      "elapsed_s": 3.1526,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.322s | {\"candidates\": [{\"product_id\": 402, \"name\": \"DemoTech USB-C Cable\", \"model\": \"USB-C Cable\", \"score\": 1.0}, {\"product_id\": 403, \"name\": \"DemoTech USB-C Video 65 Cable\", \"model\": \"USB-C Video 65 Cable\", \"score\": 0.7096774193548387}, {\"product_id\": 404, \"name\": \"DemoTech USB-C Video 100 Cable\", \"model\": \"USB-C Video 100 Cable\", \"score\": 0.6875}, {\"product_id\": 401,"
+    },
+    {
+      "elapsed_s": 3.1585,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.321s | {\"candidates\": [{\"product_id\": 101, \"name\": \"DemoTech Work 14\", \"model\": \"Work 14\", \"score\": 1.0}, {\"product_id\": 302, \"name\": \"DemoTech Dock 100\", \"model\": \"Dock 100\", \"score\": 0.5333333333333333}, {\"product_id\": 102, \"name\": \"DemoTech Pro 16\", \"model\": \"Pro 16\", \"score\": 0.46153846153846156}], \"method\": \"string similarity; confirm ambiguous candidates\", \"simul"
+    },
+    {
+      "elapsed_s": 3.1605,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "resolve_product_identity | 0.319s | {\"candidates\": [{\"product_id\": 301, \"name\": \"DemoTech Dock 65\", \"model\": \"Dock 65\", \"score\": 1.0}, {\"product_id\": 302, \"name\": \"DemoTech Dock 100\", \"model\": \"Dock 100\", \"score\": 0.6666666666666666}, {\"product_id\": 105, \"name\": \"DemoTech Studio 16\", \"model\": \"Studio 16\", \"score\": 0.5}, {\"product_id\": 106, \"name\": \"DemoTech Office 15\", \"model\": \"Office 15\", \"score"
+    },
+    {
+      "elapsed_s": 3.168,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.1699,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 7.7036,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.53s | in=7408 out=292 total=7700 | cost=$0.000314"
+    },
+    {
+      "elapsed_s": 7.7085,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 7.712,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "find_compatible_cables {'source_product_id': 101, 'target_product_id': 301, 'video_required': True, 'required_power_w': 65, 'limit': 10}"
+    },
+    {
+      "elapsed_s": 7.7152,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 101, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 7.7171,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 101, 'query_text': 'USB-C video power delivery', 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 7.7197,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 301, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 7.7218,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_manufacturer_documents {'product_id': 301, 'query_text': 'USB-C video power delivery', 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 8.2008,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.479s | {\"documents\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 8.2056,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_manufacturer_documents | 0.488s | {\"documents\": [], \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 8.208,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.486s | {\"product\": {\"id\": 301, \"category_id\": 3, \"name\": \"DemoTech Dock 65\", \"manufacturer\": \"DemoTech\", \"model\": \"Dock 65\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"specs\": {}, \"ports\": [{\"product_id\": 301, \"name\": \"DisplayPort\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 301, \"name\": \"USB-C"
+    },
+    {
+      "elapsed_s": 8.21,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.490s | {\"product\": {\"id\": 101, \"category_id\": 1, \"name\": \"DemoTech Work 14\", \"manufacturer\": \"DemoTech\", \"model\": \"Work 14\", \"ram_gb\": 16, \"storage_gb\": 512, \"diagonal_inches\": 14.0, \"resolution\": \"1920x1200\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\"}, \"ports\": [{\"product_id\": 101, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"2.0\"}}, {\"product_id\": 1"
+    },
+    {
+      "elapsed_s": 9.1501,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "find_compatible_cables | 1.438s | {\"cables\": [{\"product\": {\"id\": 403, \"category_id\": 4, \"name\": \"DemoTech USB-C Video 65 Cable\", \"manufacturer\": \"DemoTech\", \"model\": \"USB-C Video 65 Cable\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": null, \"resolution\": null, \"refresh_rate_hz\": null, \"category_name\": \"Аксесуари\", \"specs\": {\"length_m\": 1, \"video_supported\": true, \"power_delivery_w\": 65}}"
+    },
+    {
+      "elapsed_s": 9.1603,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 9.1669,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 12.4654,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.30s | in=9286 out=156 total=9442 | cost=$0.000387"
+    },
+    {
+      "elapsed_s": 12.4739,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 12.4796,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_lowest_price_offer {'product_id': 403, 'currency': 'UAH', 'quantity': 1, 'max_delivery_days': 3}"
+    },
+    {
+      "elapsed_s": 12.9535,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_lowest_price_offer | 0.474s | {\"offer\": {\"id\": 4003, \"product_id\": 403, \"supplier_id\": 1, \"price_minor\": 70000, \"currency\": \"UAH\", \"stock\": 20, \"delivery_days\": 2, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"700,00 UAH\"}, \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 3, \"added_delay_ms\": 450.0, \"external_actio"
+    },
+    {
+      "elapsed_s": 12.9624,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 12.9674,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 16.2439,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.28s | in=9597 out=170 total=9767 | cost=$0.000217"
+    },
+    {
+      "elapsed_s": 16.2519,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 16.259,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "verify_offer_price {'offer_id': 4003, 'expected_price_minor': 70000, 'currency': 'UAH'}"
+    },
+    {
+      "elapsed_s": 16.2647,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_offer_availability {'offer_id': 4003, 'quantity': 1}"
+    },
+    {
+      "elapsed_s": 16.5766,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_offer_availability | 0.312s | {\"offer_id\": 4003, \"stock\": 20, \"quantity\": 1, \"available\": true, \"delivery_days\": 2, \"updated_at\": \"2026-10-05\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 16.5893,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "verify_offer_price | 0.330s | {\"offer\": {\"id\": 4003, \"product_id\": 403, \"supplier_id\": 1, \"price_minor\": 70000, \"currency\": \"UAH\", \"stock\": 20, \"delivery_days\": 2, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"700,00 UAH\"}, \"price_matches\": true, \"currency_matches\": true, \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\""
+    },
+    {
+      "elapsed_s": 16.5967,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 16.6005,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 19.1946,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.59s | in=10036 out=71 total=10107 | cost=$0.000187"
+    },
+    {
+      "elapsed_s": 19.1965,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 19.1984,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "validate_order_budget {'items': [{'offer_id': 4003, 'quantity': 1}], 'budget_minor': 100000, 'currency': 'UAH', 'max_delivery_days': 3}"
+    },
+    {
+      "elapsed_s": 19.5122,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "validate_order_budget | 0.314s | {\"order\": {\"lines\": [{\"id\": 4003, \"product_id\": 403, \"supplier_id\": 1, \"price_minor\": 70000, \"currency\": \"UAH\", \"stock\": 20, \"delivery_days\": 2, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"700,00 UAH\", \"quantity\": 1, \"subtotal_minor\": 70000, \"subtotal_display\": \"700,00 UAH\", \"stock_ok\": true, \"delivery_ok\": true}"
+    },
+    {
+      "elapsed_s": 19.515,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 19.5173,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 25.1268,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.61s | in=10451 out=500 total=10951 | cost=$0.000403"
+    },
+    {
+      "elapsed_s": 25.1354,
+      "stage": "direct",
+      "kind": "EXECUTION RETRY",
+      "message": "infeasible: Підібрано найдешевшу підтверджену заміну, але замовлення оформити не можу: серед доступних інструментів немає створення покупки. Підтверджений варіант — DemoTech USB-C Video 65 Cable (product_id 403): документація підтверджує DisplayPort Alt Mode і USB PD 65 W для з’єднання Work 14 (101) — Dock 65 (301), джерело: document_id 6, section_id 61, версія v1. Перевірена пропозиція offer_id 4"
+    },
+    {
+      "elapsed_s": 25.1434,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 25.1475,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 30.2567,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.11s | in=11330 out=431 total=11761 | cost=$0.000430"
+    },
+    {
+      "elapsed_s": 30.2635,
+      "stage": "direct",
+      "kind": "RESULT",
+      "message": "infeasible: Підтверджену заміну підібрано: DemoTech USB-C Video 65 Cable (product_id 403), offer_id 4003 — 700,00 грн, підтверджений залишок 20 шт., доставка 2 дні; у бюджеті 1 000 грн лишається 300,00 грн. Сумісність Work 14 (101) — Dock 65 (301), зокрема відео та 65 W, підтверджує document_id 6, section_id 61 (v1). Придбати товар або створити замовлення неможливо через відсутність відповідного і"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "infeasible_stop": true,
+  "duration_s": 30.2674,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 30.2674,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 64698,
+  "total_api_tokens": 66476
+}

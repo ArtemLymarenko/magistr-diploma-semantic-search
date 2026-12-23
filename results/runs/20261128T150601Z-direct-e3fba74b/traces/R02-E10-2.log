@@ -1,0 +1,26 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   3.41s] LLM OK   3.29s | in=6566 out=292 total=6858 | cost=$0.000212
+[   3.42s] RESULT   needs_clarification: Щоб визначити, яка ціна дешевша та порахувати економію, потрібен курс USD/UAH. Поріг беззбитковості — 35 000 ÷ 850 ≈ 41,18 UAH за USD: нижче цього курсу дешевша ціна 850 USD, вище — 35 000 UAH. Який курс використати?
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 3.43s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6566 | output=292 | total=6858
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 6858
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=6563 | reasoning output=154
+Cache writes: 0 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000212 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                      3.30     1      0     6566      292        0     $0.000212
+─────────────────────────────────────────────────────────────

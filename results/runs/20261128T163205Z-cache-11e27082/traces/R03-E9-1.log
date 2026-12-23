@@ -1,0 +1,48 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.61s] EMBED    text-embedding-3-large | 0.30s | input=95 | cost=$0.00001235
+[   0.62s] STAGE    execute
+[   0.62s] LLM      gpt-6-luna
+[   3.06s] LLM OK   2.44s | in=6569 out=103 total=6672 | cost=$0.000117
+[   3.06s] STAGE    tools
+[   3.06s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}
+[   3.38s] TOOL OK  resolve_product_identity | 0.313s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.38s] STAGE    execute
+[   3.38s] LLM      gpt-6-luna
+[   6.44s] LLM OK   3.06s | in=6786 out=84 total=6870 | cost=$0.000135
+[   6.44s] STAGE    tools
+[   6.45s] TOOL     search_supplier_offers {'product_id': 101, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   6.93s] TOOL OK  search_supplier_offers | 0.481s | {"offers": [{"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "35 000,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "externa
+[   6.94s] STAGE    execute
+[   6.94s] LLM      gpt-6-luna
+[   9.45s] LLM OK   2.51s | in=7028 out=98 total=7126 | cost=$0.000147
+[   9.46s] STAGE    tools
+[   9.46s] TOOL     get_offer_availability {'offer_id': 1001, 'quantity': 5}
+[   9.78s] TOOL OK  get_offer_availability | 0.321s | {"offer_id": 1001, "stock": 5, "quantity": 5, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   9.79s] STAGE    execute
+[   9.79s] LLM      gpt-6-luna
+[  13.50s] LLM OK   3.71s | in=7232 out=256 total=7488 | cost=$0.000224
+[  13.51s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 13.52s | LLM: 4 | Tools: 3
+Запитані моделлю tool calls: 3
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=27615 | output=541 | total=28156
+Embeddings: calls=1 | input=95 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 28251
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "max_quantity", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=26940 | reasoning output=236
+Cache writes: 663 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000636 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.49     0      0        0        0       95     $0.000012
+execute                     11.75     4      0    27615      541        0     $0.000624
+tools                        1.14     0      3        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

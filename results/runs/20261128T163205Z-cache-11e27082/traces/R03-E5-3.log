@@ -1,0 +1,46 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.69s] EMBED    text-embedding-3-large | 0.36s | input=91 | cost=$0.00001183
+[   0.69s] STAGE    execute
+[   0.69s] LLM      gpt-6-luna
+[   2.66s] LLM OK   1.97s | in=6577 out=113 total=6690 | cost=$0.000123
+[   2.67s] STAGE    tools
+[   2.67s] TOOL     resolve_product_identity {'product_name': 'Game 27', 'category_id': None}
+[   2.67s] TOOL     resolve_product_identity {'product_name': 'Pro 16', 'category_id': None}
+[   2.67s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   3.01s] TOOL OK  resolve_product_identity | 0.337s | {"candidates": [{"product_id": 202, "name": "DemoTech Game 27", "model": "Game 27", "score": 1.0}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5}, {"product_id": 204, "name": "DemoTech Creator 27", "model": "Creator 27", "score": 0.47058823529411764}], "method": "string similarity; confirm ambiguous candidates", "simulation
+[   3.01s] TOOL OK  resolve_product_identity | 0.342s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 1.0}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5333333333333333}, {"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.46153846153846156}, {"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65"
+[   3.02s] TOOL OK  resolve_product_identity | 0.340s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   3.02s] STAGE    execute
+[   3.02s] LLM      gpt-6-luna
+[   5.73s] LLM OK   2.71s | in=7340 out=100 total=7440 | cost=$0.000211
+[   5.74s] STAGE    tools
+[   5.74s] TOOL     check_display_mode_support {'product_ids': [102, 301, 202], 'resolution': '2560×1440', 'refresh_rate_hz': 165}
+[   7.20s] TOOL OK  check_display_mode_support | 1.454s | {"compatible": false, "limitations": [{"product_id": 301, "condition": "documented display modes", "modes": [["2560x1440", 75.0]]}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "ht
+[   7.20s] STAGE    execute
+[   7.21s] LLM      gpt-6-luna
+[  11.26s] LLM OK   4.06s | in=8809 out=313 total=9122 | cost=$0.000414
+[  11.27s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 11.27s | LLM: 3 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=22726 | output=526 | total=23252
+Embeddings: calls=1 | input=91 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 23343
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compatibility", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=20485 | reasoning output=158
+Cache writes: 2232 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000760 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.56     0      0        0        0       91     $0.000012
+execute                      8.76     3      0    22726      526        0     $0.000748
+tools                        1.82     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

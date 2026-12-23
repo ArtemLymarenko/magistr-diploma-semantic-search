@@ -1,0 +1,59 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.62s] EMBED    text-embedding-3-large | 0.30s | input=59 | cost=$0.00000767
+[   0.62s] PLAN     1. Встановити моделі для порівняння
+[   0.62s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.63s] PLAN     2. Отримати лише відсутні характеристики
+[   0.63s] PLAN TOOL compare_products: Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти.
+[   0.63s] PLAN TOOL get_product: Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products.
+[   0.63s] PLAN     3. Завершити задачу підтвердженим висновком
+[   0.63s] PLAN TOOL submit_result: Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки.
+[   0.63s] STAGE    execute
+[   0.63s] LLM      gpt-6-luna
+[   3.53s] LLM OK   2.90s | in=6783 out=254 total=7037 | cost=$0.000195
+[   3.54s] STAGE    tools
+[   3.54s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Basic 15', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   3.55s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Office 15', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   3.57s] TOOL OK  search_products | 0.030s | [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}]
+[   3.58s] TOOL OK  search_products | 0.030s | [{"id": 106, "category_id": 1, "name": "DemoTech Office 15", "manufacturer": "DemoTech", "model": "Office 15", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD", "weight_kg": 1.8}}]
+[   3.58s] STAGE    execute
+[   3.58s] LLM      gpt-6-luna
+[   5.92s] LLM OK   2.34s | in=7263 out=39 total=7302 | cost=$0.000148
+[   5.92s] STAGE    tools
+[   5.93s] TOOL     compare_products {'product_ids': [103, 106]}
+[   5.96s] TOOL OK  compare_products | 0.035s | {"products": [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 103, "name": "HDMI", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 103,
+[   5.96s] STAGE    execute
+[   5.97s] LLM      gpt-6-luna
+[   9.15s] LLM OK   3.18s | in=7685 out=204 total=7889 | cost=$0.000228
+[   9.15s] STAGE    tools
+[   9.16s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [103], 'limit': 10, 'offset': 0, 'include_content': True}
+[   9.16s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [106], 'limit': 10, 'offset': 0, 'include_content': True}
+[   9.19s] TOOL OK  search_documentation | 0.027s | [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x1440 до 75 Hz через
+[   9.19s] TOOL OK  search_documentation | 0.037s | [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "[USB]-[C] Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовніш
+[   9.20s] STAGE    execute
+[   9.20s] LLM      gpt-6-luna
+[  13.77s] LLM OK   4.57s | in=8774 out=471 total=9245 | cost=$0.000449
+[  13.78s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 13.78s | LLM: 4 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=30505 | output=968 | total=31473
+Embeddings: calls=1 | input=59 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 31532
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "4cdd49b5de72eb7320f3eacaaa461a0666524b5fbc83e754959d0c3b436dd570", "scope": "20261128T163205Z-cache-11e27082:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compare", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:c46d93a5-ad2f-5239-b0a6-2cd20ea1011a", "similarity": 0.8635625, "plan_intent": "compare", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Встановити моделі для порівняння", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}]}, {"goal": "Отримати лише відсутні характеристики", "tools": [{"name": "compare_products", "note": "Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти."}, {"name": "get_product", "note": "Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки."}]}]}}
+Із них: cached input=28502 | reasoning output=251
+Cache writes: 1991 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001027 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.49     0      0        0        0       59     $0.000008
+execute                     13.01     4      0    30505      968        0     $0.001019
+tools                        0.13     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

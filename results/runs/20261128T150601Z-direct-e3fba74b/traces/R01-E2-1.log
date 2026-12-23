@@ -1,0 +1,53 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   2.23s] LLM OK   2.10s | in=6566 out=103 total=6669 | cost=$0.000124
+[   2.23s] STAGE    tools
+[   2.24s] TOOL     resolve_product_identity {'product_name': 'ноутбук Pro 16', 'category_id': None}
+[   2.24s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}
+[   2.56s] TOOL OK  resolve_product_identity | 0.323s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.6}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.56s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.57s] STAGE    execute
+[   2.57s] LLM      gpt-6-luna
+[   4.83s] LLM OK   2.26s | in=6890 out=55 total=6945 | cost=$0.000134
+[   4.84s] STAGE    tools
+[   4.84s] TOOL     compare_product_specs {'product_ids': [102, 101], 'include_ports': True}
+[   5.32s] TOOL OK  compare_product_specs | 0.479s | {"products": [{"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 
+[   5.33s] STAGE    execute
+[   5.33s] LLM      gpt-6-luna
+[   8.79s] LLM OK   3.45s | in=7382 out=210 total=7592 | cost=$0.000236
+[   8.79s] STAGE    tools
+[   8.80s] TOOL     get_product_spec_sheet {'product_id': 102, 'language': 'uk'}
+[   8.80s] TOOL     get_product_spec_sheet {'product_id': 101, 'language': 'uk'}
+[   8.80s] TOOL     get_product_port_details {'product_id': 101, 'port_type': None}
+[   8.81s] TOOL     get_product_port_details {'product_id': 102, 'port_type': None}
+[   9.13s] TOOL OK  get_product_port_details | 0.328s | {"product_id": 102, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 102, "name": "USB-C", "count": 1, "specs": {"protocol": "Thunderbolt 4", "displayport_alt_mode": true, "power_delivery_input_w": 100}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0
+[   9.14s] TOOL OK  get_product_port_details | 0.340s | {"product_id": 101, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 101, "name": "USB-C", "count": 1, "specs": {"protocol": "USB4", "displayport_alt_mode": true, "power_delivery_input_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "externa
+[   9.31s] TOOL OK  get_product_spec_sheet | 0.514s | {"product": {"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 1
+[   9.32s] TOOL OK  get_product_spec_sheet | 0.517s | {"product": {"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 1
+[   9.33s] STAGE    execute
+[   9.33s] LLM      gpt-6-luna
+[  14.06s] LLM OK   4.73s | in=8642 out=445 total=9087 | cost=$0.000454
+[  14.07s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 14.07s | LLM: 4 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=29480 | output=813 | total=30293
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 30293
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=27337 | reasoning output=206
+Cache writes: 2131 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000947 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     12.58     4      0    29480      813        0     $0.000947
+tools                        1.36     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

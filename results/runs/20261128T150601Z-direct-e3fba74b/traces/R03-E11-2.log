@@ -1,0 +1,61 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   5.16s] LLM OK   5.03s | in=6560 out=51 total=6611 | cost=$0.000091
+[   5.16s] STAGE    tools
+[   5.16s] TOOL     resolve_product_identity {'product_name': 'USB-C Video 100 Cable', 'category_id': None}
+[   5.48s] TOOL OK  resolve_product_identity | 0.313s | {"candidates": [{"product_id": 404, "name": "DemoTech USB-C Video 100 Cable", "model": "USB-C Video 100 Cable", "score": 1.0}, {"product_id": 403, "name": "DemoTech USB-C Video 65 Cable", "model": "USB-C Video 65 Cable", "score": 0.8780487804878049}, {"product_id": 402, "name": "DemoTech USB-C Cable", "model": "USB-C Cable", "score": 0.6875}, {"product_id": 401,
+[   5.48s] STAGE    execute
+[   5.48s] LLM      gpt-6-luna
+[   8.38s] LLM OK   2.90s | in=6840 out=135 total=6975 | cost=$0.000168
+[   8.38s] STAGE    tools
+[   8.39s] TOOL     get_product_port_details {'product_id': 404, 'port_type': 'USB-C'}
+[   8.70s] TOOL OK  get_product_port_details | 0.311s | {"product_id": 404, "ports": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.70s] STAGE    execute
+[   8.71s] LLM      gpt-6-luna
+[  11.29s] LLM OK   2.59s | in=7048 out=113 total=7161 | cost=$0.000151
+[  11.30s] STAGE    tools
+[  11.31s] TOOL     get_product {'product_id': 404}
+[  11.31s] TOOL     get_product_spec_sheet {'product_id': 404, 'language': 'uk'}
+[  11.31s] TOOL     list_product_documents {'product_id': 404, 'limit': 20, 'offset': 0}
+[  11.33s] TOOL OK  get_product | 0.025s | {"id": 404, "category_id": 4, "name": "DemoTech USB-C Video 100 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 100 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 2, "video_supported": true, "power_delivery_w": 100}, "ports": []}
+[  11.34s] TOOL OK  list_product_documents | 0.027s | [{"id": 10, "title": "USB-C Video 100 Cable — документація", "source_url": "https://docs.example.invalid/demo/10", "source_version": "v1", "updated_at": "2026-10-05"}]
+[  11.78s] TOOL OK  get_product_spec_sheet | 0.471s | {"product": {"id": 404, "category_id": 4, "name": "DemoTech USB-C Video 100 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 100 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 2, "video_supported": true, "power_delivery_w": 100}, "ports": []}, "documents": [{"id": 10,
+[  11.79s] STAGE    execute
+[  11.79s] LLM      gpt-6-luna
+[  14.37s] LLM OK   2.58s | in=7593 out=83 total=7676 | cost=$0.000180
+[  14.38s] STAGE    tools
+[  14.38s] TOOL     get_product_manual {'product_id': 404, 'language': 'uk', 'document_type': 'specification'}
+[  14.85s] TOOL OK  get_product_manual | 0.474s | {"documents": [{"id": 10, "title": "USB-C Video 100 Cable — документація", "source_url": "https://docs.example.invalid/demo/10", "source_version": "v1", "updated_at": "2026-10-05"}], "sections": [{"section_id": 101, "document_id": 10, "heading": "Відео та Power Delivery", "title": "USB-C Video 100 Cable — документація", "source_url": "https://docs.example.invalid/demo
+[  14.85s] STAGE    execute
+[  14.86s] LLM      gpt-6-luna
+[  17.31s] LLM OK   2.46s | in=7899 out=31 total=7930 | cost=$0.000130
+[  17.31s] STAGE    tools
+[  17.32s] TOOL     read_document_section {'section_id': 101}
+[  17.35s] TOOL OK  read_document_section | 0.028s | {"id": 101, "document_id": 10, "heading": "Відео та Power Delivery", "content": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і монітором потрібен окремий DP Cable.", "document_tit
+[  17.35s] STAGE    execute
+[  17.35s] LLM      gpt-6-luna
+[  21.45s] LLM OK   4.10s | in=8115 out=291 total=8406 | cost=$0.000252
+[  21.46s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 21.46s | LLM: 6 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=44055 | output=704 | total=44759
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 44759
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=42482 | reasoning output=329
+Cache writes: 1555 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000973 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     19.69     6      0    44055      704        0     $0.000973
+tools                        1.63     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

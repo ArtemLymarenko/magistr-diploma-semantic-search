@@ -1,0 +1,55 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.18s] STAGE    execute
+[   0.18s] LLM      gpt-6-luna
+[   2.77s] LLM OK   2.59s | in=6573 out=159 total=6732 | cost=$0.000146
+[   2.78s] STAGE    tools
+[   2.78s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '3840×2160', 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 0}
+[   2.81s] TOOL OK  search_products | 0.032s | []
+[   2.82s] STAGE    execute
+[   2.83s] LLM      gpt-6-luna
+[   5.21s] LLM OK   2.38s | in=6734 out=91 total=6825 | cost=$0.000128
+[   5.21s] STAGE    tools
+[   5.22s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   5.25s] TOOL OK  search_products | 0.031s | [{"id": 201, "category_id": 2, "name": "DemoTech Office 27", "manufacturer": "DemoTech", "model": "Office 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 75.0, "specs": {}}, {"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb":
+[   5.25s] STAGE    execute
+[   5.25s] LLM      gpt-6-luna
+[   7.91s] LLM OK   2.65s | in=7194 out=135 total=7329 | cost=$0.000211
+[   7.91s] STAGE    tools
+[   7.91s] TOOL     search_supplier_offers {'product_id': 204, 'currency': 'UAH', 'max_price_minor': 1300000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   7.91s] TOOL     get_product_spec_sheet {'product_id': 204, 'language': 'uk'}
+[   8.39s] TOOL OK  search_supplier_offers | 0.477s | {"offers": [{"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "externa
+[   8.39s] TOOL OK  get_product_spec_sheet | 0.478s | {"product": {"id": 204, "category_id": 2, "name": "DemoTech Creator 27", "manufacturer": "DemoTech", "model": "Creator 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "3840x2160", "refresh_rate_hz": 60.0, "specs": {}, "ports": [{"product_id": 204, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 204, "
+[   8.40s] STAGE    execute
+[   8.40s] LLM      gpt-6-luna
+[  11.08s] LLM OK   2.68s | in=7833 out=116 total=7949 | cost=$0.000210
+[  11.09s] STAGE    tools
+[  11.10s] TOOL     verify_offer_price {'offer_id': 2005, 'expected_price_minor': 1250000, 'currency': 'UAH'}
+[  11.10s] TOOL     get_offer_availability {'offer_id': 2005, 'quantity': 1}
+[  11.41s] TOOL OK  get_offer_availability | 0.311s | {"offer_id": 2005, "stock": 4, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  11.41s] TOOL OK  verify_offer_price | 0.318s | {"offer": {"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  11.42s] STAGE    execute
+[  11.43s] LLM      gpt-6-luna
+[  15.57s] LLM OK   4.15s | in=8221 out=296 total=8517 | cost=$0.000275
+[  15.58s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 15.58s | LLM: 5 | Tools: 6
+Запитані моделлю tool calls: 6
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=36555 | output=797 | total=37352
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 37352
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=34731 | reasoning output=223
+Cache writes: 1648 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000969 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     14.49     5      0    36555      797        0     $0.000969
+tools                        0.90     0      6        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

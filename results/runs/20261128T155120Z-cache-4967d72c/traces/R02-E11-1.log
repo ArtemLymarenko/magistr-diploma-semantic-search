@@ -1,0 +1,72 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.74s] EMBED    text-embedding-3-large | 0.43s | input=76 | cost=$0.00000988
+[   0.75s] STAGE    execute
+[   0.75s] LLM      gpt-6-luna
+[   3.47s] LLM OK   2.72s | in=6564 out=114 total=6678 | cost=$0.000123
+[   3.48s] STAGE    tools
+[   3.48s] TOOL     resolve_product_identity {'product_name': 'USB-C Cable', 'category_id': None}
+[   3.80s] TOOL OK  resolve_product_identity | 0.314s | {"candidates": [{"product_id": 402, "name": "DemoTech USB-C Cable", "model": "USB-C Cable", "score": 1.0}, {"product_id": 403, "name": "DemoTech USB-C Video 65 Cable", "model": "USB-C Video 65 Cable", "score": 0.7096774193548387}, {"product_id": 404, "name": "DemoTech USB-C Video 100 Cable", "model": "USB-C Video 100 Cable", "score": 0.6875}, {"product_id": 401,
+[   3.80s] STAGE    execute
+[   3.80s] LLM      gpt-6-luna
+[   7.87s] LLM OK   4.07s | in=6906 out=285 total=7191 | cost=$0.000251
+[   7.88s] STAGE    tools
+[   7.88s] TOOL     get_product_port_details {'product_id': 402, 'port_type': None}
+[   7.89s] TOOL     list_product_documents {'product_id': 402, 'limit': 20, 'offset': 0}
+[   7.89s] TOOL     get_product_spec_sheet {'product_id': 402, 'language': 'uk'}
+[   7.89s] TOOL     search_manufacturer_documents {'product_id': 402, 'query_text': None, 'limit': 20, 'offset': 0}
+[   7.91s] TOOL OK  list_product_documents | 0.024s | []
+[   8.21s] TOOL OK  search_manufacturer_documents | 0.316s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.21s] TOOL OK  get_product_port_details | 0.331s | {"product_id": 402, "ports": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.37s] TOOL OK  get_product_spec_sheet | 0.481s | {"product": {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}, "documents": [], "language": "uk", "requested_language": "uk", "translated": false, "simulatio
+[   8.38s] STAGE    execute
+[   8.39s] LLM      gpt-6-luna
+[  11.17s] LLM OK   2.79s | in=7501 out=132 total=7633 | cost=$0.000210
+[  11.18s] STAGE    tools
+[  11.18s] TOOL     search_documentation {'query_text': None, 'product_ids': [402], 'limit': 50, 'offset': 0, 'include_content': True}
+[  11.19s] TOOL     get_product {'product_id': 402}
+[  11.21s] TOOL OK  search_documentation | 0.025s | []
+[  11.22s] TOOL OK  get_product | 0.030s | {"id": 402, "category_id": 4, "name": "DemoTech USB-C Cable", "manufacturer": "DemoTech", "model": "USB-C Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 1}, "ports": []}
+[  11.22s] STAGE    execute
+[  11.22s] LLM      gpt-6-luna
+[  20.63s] LLM OK   9.41s | in=7732 out=38 total=7770 | cost=$0.000123
+[  20.64s] TOOL REUSE search_documentation
+[  20.64s] STAGE    execute
+[  20.64s] LLM      gpt-6-luna
+[  25.04s] LLM OK   4.40s | in=7772 out=234 total=8006 | cost=$0.000199
+[  25.05s] EXECUTION RETRY insufficient_data: Знайдено точну модель DemoTech USB-C Cable (product_id 402). У картці вказано лише довжину 1 м; портових характеристик і документації для моделі немає. Тож підтверджень передавання відео чи заряджання на 100 W не знайдено, але це не доводить, що кабель таких можливостей не має. Інші кабелі не шукав.
+[  25.06s] STAGE    execute
+[  25.06s] LLM      gpt-6-luna
+[  28.60s] LLM OK   3.54s | in=8297 out=238 total=8535 | cost=$0.000267
+[  28.60s] STAGE    tools
+[  28.61s] TOOL     get_product_manual {'product_id': 402, 'language': 'uk', 'document_type': 'specification'}
+[  28.61s] TOOL     search_document_sections {'query_text': 'video 100 W', 'product_id': 402, 'document_id': None, 'limit': 20, 'offset': 0}
+[  28.93s] TOOL OK  search_document_sections | 0.316s | {"sections": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  29.08s] TOOL OK  get_product_manual | 0.470s | {"documents": [], "sections": [], "language": "uk", "requested_language": "uk", "document_type": "specification", "translated": false, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  29.09s] STAGE    execute
+[  29.09s] LLM      gpt-6-luna
+[  34.08s] LLM OK   4.98s | in=8693 out=421 total=9114 | cost=$0.000343
+[  34.08s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 34.08s | LLM: 7 | Tools: 9
+Запитані моделлю tool calls: 10
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=53465 | output=1462 | total=54927
+Embeddings: calls=1 | input=76 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 55003
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "documentation", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=51275 | reasoning output=802
+Cache writes: 2129 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001526 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.61     0      0        0        0       76     $0.000010
+execute                     31.97     7      0    53465     1462        0     $0.001516
+tools                        1.34     0      9        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

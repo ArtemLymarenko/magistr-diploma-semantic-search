@@ -1,0 +1,848 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 4,
+  "llm_errors": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "tool_call_requests": 4,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.6117,
+      "usage": {
+        "input_tokens": 6861,
+        "output_tokens": 135,
+        "total_tokens": 6996,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6858
+        },
+        "output_token_details": {
+          "reasoning": 50
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.858e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 6.75e-05,
+        "total_usd": 0.00013638
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.5455,
+      "usage": {
+        "input_tokens": 7214,
+        "output_tokens": 88,
+        "total_tokens": 7302,
+        "input_token_details": {
+          "cache_creation": 353,
+          "cache_read": 6858
+        },
+        "output_token_details": {
+          "reasoning": 28
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.858e-05,
+        "cache_write_usd": 4.4125e-05,
+        "output_usd": 4.4e-05,
+        "total_usd": 0.000157005
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.5874,
+      "usage": {
+        "input_tokens": 7502,
+        "output_tokens": 212,
+        "total_tokens": 7714,
+        "input_token_details": {
+          "cache_creation": 288,
+          "cache_read": 7211
+        },
+        "output_token_details": {
+          "reasoning": 138
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.211e-05,
+        "cache_write_usd": 3.6e-05,
+        "output_usd": 0.000106,
+        "total_usd": 0.00021441
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.0659,
+      "usage": {
+        "input_tokens": 7986,
+        "output_tokens": 344,
+        "total_tokens": 8330,
+        "input_token_details": {
+          "cache_creation": 484,
+          "cache_read": 7499
+        },
+        "output_token_details": {
+          "reasoning": 57
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.499e-05,
+        "cache_write_usd": 6.05e-05,
+        "output_usd": 0.000172,
+        "total_usd": 0.00030779
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "search_products",
+      "arguments": {
+        "query_text": "ноутбук",
+        "category_id": null,
+        "manufacturer": null,
+        "model": null,
+        "min_ram_gb": 32,
+        "min_storage_gb": 1024,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_f269eef2c30647408295068f03ea3a98",
+      "output": [
+        {
+          "id": 102,
+          "category_id": 1,
+          "name": "DemoTech Pro 16",
+          "manufacturer": "DemoTech",
+          "model": "Pro 16",
+          "ram_gb": 32,
+          "storage_gb": 1024,
+          "diagonal_inches": 16.0,
+          "resolution": "2560x1600",
+          "refresh_rate_hz": 120.0,
+          "specs": {
+            "storage_type": "SSD"
+          }
+        },
+        {
+          "id": 105,
+          "category_id": 1,
+          "name": "DemoTech Studio 16",
+          "manufacturer": "DemoTech",
+          "model": "Studio 16",
+          "ram_gb": 32,
+          "storage_gb": 1024,
+          "diagonal_inches": 16.0,
+          "resolution": "2560x1600",
+          "refresh_rate_hz": 120.0,
+          "specs": {
+            "storage_type": "SSD",
+            "weight_kg": 2.1
+          }
+        }
+      ],
+      "duration_s": 0.0327,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          102,
+          105
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": 6500000,
+        "quantity": 1,
+        "max_delivery_days": 3,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_JKCm3ZDyDkmMCROLT8G8YbGD",
+      "output": {
+        "offers": [
+          {
+            "id": 1008,
+            "product_id": 105,
+            "supplier_id": 2,
+            "price_minor": 6000000,
+            "currency": "UAH",
+            "stock": 3,
+            "delivery_days": 2,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "60 000,00 UAH"
+          },
+          {
+            "id": 1003,
+            "product_id": 102,
+            "supplier_id": 1,
+            "price_minor": 6200000,
+            "currency": "UAH",
+            "stock": 3,
+            "delivery_days": 3,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "62 000,00 UAH"
+          }
+        ]
+      },
+      "duration_s": 0.0287,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 1008,
+        "quantity": 1
+      },
+      "tool_call_id": "call_ot6V26MP5f02LTblAx5ZVZuJ",
+      "output": {
+        "offer_id": 1008,
+        "stock": 3,
+        "quantity": 1,
+        "available": true,
+        "delivery_days": 2,
+        "updated_at": "2026-10-05",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3086,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 1008,
+        "expected_price_minor": 6000000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_7Wpq6nWOHNseGL6xzXxoreUz",
+      "output": {
+        "offer": {
+          "id": 1008,
+          "product_id": 105,
+          "supplier_id": 2,
+          "price_minor": 6000000,
+          "currency": "UAH",
+          "stock": 3,
+          "delivery_days": 2,
+          "url": null,
+          "terms": "Доставка включена в ціну.",
+          "updated_at": "2026-10-05",
+          "price_display": "60 000,00 UAH"
+        },
+        "price_matches": true,
+        "currency_matches": true,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3091,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [
+    {
+      "plan": {
+        "steps": [
+          {
+            "goal": "Знайти ноутбуки за вимогами поточного запиту",
+            "tools": [
+              {
+                "name": "search_products",
+                "note": "Передай model для заданих моделей або query_text=ноутбук, min_ram_gb та min_storage_gb для підбору; збережи product_id."
+              }
+            ]
+          },
+          {
+            "goal": "Обрати найдешевшу придатну пропозицію",
+            "tools": [
+              {
+                "name": "search_offers",
+                "note": "Передай product_ids, currency, quantity і max_delivery_days; для однієї одиниці — бюджет у max_price_minor. Врахуй пагінацію."
+              }
+            ]
+          },
+          {
+            "goal": "За потреби перевірити загальний бюджет",
+            "tools": [
+              {
+                "name": "check_budget",
+                "note": "Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни однієї одиниці."
+              }
+            ]
+          },
+          {
+            "goal": "Завершити задачу підтвердженим висновком",
+            "tools": [
+              {
+                "name": "submit_result",
+                "note": "Окремим викликом поверни вибрану модель, offer_id, ціну, валюту й доставку; якщо придатних варіантів немає — поясни обмеження."
+              }
+            ]
+          }
+        ]
+      },
+      "replanned": false,
+      "candidate_id": "semantic_cache_plans_8f8d7635dd0c_3072:20579a45-6db0-535a-b9dc-bcc62654fc15"
+    }
+  ],
+  "tool_requests": [
+    {
+      "name": "search_products",
+      "arguments": {
+        "query_text": "ноутбук",
+        "category_id": null,
+        "manufacturer": null,
+        "model": null,
+        "min_ram_gb": 32,
+        "min_storage_gb": 1024,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_f269eef2c30647408295068f03ea3a98",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          102,
+          105
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": 6500000,
+        "quantity": 1,
+        "max_delivery_days": 3,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_JKCm3ZDyDkmMCROLT8G8YbGD",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 1008,
+        "quantity": 1
+      },
+      "tool_call_id": "call_ot6V26MP5f02LTblAx5ZVZuJ",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 1008,
+        "expected_price_minor": 6000000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_7Wpq6nWOHNseGL6xzXxoreUz",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Найдешевший підтверджений варіант: DemoTech Studio 16 (product_id 105), 32 GB RAM, SSD 1024 GB. Пропозиція offer_id 1008 від постачальника 2 — 60 000,00 UAH, доставка за 2 дні (доставка включена). Перевірка підтвердила ціну та валюту; наявність підтверджена: доступно 3 шт., потрібна 1 шт. Це дешевше за іншу придатну пропозицію з результатів пошуку — 62 000,00 UAH (product_id 102, offer_id 1003).",
+        "data": {
+          "product_id": 105,
+          "product_name": "DemoTech Studio 16",
+          "ram_gb": 32,
+          "storage_type": "SSD",
+          "storage_gb": 1024,
+          "offer_id": 1008,
+          "supplier_id": 2,
+          "price_minor": 6000000,
+          "currency": "UAH",
+          "quantity": 1,
+          "available_stock": 3,
+          "delivery_days": 2,
+          "shipping_included": true,
+          "price_verified": true,
+          "availability_verified": true,
+          "alternative": {
+            "product_id": 102,
+            "offer_id": 1003,
+            "price_minor": 6200000,
+            "currency": "UAH",
+            "delivery_days": 3
+          }
+        }
+      },
+      "tool_call_id": "call_EvKTEBvCDKzTm50rYh3OWnlZ",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 29563,
+  "output_tokens": 779,
+  "total_tokens": 30342,
+  "cached_input_tokens": 28426,
+  "reasoning_output_tokens": 273,
+  "cache_write_input_tokens": 1125,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 75,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.6771,
+      "input_tokens": 75,
+      "estimated_cost_usd": 9.75e-06,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "hit",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "a3ba7cce6beecf149e50443431b49890c2159e1df975a4c5e519f9cbfa8fd790",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-3",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "cheapest",
+    "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:20579a45-6db0-535a-b9dc-bcc62654fc15",
+    "similarity": 0.9256922,
+    "plan_intent": "cheapest",
+    "selection_reason": "план відібрано Go-сервісом",
+    "accepted_plan": {
+      "steps": [
+        {
+          "goal": "Знайти ноутбуки за вимогами поточного запиту",
+          "tools": [
+            {
+              "name": "search_products",
+              "note": "Передай model для заданих моделей або query_text=ноутбук, min_ram_gb та min_storage_gb для підбору; збережи product_id."
+            }
+          ]
+        },
+        {
+          "goal": "Обрати найдешевшу придатну пропозицію",
+          "tools": [
+            {
+              "name": "search_offers",
+              "note": "Передай product_ids, currency, quantity і max_delivery_days; для однієї одиниці — бюджет у max_price_minor. Врахуй пагінацію."
+            }
+          ]
+        },
+        {
+          "goal": "За потреби перевірити загальний бюджет",
+          "tools": [
+            {
+              "name": "check_budget",
+              "note": "Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни однієї одиниці."
+            }
+          ]
+        },
+        {
+          "goal": "Завершити задачу підтвердженим висновком",
+          "tools": [
+            {
+              "name": "submit_result",
+              "note": "Окремим викликом поверни вибрану модель, offer_id, ціну, валюту й доставку; якщо придатних варіантів немає — поясни обмеження."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.000825335,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.8765973751433194,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 75,
+      "estimated_cost_usd": 9.75e-06,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 13.832365667447448,
+      "llm_calls": 4,
+      "tool_calls": 0,
+      "input_tokens": 29563,
+      "output_tokens": 779,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.000815585,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 0.39470866741612554,
+      "llm_calls": 0,
+      "tool_calls": 4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0001,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0008,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0011,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0014,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0707,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1337,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 1.0086,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.68s | input=75 | cost=$0.00000975"
+    },
+    {
+      "elapsed_s": 1.0115,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "1. Знайти ноутбуки за вимогами поточного запиту"
+    },
+    {
+      "elapsed_s": 1.0127,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_products: Передай model для заданих моделей або query_text=ноутбук, min_ram_gb та min_storage_gb для підбору; збережи product_id."
+    },
+    {
+      "elapsed_s": 1.0137,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "2. Обрати найдешевшу придатну пропозицію"
+    },
+    {
+      "elapsed_s": 1.0146,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_offers: Передай product_ids, currency, quantity і max_delivery_days; для однієї одиниці — бюджет у max_price_minor. Врахуй пагінацію."
+    },
+    {
+      "elapsed_s": 1.0166,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "3. За потреби перевірити загальний бюджет"
+    },
+    {
+      "elapsed_s": 1.0176,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "check_budget: Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни однієї одиниці."
+    },
+    {
+      "elapsed_s": 1.0185,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "4. Завершити задачу підтвердженим висновком"
+    },
+    {
+      "elapsed_s": 1.0193,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "submit_result: Окремим викликом поверни вибрану модель, offer_id, ціну, валюту й доставку; якщо придатних варіантів немає — поясни обмеження."
+    },
+    {
+      "elapsed_s": 1.0209,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 1.0224,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.6341,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.61s | in=6861 out=135 total=6996 | cost=$0.000136"
+    },
+    {
+      "elapsed_s": 3.6394,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 3.6468,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_products {'query_text': 'ноутбук', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': 32, 'min_storage_gb': 1024, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 3.6796,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_products | 0.033s | [{\"id\": 102, \"category_id\": 1, \"name\": \"DemoTech Pro 16\", \"manufacturer\": \"DemoTech\", \"model\": \"Pro 16\", \"ram_gb\": 32, \"storage_gb\": 1024, \"diagonal_inches\": 16.0, \"resolution\": \"2560x1600\", \"refresh_rate_hz\": 120.0, \"specs\": {\"storage_type\": \"SSD\"}}, {\"id\": 105, \"category_id\": 1, \"name\": \"DemoTech Studio 16\", \"manufacturer\": \"DemoTech\", \"model\": \"Studio 16\", \"ram_gb\": 3"
+    },
+    {
+      "elapsed_s": 3.6857,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.6894,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 6.2349,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.55s | in=7214 out=88 total=7302 | cost=$0.000157"
+    },
+    {
+      "elapsed_s": 6.2404,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 6.245,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_offers {'product_ids': [102, 105], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': 6500000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 6.2738,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_offers | 0.029s | {\"offers\": [{\"id\": 1008, \"product_id\": 105, \"supplier_id\": 2, \"price_minor\": 6000000, \"currency\": \"UAH\", \"stock\": 3, \"delivery_days\": 2, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"60 000,00 UAH\"}, {\"id\": 1003, \"product_id\": 102, \"supplier_id\": 1, \"price_minor\": 6200000, \"currency\": \"UAH\", \"stock\": 3, \"delivery_days\": 3,"
+    },
+    {
+      "elapsed_s": 6.2796,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 6.2831,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 9.8705,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.59s | in=7502 out=212 total=7714 | cost=$0.000214"
+    },
+    {
+      "elapsed_s": 9.8719,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 9.873,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_offer_availability {'offer_id': 1008, 'quantity': 1}"
+    },
+    {
+      "elapsed_s": 9.8741,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "verify_offer_price {'offer_id': 1008, 'expected_price_minor': 6000000, 'currency': 'UAH'}"
+    },
+    {
+      "elapsed_s": 10.1816,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_offer_availability | 0.309s | {\"offer_id\": 1008, \"stock\": 3, \"quantity\": 1, \"available\": true, \"delivery_days\": 2, \"updated_at\": \"2026-10-05\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 10.1832,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "verify_offer_price | 0.309s | {\"offer\": {\"id\": 1008, \"product_id\": 105, \"supplier_id\": 2, \"price_minor\": 6000000, \"currency\": \"UAH\", \"stock\": 3, \"delivery_days\": 2, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"60 000,00 UAH\"}, \"price_matches\": true, \"currency_matches\": true, \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_reque"
+    },
+    {
+      "elapsed_s": 10.1852,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 10.1865,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 15.2524,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.07s | in=7986 out=344 total=8330 | cost=$0.000308"
+    },
+    {
+      "elapsed_s": 15.258,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 15.2652,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 15.2652,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 29638,
+  "total_api_tokens": 30417
+}

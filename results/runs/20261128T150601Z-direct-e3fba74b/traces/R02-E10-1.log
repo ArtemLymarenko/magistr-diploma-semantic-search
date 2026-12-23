@@ -1,0 +1,39 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.92s] LLM OK   2.79s | in=6570 out=120 total=6690 | cost=$0.000126
+[   2.93s] STAGE    tools
+[   2.93s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   3.25s] TOOL OK  resolve_product_identity | 0.316s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   3.25s] STAGE    execute
+[   3.26s] LLM      gpt-6-luna
+[   5.56s] LLM OK   2.30s | in=6875 out=69 total=6944 | cost=$0.000139
+[   5.56s] STAGE    tools
+[   5.56s] TOOL     search_supplier_offers {'product_id': 101, 'currency': None, 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   6.05s] TOOL OK  search_supplier_offers | 0.488s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_
+[   6.06s] STAGE    execute
+[   6.06s] LLM      gpt-6-luna
+[  10.91s] LLM OK   4.84s | in=7281 out=414 total=7695 | cost=$0.000327
+[  10.91s] RESULT   needs_clarification: У каталозі Work 14 коштує 34 000 UAH (пропозиція 1002) або 850 USD (пропозиція 5001; обидві ціни оновлено 05.10.2026). Без курсу визначити фактичну різницю у гривнях неможливо. Точка беззбитковості — 40 UAH за 1 USD: за курсом нижче 40 вигідніша ціна 850 USD, вище 40 — 34 000 UAH; різниця дорівнює |34 000 − 850 × курс| гривень. Який курс використати?
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 10.92s | LLM: 3 | Tools: 2
+Запитані моделлю tool calls: 2
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=20726 | output=603 | total=21329
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 21329
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=20006 | reasoning output=276
+Cache writes: 711 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000591 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                      9.96     3      0    20726      603        0     $0.000591
+tools                        0.82     0      2        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

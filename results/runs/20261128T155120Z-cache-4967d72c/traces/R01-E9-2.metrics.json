@@ -1,0 +1,669 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 3,
+  "llm_errors": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "tool_call_requests": 2,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.0983,
+      "usage": {
+        "input_tokens": 6857,
+        "output_tokens": 126,
+        "total_tokens": 6983,
+        "input_token_details": {
+          "cache_creation": 346,
+          "cache_read": 6508
+        },
+        "output_token_details": {
+          "reasoning": 42
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.508e-05,
+        "cache_write_usd": 4.325e-05,
+        "output_usd": 6.3e-05,
+        "total_usd": 0.00017163
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.6095,
+      "usage": {
+        "input_tokens": 7092,
+        "output_tokens": 83,
+        "total_tokens": 7175,
+        "input_token_details": {
+          "cache_creation": 235,
+          "cache_read": 6854
+        },
+        "output_token_details": {
+          "reasoning": 27
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.854e-05,
+        "cache_write_usd": 2.9375e-05,
+        "output_usd": 4.15e-05,
+        "total_usd": 0.000139715
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.4289,
+      "usage": {
+        "input_tokens": 7375,
+        "output_tokens": 388,
+        "total_tokens": 7763,
+        "input_token_details": {
+          "cache_creation": 283,
+          "cache_read": 7089
+        },
+        "output_token_details": {
+          "reasoning": 155
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.089e-05,
+        "cache_write_usd": 3.5375e-05,
+        "output_usd": 0.000194,
+        "total_usd": 0.000300565
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "search_products",
+      "arguments": {
+        "query_text": null,
+        "category_id": null,
+        "manufacturer": null,
+        "model": "Work 14",
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_9cca2e58e6a0491096f0697f18ce3268",
+      "output": [
+        {
+          "id": 101,
+          "category_id": 1,
+          "name": "DemoTech Work 14",
+          "manufacturer": "DemoTech",
+          "model": "Work 14",
+          "ram_gb": 16,
+          "storage_gb": 512,
+          "diagonal_inches": 14.0,
+          "resolution": "1920x1200",
+          "refresh_rate_hz": 60.0,
+          "specs": {
+            "storage_type": "SSD"
+          }
+        }
+      ],
+      "duration_s": 0.026,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          101
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": null,
+        "quantity": 1,
+        "max_delivery_days": 7,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_2MaW9f3FGYXuIOvOFxXz2hNJ",
+      "output": {
+        "offers": [
+          {
+            "id": 1002,
+            "product_id": 101,
+            "supplier_id": 2,
+            "price_minor": 3400000,
+            "currency": "UAH",
+            "stock": 2,
+            "delivery_days": 7,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "34 000,00 UAH"
+          },
+          {
+            "id": 1001,
+            "product_id": 101,
+            "supplier_id": 1,
+            "price_minor": 3500000,
+            "currency": "UAH",
+            "stock": 5,
+            "delivery_days": 2,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "35 000,00 UAH"
+          }
+        ]
+      },
+      "duration_s": 0.0297,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [
+    {
+      "plan": {
+        "steps": [
+          {
+            "goal": "Встановити product_id потрібної моделі",
+            "tools": [
+              {
+                "name": "search_products",
+                "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."
+              }
+            ]
+          },
+          {
+            "goal": "Отримати всі залишки з допустимою доставкою",
+            "tools": [
+              {
+                "name": "search_offers",
+                "note": "Передай product_ids, currency, max_delivery_days і quantity=1; прочитай усі сторінки. Для кількох продавців не фільтруй за всією кількістю."
+              }
+            ]
+          },
+          {
+            "goal": "За потреби перевірити бюджет розподіленої закупівлі",
+            "tools": [
+              {
+                "name": "check_budget",
+                "note": "Лише якщо залишків вистачає та запитано бюджет: розподіли кількість між offer_id й передай items, budget_minor, currency та max_delivery_days."
+              }
+            ]
+          },
+          {
+            "goal": "Завершити задачу підтвердженим висновком",
+            "tools": [
+              {
+                "name": "submit_result",
+                "note": "Підсумуй придатні залишки й назви offer_id; якщо потрібної кількості немає, повідом про дефіцит без зайвих перевірок бюджету."
+              }
+            ]
+          }
+        ]
+      },
+      "replanned": false,
+      "candidate_id": "semantic_cache_plans_8f8d7635dd0c_3072:5c9e7c54-0533-5f60-aa56-45a0b22924c8"
+    }
+  ],
+  "tool_requests": [
+    {
+      "name": "search_products",
+      "arguments": {
+        "query_text": null,
+        "category_id": null,
+        "manufacturer": null,
+        "model": "Work 14",
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_9cca2e58e6a0491096f0697f18ce3268",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          101
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": null,
+        "quantity": 1,
+        "max_delivery_days": 7,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_2MaW9f3FGYXuIOvOFxXz2hNJ",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Сумарно можна замовити 7 ноутбуків DemoTech Work 14 за гривні з доставкою не довше 7 днів: 5 шт. за пропозицією offer_id 1001 (постачальник 1), 35 000,00 грн/шт., доставка 2 дні; ще 2 шт. за offer_id 1002 (постачальник 2), 34 000,00 грн/шт., доставка 7 днів. Обидві пропозиції в наявності; бюджет не обмежує.",
+        "data": {
+          "product_id": 101,
+          "currency": "UAH",
+          "total_available_quantity": 7,
+          "max_delivery_days": 7,
+          "offers": [
+            {
+              "offer_id": 1001,
+              "supplier_id": 1,
+              "quantity_available": 5,
+              "unit_price_minor": 3500000,
+              "delivery_days": 2
+            },
+            {
+              "offer_id": 1002,
+              "supplier_id": 2,
+              "quantity_available": 2,
+              "unit_price_minor": 3400000,
+              "delivery_days": 7
+            }
+          ]
+        }
+      },
+      "tool_call_id": "call_JycRhnfLvRpJCbEhnJldh5lU",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 21324,
+  "output_tokens": 597,
+  "total_tokens": 21921,
+  "cached_input_tokens": 20451,
+  "reasoning_output_tokens": 224,
+  "cache_write_input_tokens": 864,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 90,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.4128,
+      "input_tokens": 90,
+      "estimated_cost_usd": 1.17e-05,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "hit",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "89a7f50929663453266059b5f0b110d2b69c91be659691b7c94fce7652d0644c",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-1",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "max_quantity",
+    "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:5c9e7c54-0533-5f60-aa56-45a0b22924c8",
+    "similarity": 0.86682546,
+    "plan_intent": "max_quantity",
+    "selection_reason": "план відібрано Go-сервісом",
+    "accepted_plan": {
+      "steps": [
+        {
+          "goal": "Встановити product_id потрібної моделі",
+          "tools": [
+            {
+              "name": "search_products",
+              "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."
+            }
+          ]
+        },
+        {
+          "goal": "Отримати всі залишки з допустимою доставкою",
+          "tools": [
+            {
+              "name": "search_offers",
+              "note": "Передай product_ids, currency, max_delivery_days і quantity=1; прочитай усі сторінки. Для кількох продавців не фільтруй за всією кількістю."
+            }
+          ]
+        },
+        {
+          "goal": "За потреби перевірити бюджет розподіленої закупівлі",
+          "tools": [
+            {
+              "name": "check_budget",
+              "note": "Лише якщо залишків вистачає та запитано бюджет: розподіли кількість між offer_id й передай items, budget_minor, currency та max_delivery_days."
+            }
+          ]
+        },
+        {
+          "goal": "Завершити задачу підтвердженим висновком",
+          "tools": [
+            {
+              "name": "submit_result",
+              "note": "Підсумуй придатні залишки й назви offer_id; якщо потрібної кількості немає, повідом про дефіцит без зайвих перевірок бюджету."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.0006236099999999999,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.6052494160830975,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 90,
+      "estimated_cost_usd": 1.17e-05,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 9.153389915823936,
+      "llm_calls": 3,
+      "tool_calls": 0,
+      "input_tokens": 21324,
+      "output_tokens": 597,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00061191,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 0.06691975006833673,
+      "llm_calls": 0,
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0001,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0022,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0029,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0842,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1438,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.7471,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.41s | input=90 | cost=$0.00001170"
+    },
+    {
+      "elapsed_s": 0.7503,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "1. Встановити product_id потрібної моделі"
+    },
+    {
+      "elapsed_s": 0.7518,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."
+    },
+    {
+      "elapsed_s": 0.753,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "2. Отримати всі залишки з допустимою доставкою"
+    },
+    {
+      "elapsed_s": 0.7547,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_offers: Передай product_ids, currency, max_delivery_days і quantity=1; прочитай усі сторінки. Для кількох продавців не фільтруй за всією кількістю."
+    },
+    {
+      "elapsed_s": 0.7564,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "3. За потреби перевірити бюджет розподіленої закупівлі"
+    },
+    {
+      "elapsed_s": 0.7579,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "check_budget: Лише якщо залишків вистачає та запитано бюджет: розподіли кількість між offer_id й передай items, budget_minor, currency та max_delivery_days."
+    },
+    {
+      "elapsed_s": 0.7586,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "4. Завершити задачу підтвердженим висновком"
+    },
+    {
+      "elapsed_s": 0.7591,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "submit_result: Підсумуй придатні залишки й назви offer_id; якщо потрібної кількості немає, повідом про дефіцит без зайвих перевірок бюджету."
+    },
+    {
+      "elapsed_s": 0.7608,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.7628,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 2.861,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.10s | in=6857 out=126 total=6983 | cost=$0.000172"
+    },
+    {
+      "elapsed_s": 2.8626,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 2.8639,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Work 14', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 2.8899,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_products | 0.026s | [{\"id\": 101, \"category_id\": 1, \"name\": \"DemoTech Work 14\", \"manufacturer\": \"DemoTech\", \"model\": \"Work 14\", \"ram_gb\": 16, \"storage_gb\": 512, \"diagonal_inches\": 14.0, \"resolution\": \"1920x1200\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\"}}]"
+    },
+    {
+      "elapsed_s": 2.8915,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 2.8926,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 5.5021,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.61s | in=7092 out=83 total=7175 | cost=$0.000140"
+    },
+    {
+      "elapsed_s": 5.5078,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 5.5118,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_offers {'product_ids': [101], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': 7, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 5.5416,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_offers | 0.030s | {\"offers\": [{\"id\": 1002, \"product_id\": 101, \"supplier_id\": 2, \"price_minor\": 3400000, \"currency\": \"UAH\", \"stock\": 2, \"delivery_days\": 7, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"34 000,00 UAH\"}, {\"id\": 1001, \"product_id\": 101, \"supplier_id\": 1, \"price_minor\": 3500000, \"currency\": \"UAH\", \"stock\": 5, \"delivery_days\": 2,"
+    },
+    {
+      "elapsed_s": 5.5492,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 5.5523,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 9.9811,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.43s | in=7375 out=388 total=7763 | cost=$0.000301"
+    },
+    {
+      "elapsed_s": 9.9892,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 9.9942,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 9.9942,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 21414,
+  "total_api_tokens": 22011
+}

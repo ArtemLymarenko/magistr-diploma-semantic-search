@@ -1,0 +1,33 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.48s] LLM OK   2.36s | in=6576 out=129 total=6705 | cost=$0.000131
+[   2.49s] STAGE    tools
+[   2.50s] TOOL     validate_order_budget {'items': [{'offer_id': 1003, 'quantity': 1}, {'offer_id': 2003, 'quantity': 1}, {'offer_id': 3002, 'quantity': 1}, {'offer_id': 4004, 'quantity': 1}, {'offer_id': 4001, 'quantity': 1}], 'budget_minor': 9000000, 'currency': 'UAH', 'max_delivery_days': None}
+[   2.83s] TOOL OK  validate_order_budget | 0.330s | {"order": {"lines": [{"id": 1003, "product_id": 102, "supplier_id": 1, "price_minor": 6200000, "currency": "UAH", "stock": 3, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "62 000,00 UAH", "quantity": 1, "subtotal_minor": 6200000, "subtotal_display": "62 000,00 UAH", "stock_ok": true, "delivery_o
+[   2.84s] STAGE    execute
+[   2.84s] LLM      gpt-6-luna
+[   7.11s] LLM OK   4.27s | in=7581 out=305 total=7886 | cost=$0.000344
+[   7.11s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 7.12s | LLM: 2 | Tools: 1
+Запитані моделлю tool calls: 1
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=14157 | output=434 | total=14591
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 14591
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=13146 | reasoning output=81
+Cache writes: 1005 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000475 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                      6.64     2      0    14157      434        0     $0.000475
+tools                        0.34     0      1        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

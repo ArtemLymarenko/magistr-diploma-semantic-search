@@ -1,0 +1,62 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.72s] EMBED    text-embedding-3-large | 0.39s | input=82 | cost=$0.00001066
+[   0.72s] PLAN     1. Встановити product_id потрібної моделі
+[   0.72s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.72s] PLAN     2. Отримати всі придатні пропозиції
+[   0.72s] PLAN TOOL search_offers: Передай product_ids, currency, quantity та обмеження запиту; перевір усі сторінки через offset: порядок результатів — за ціною.
+[   0.72s] PLAN     3. Завершити задачу підтвердженим висновком
+[   0.73s] PLAN TOOL submit_result: Обери найкоротшу доставку, за однакового строку — найнижчу ціну. Поверни offer_id й умови з отриманих результатів.
+[   0.73s] STAGE    execute
+[   0.73s] LLM      gpt-6-luna
+[   3.62s] LLM OK   2.89s | in=6764 out=185 total=6949 | cost=$0.000190
+[   3.63s] STAGE    tools
+[   3.64s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Work 14', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}
+[   3.67s] TOOL OK  search_products | 0.034s | [{"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}]
+[   3.68s] STAGE    execute
+[   3.68s] LLM      gpt-6-luna
+[   6.29s] LLM OK   2.61s | in=7058 out=78 total=7136 | cost=$0.000144
+[   6.30s] STAGE    tools
+[   6.30s] TOOL     search_offers {'product_ids': [101], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   6.33s] TOOL OK  search_offers | 0.029s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2,
+[   6.34s] STAGE    execute
+[   6.34s] LLM      gpt-6-luna
+[  12.04s] LLM OK   5.70s | in=7336 out=359 total=7695 | cost=$0.000285
+[  12.05s] STAGE    tools
+[  12.05s] TOOL     rank_offers_by_delivery {'offer_ids': [1002, 1001], 'quantity': 1, 'max_price_minor': None}
+[  12.53s] TOOL OK  rank_offers_by_delivery | 0.477s | {"offers_by_currency": {"UAH": [{"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "35 000,00 UAH"}, {"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "
+[  12.54s] STAGE    execute
+[  12.54s] LLM      gpt-6-luna
+[  14.93s] LLM OK   2.39s | in=7965 out=85 total=8050 | cost=$0.000195
+[  14.94s] STAGE    tools
+[  14.94s] TOOL     get_offer_availability {'offer_id': 1001, 'quantity': 1}
+[  14.95s] TOOL     verify_offer_price {'offer_id': 1001, 'expected_price_minor': 3500000, 'currency': 'UAH'}
+[  15.26s] TOOL OK  verify_offer_price | 0.315s | {"offer": {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "35 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  15.27s] TOOL OK  get_offer_availability | 0.324s | {"offer_id": 1001, "stock": 5, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  15.27s] STAGE    execute
+[  15.28s] LLM      gpt-6-luna
+[  20.11s] LLM OK   4.83s | in=8322 out=236 total=8558 | cost=$0.000243
+[  20.11s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 20.12s | LLM: 5 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=37445 | output=943 | total=38388
+Embeddings: calls=1 | input=82 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 38470
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "89a7f50929663453266059b5f0b110d2b69c91be659691b7c94fce7652d0644c", "scope": "20261128T155120Z-cache-4967d72c:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "fastest", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:750194b7-993a-57d9-a696-2ce21eb3e730", "similarity": 0.8346083, "plan_intent": "fastest", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Встановити product_id потрібної моделі", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}]}, {"goal": "Отримати всі придатні пропозиції", "tools": [{"name": "search_offers", "note": "Передай product_ids, currency, quantity та обмеження запиту; перевір усі сторінки через offset: порядок результатів — за ціною."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Обери найкоротшу доставку, за однакового строку — найнижчу ціну. Поверни offer_id й умови з отриманих результатів."}]}]}}
+Із них: cached input=35619 | reasoning output=502
+Cache writes: 1811 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001066 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.58     0      0        0        0       82     $0.000011
+execute                     18.47     5      0    37445      943        0     $0.001056
+tools                        0.90     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

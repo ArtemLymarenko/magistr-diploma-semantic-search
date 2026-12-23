@@ -1,0 +1,50 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.72s] EMBED    text-embedding-3-large | 0.40s | input=77 | cost=$0.00001001
+[   0.73s] STAGE    execute
+[   0.73s] LLM      gpt-6-luna
+[   3.11s] LLM OK   2.38s | in=6570 out=71 total=6641 | cost=$0.000101
+[   3.11s] STAGE    tools
+[   3.11s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   3.44s] TOOL OK  resolve_product_identity | 0.320s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   3.44s] STAGE    execute
+[   3.44s] LLM      gpt-6-luna
+[   6.16s] LLM OK   2.71s | in=6826 out=81 total=6907 | cost=$0.000138
+[   6.16s] STAGE    tools
+[   6.17s] TOOL     search_supplier_offers {'product_id': 101, 'currency': None, 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 20, 'offset': 0}
+[   6.65s] TOOL OK  search_supplier_offers | 0.488s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_
+[   6.66s] STAGE    execute
+[   6.66s] LLM      gpt-6-luna
+[   9.83s] LLM OK   3.16s | in=7244 out=193 total=7437 | cost=$0.000217
+[   9.84s] STAGE    tools
+[   9.84s] TOOL     verify_offer_price {'offer_id': 1002, 'expected_price_minor': 3400000, 'currency': 'UAH'}
+[   9.85s] TOOL     verify_offer_price {'offer_id': 5001, 'expected_price_minor': 85000, 'currency': 'USD'}
+[  10.17s] TOOL OK  verify_offer_price | 0.328s | {"offer": {"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  10.18s] TOOL OK  verify_offer_price | 0.333s | {"offer": {"id": 5001, "product_id": 101, "supplier_id": 2, "price_minor": 85000, "currency": "USD", "stock": 4, "delivery_days": 10, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "850,00 USD"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  10.19s] STAGE    execute
+[  10.19s] LLM      gpt-6-luna
+[  14.37s] LLM OK   4.18s | in=7766 out=312 total=8078 | cost=$0.000294
+[  14.38s] RESULT   needs_clarification: Ціни для DemoTech Work 14 підтверджено: 34 000 грн (пропозиція 1002) та 850 USD (пропозиція 5001). Без курсу визначити фактичну різницю в гривнях неможливо. Межа беззбитковості — 40 грн за 1 USD: за курсом нижче 40 вигідніші 850 USD, вище 40 — 34 000 грн; при 40 ціни однакові. Уточніть курс USD/UAH, за яким рахувати (наприклад, курс вашого банку/обміну).
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 14.38s | LLM: 4 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=28406 | output=657 | total=29063
+Embeddings: calls=1 | input=77 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 29140
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "4cdd49b5de72eb7320f3eacaaa461a0666524b5fbc83e754959d0c3b436dd570", "scope": "20261128T163205Z-cache-11e27082:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "currency_compare", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=27198 | reasoning output=265
+Cache writes: 1196 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000761 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.60     0      0        0        0       77     $0.000010
+execute                     12.46     4      0    28406      657        0     $0.000751
+tools                        1.17     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

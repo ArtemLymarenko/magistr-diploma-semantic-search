@@ -1,0 +1,43 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.97s] LLM OK   2.84s | in=6577 out=138 total=6715 | cost=$0.000143
+[   2.97s] STAGE    tools
+[   2.98s] TOOL     resolve_product_identity {'product_name': 'Game 27', 'category_id': None}
+[   2.98s] TOOL     resolve_product_identity {'product_name': 'Pro 16', 'category_id': None}
+[   2.98s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   3.30s] TOOL OK  resolve_product_identity | 0.326s | {"candidates": [{"product_id": 202, "name": "DemoTech Game 27", "model": "Game 27", "score": 1.0}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5}, {"product_id": 204, "name": "DemoTech Creator 27", "model": "Creator 27", "score": 0.47058823529411764}], "method": "string similarity; confirm ambiguous candidates", "simulation
+[   3.31s] TOOL OK  resolve_product_identity | 0.329s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   3.31s] TOOL OK  resolve_product_identity | 0.331s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 1.0}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5333333333333333}, {"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.46153846153846156}, {"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65"
+[   3.32s] STAGE    execute
+[   3.32s] LLM      gpt-6-luna
+[   6.02s] LLM OK   2.70s | in=7365 out=76 total=7441 | cost=$0.000203
+[   6.03s] STAGE    tools
+[   6.03s] TOOL     check_display_mode_support {'product_ids': [102, 301, 202], 'resolution': '2560×1440', 'refresh_rate_hz': 165}
+[   7.49s] TOOL OK  check_display_mode_support | 1.459s | {"compatible": false, "limitations": [{"product_id": 301, "condition": "documented display modes", "modes": [["2560x1440", 75.0]]}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "ht
+[   7.50s] STAGE    execute
+[   7.50s] LLM      gpt-6-luna
+[  12.25s] LLM OK   4.75s | in=8810 out=394 total=9204 | cost=$0.000452
+[  12.26s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 12.26s | LLM: 3 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=22752 | output=608 | total=23360
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 23360
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=20444 | reasoning output=183
+Cache writes: 2299 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000797 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     10.32     3      0    22752      608        0     $0.000797
+tools                        1.81     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

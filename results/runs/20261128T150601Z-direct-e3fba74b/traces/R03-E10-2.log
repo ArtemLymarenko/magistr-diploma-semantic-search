@@ -1,0 +1,26 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   3.52s] LLM OK   3.39s | in=6566 out=295 total=6861 | cost=$0.000213
+[   3.52s] RESULT   needs_clarification: Щоб порівняти 850 USD із 35 000 UAH і визначити економію, потрібен курс USD/UAH (і дата або джерело курсу). У доступних інструментах немає актуального валютного курсу, тому я не можу надійно перевести ціну в гривні. Надішліть курс, або уточніть, який саме курс/джерело слід застосувати.
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 3.52s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6566 | output=295 | total=6861
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 6861
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=6563 | reasoning output=171
+Cache writes: 0 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000213 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                      3.40     1      0     6566      295        0     $0.000213
+─────────────────────────────────────────────────────────────

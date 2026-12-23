@@ -1,0 +1,64 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.67s] EMBED    text-embedding-3-large | 0.35s | input=65 | cost=$0.00000845
+[   0.67s] STAGE    execute
+[   0.67s] LLM      gpt-6-luna
+[   3.64s] LLM OK   2.96s | in=6560 out=64 total=6624 | cost=$0.000098
+[   3.64s] STAGE    tools
+[   3.65s] TOOL     lookup_product_by_model {'model': 'USB-C Video 100 Cable', 'manufacturer': None}
+[   3.96s] TOOL OK  lookup_product_by_model | 0.315s | {"products": [{"id": 404, "category_id": 4, "name": "DemoTech USB-C Video 100 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 100 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 2, "video_supported": true, "power_delivery_w": 100}}], "simulation": {"fixture_version":
+[   3.97s] STAGE    execute
+[   3.98s] LLM      gpt-6-luna
+[   8.04s] LLM OK   4.06s | in=6793 out=200 total=6993 | cost=$0.000195
+[   8.04s] STAGE    tools
+[   8.05s] TOOL     get_product_spec_sheet {'product_id': 404, 'language': 'uk'}
+[   8.05s] TOOL     get_product_port_details {'product_id': 404, 'port_type': None}
+[   8.05s] TOOL     search_manufacturer_documents {'product_id': 404, 'query_text': None, 'limit': 20, 'offset': 0}
+[   8.37s] TOOL OK  search_manufacturer_documents | 0.316s | {"documents": [{"id": 10, "title": "USB-C Video 100 Cable — документація", "source_url": "https://docs.example.invalid/demo/10", "source_version": "v1", "updated_at": "2026-10-05"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite cata
+[   8.37s] TOOL OK  get_product_port_details | 0.320s | {"product_id": 404, "ports": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.52s] TOOL OK  get_product_spec_sheet | 0.476s | {"product": {"id": 404, "category_id": 4, "name": "DemoTech USB-C Video 100 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 100 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {"length_m": 2, "video_supported": true, "power_delivery_w": 100}, "ports": []}, "documents": [{"id": 10,
+[   8.53s] STAGE    execute
+[   8.53s] LLM      gpt-6-luna
+[  10.86s] LLM OK   2.33s | in=7431 out=68 total=7499 | cost=$0.000182
+[  10.87s] STAGE    tools
+[  10.87s] TOOL     get_product_manual {'product_id': 404, 'language': 'uk', 'document_type': 'specification'}
+[  11.35s] TOOL OK  get_product_manual | 0.476s | {"documents": [{"id": 10, "title": "USB-C Video 100 Cable — документація", "source_url": "https://docs.example.invalid/demo/10", "source_version": "v1", "updated_at": "2026-10-05"}], "sections": [{"section_id": 101, "document_id": 10, "heading": "Відео та Power Delivery", "title": "USB-C Video 100 Cable — документація", "source_url": "https://docs.example.invalid/demo
+[  11.35s] STAGE    execute
+[  11.35s] LLM      gpt-6-luna
+[  13.39s] LLM OK   2.04s | in=7722 out=20 total=7742 | cost=$0.000121
+[  13.39s] STAGE    tools
+[  13.40s] TOOL     read_document_section {'section_id': 101}
+[  13.43s] TOOL OK  read_document_section | 0.030s | {"id": 101, "document_id": 10, "heading": "Відео та Power Delivery", "content": "USB-C Video 100 Cable підтримує DisplayPort Alt Mode та Power Delivery до 100 W. Підтримується для Pro 16 і Studio 16 з Dock 100: відео до 2560x1440 165 Hz або 3840x2160 60 Hz та штатне заряджання 100 W під навантаженням. Між доком і монітором потрібен окремий DP Cable.", "document_tit
+[  13.43s] STAGE    execute
+[  13.44s] LLM      gpt-6-luna
+[  16.37s] LLM OK   2.94s | in=7927 out=103 total=8030 | cost=$0.000155
+[  16.37s] STAGE    tools
+[  16.38s] TOOL     search_document_sections {'query_text': 'length cable', 'product_id': 404, 'document_id': 10, 'limit': 20, 'offset': 0}
+[  16.70s] TOOL OK  search_document_sections | 0.317s | {"sections": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  16.71s] STAGE    execute
+[  16.72s] LLM      gpt-6-luna
+[  22.50s] LLM OK   5.79s | in=8095 out=291 total=8386 | cost=$0.000246
+[  22.51s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 22.52s | LLM: 6 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=44528 | output=746 | total=45274
+Embeddings: calls=1 | input=65 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 45339
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "documentation", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=42975 | reasoning output=315
+Cache writes: 1535 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001005 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.54     0      0        0        0       65     $0.000008
+execute                     20.16     6      0    44528      746        0     $0.000996
+tools                        1.66     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

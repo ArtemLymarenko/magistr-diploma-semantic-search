@@ -1,0 +1,51 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.70s] EMBED    text-embedding-3-large | 0.38s | input=93 | cost=$0.00001209
+[   0.70s] PLAN     1. Встановити моделі для порівняння
+[   0.70s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.70s] PLAN     2. Отримати лише відсутні характеристики
+[   0.70s] PLAN TOOL compare_products: Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти.
+[   0.70s] PLAN TOOL get_product: Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products.
+[   0.71s] PLAN     3. Завершити задачу підтвердженим висновком
+[   0.71s] PLAN TOOL submit_result: Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки.
+[   0.71s] STAGE    execute
+[   0.71s] LLM      gpt-6-luna
+[   3.40s] LLM OK   2.69s | in=6800 out=212 total=7012 | cost=$0.000174
+[   3.40s] STAGE    tools
+[   3.40s] TOOL     search_products {'query_text': 'Office 15', 'category_id': None, 'manufacturer': None, 'model': 'Office 15', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   3.41s] TOOL     search_products {'query_text': 'Work 14', 'category_id': None, 'manufacturer': None, 'model': 'Work 14', 'min_ram_gb': 16, 'min_storage_gb': 512, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   3.43s] TOOL OK  search_products | 0.024s | [{"id": 106, "category_id": 1, "name": "DemoTech Office 15", "manufacturer": "DemoTech", "model": "Office 15", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD", "weight_kg": 1.8}}]
+[   3.43s] TOOL OK  search_products | 0.024s | [{"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}]
+[   3.43s] STAGE    execute
+[   3.43s] LLM      gpt-6-luna
+[   6.48s] LLM OK   3.05s | in=7238 out=49 total=7287 | cost=$0.000148
+[   6.49s] STAGE    tools
+[   6.49s] TOOL     compare_products {'product_ids': [106, 101]}
+[   6.52s] TOOL OK  compare_products | 0.029s | {"products": [{"id": 106, "category_id": 1, "name": "DemoTech Office 15", "manufacturer": "DemoTech", "model": "Office 15", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD", "weight_kg": 1.8}, "ports": [{"product_id": 106, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}
+[   6.52s] STAGE    execute
+[   6.53s] LLM      gpt-6-luna
+[  11.00s] LLM OK   4.47s | in=7667 out=278 total=7945 | cost=$0.000265
+[  11.00s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 11.01s | LLM: 3 | Tools: 3
+Запитані моделлю tool calls: 3
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=21705 | output=539 | total=22244
+Embeddings: calls=1 | input=93 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 22337
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "a3ba7cce6beecf149e50443431b49890c2159e1df975a4c5e519f9cbfa8fd790", "scope": "20261128T155120Z-cache-4967d72c:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compare", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:467da64b-06dd-589f-8c4b-863ae39c6da4", "similarity": 0.8231026, "plan_intent": "compare", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Встановити моделі для порівняння", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}]}, {"goal": "Отримати лише відсутні характеристики", "tools": [{"name": "compare_products", "note": "Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти."}, {"name": "get_product", "note": "Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки."}]}]}}
+Із них: cached input=20829 | reasoning output=123
+Cache writes: 867 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000599 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.57     0      0        0        0       93     $0.000012
+execute                     10.22     3      0    21705      539        0     $0.000587
+tools                        0.07     0      3        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,72 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.27s] STAGE    cache_lookup
+[   0.80s] EMBED    text-embedding-3-large | 0.35s | input=80 | cost=$0.00001040
+[   0.80s] PLAN     1. Знайти монітори за технічними вимогами
+[   0.80s] PLAN TOOL search_products: Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id.
+[   0.80s] PLAN     2. Обрати найдешевшу придатну пропозицію
+[   0.81s] PLAN TOOL search_offers: Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію.
+[   0.81s] PLAN     3. За потреби перевірити загальну вартість
+[   0.81s] PLAN TOOL check_budget: Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора.
+[   0.81s] PLAN     4. Завершити задачу підтвердженим висновком
+[   0.81s] PLAN TOOL submit_result: Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій.
+[   0.81s] STAGE    execute
+[   0.81s] LLM      gpt-6-luna
+[   2.82s] LLM OK   2.00s | in=6861 out=132 total=6993 | cost=$0.000135
+[   2.82s] STAGE    tools
+[   2.83s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '3840×2160', 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 0}
+[   2.86s] TOOL OK  search_products | 0.030s | []
+[   2.86s] STAGE    execute
+[   2.88s] LLM      gpt-6-luna
+[   5.45s] LLM OK   2.57s | in=6995 out=102 total=7097 | cost=$0.000133
+[   5.45s] STAGE    tools
+[   5.45s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '3840×2160', 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 50}
+[   5.48s] TOOL OK  search_products | 0.029s | []
+[   5.49s] STAGE    execute
+[   5.49s] LLM      gpt-6-luna
+[   8.62s] LLM OK   3.13s | in=7099 out=164 total=7263 | cost=$0.000175
+[   8.62s] STAGE    tools
+[   8.62s] TOOL     search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '3840x2160', 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 0}
+[   8.65s] TOOL OK  search_products | 0.031s | [{"id": 204, "category_id": 2, "name": "DemoTech Creator 27", "manufacturer": "DemoTech", "model": "Creator 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "3840x2160", "refresh_rate_hz": 60.0, "specs": {}}]
+[   8.66s] STAGE    execute
+[   8.66s] LLM      gpt-6-luna
+[  11.09s] LLM OK   2.43s | in=7365 out=69 total=7434 | cost=$0.000166
+[  11.10s] STAGE    tools
+[  11.10s] TOOL     search_offers {'product_ids': [204], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': 1300000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[  11.13s] TOOL OK  search_offers | 0.029s | {"offers": [{"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH"}]}
+[  11.14s] STAGE    execute
+[  11.14s] LLM      gpt-6-luna
+[  15.02s] LLM OK   3.88s | in=7542 out=230 total=7772 | cost=$0.000211
+[  15.03s] STAGE    tools
+[  15.03s] TOOL     get_product {'product_id': 204}
+[  15.04s] TOOL     get_offer_availability {'offer_id': 2005, 'quantity': 1}
+[  15.04s] TOOL     verify_offer_price {'offer_id': 2005, 'expected_price_minor': 1250000, 'currency': 'UAH'}
+[  15.06s] TOOL OK  get_product | 0.030s | {"id": 204, "category_id": 2, "name": "DemoTech Creator 27", "manufacturer": "DemoTech", "model": "Creator 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "3840x2160", "refresh_rate_hz": 60.0, "specs": {}, "ports": [{"product_id": 204, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 204, "name": "HDMI", "count":
+[  15.35s] TOOL OK  verify_offer_price | 0.313s | {"offer": {"id": 2005, "product_id": 204, "supplier_id": 1, "price_minor": 1250000, "currency": "UAH", "stock": 4, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "12 500,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  15.36s] TOOL OK  get_offer_availability | 0.324s | {"offer_id": 2005, "stock": 4, "quantity": 1, "available": true, "delivery_days": 3, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  15.37s] STAGE    execute
+[  15.38s] LLM      gpt-6-luna
+[  19.10s] LLM OK   3.72s | in=8210 out=276 total=8486 | cost=$0.000297
+[  19.10s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 19.10s | LLM: 6 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=44072 | output=973 | total=45045
+Embeddings: calls=1 | input=80 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 45125
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "98c1c4d6caf2b55f2db93ccc589cef157273e97f2cef808d7c6f8d914101d6bb", "scope": "20261128T163205Z-cache-11e27082:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "cheapest", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:b6d5ec68-d32e-566d-9044-2a3fd490c0dd", "similarity": 0.8769577, "plan_intent": "cheapest", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Знайти монітори за технічними вимогами", "tools": [{"name": "search_products", "note": "Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id."}]}, {"goal": "Обрати найдешевшу придатну пропозицію", "tools": [{"name": "search_offers", "note": "Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію."}]}, {"goal": "За потреби перевірити загальну вартість", "tools": [{"name": "check_budget", "note": "Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій."}]}]}}
+Із них: cached input=42333 | reasoning output=333
+Cache writes: 1349 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001128 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.53     0      0        0        0       80     $0.000010
+execute                     17.79     6      0    44072      973        0     $0.001117
+tools                        0.49     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

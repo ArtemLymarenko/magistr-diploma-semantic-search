@@ -1,0 +1,53 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.17s] STAGE    execute
+[   0.17s] LLM      gpt-6-luna
+[   2.55s] LLM OK   2.39s | in=6566 out=96 total=6662 | cost=$0.000120
+[   2.56s] STAGE    tools
+[   2.56s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}
+[   2.90s] TOOL OK  resolve_product_identity | 0.332s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.90s] STAGE    execute
+[   2.90s] LLM      gpt-6-luna
+[   5.51s] LLM OK   2.61s | in=6776 out=73 total=6849 | cost=$0.000129
+[   5.52s] STAGE    tools
+[   5.53s] TOOL     search_offers {'product_ids': [101], 'supplier_id': None, 'currency': None, 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   5.56s] TOOL OK  search_offers | 0.033s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2,
+[   5.56s] STAGE    execute
+[   5.56s] LLM      gpt-6-luna
+[   8.69s] LLM OK   3.13s | in=7136 out=155 total=7291 | cost=$0.000191
+[   8.70s] STAGE    tools
+[   8.70s] TOOL     lookup_product_by_model {'model': 'Work 14', 'manufacturer': None}
+[   9.02s] TOOL OK  lookup_product_by_model | 0.320s | {"products": [{"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 
+[   9.03s] STAGE    execute
+[   9.03s] LLM      gpt-6-luna
+[  12.66s] LLM OK   3.63s | in=7453 out=202 total=7655 | cost=$0.000212
+[  12.67s] STAGE    tools
+[  12.67s] TOOL     verify_offer_price {'offer_id': 5001, 'expected_price_minor': 85000, 'currency': 'USD'}
+[  12.68s] TOOL     verify_offer_price {'offer_id': 1001, 'expected_price_minor': 3500000, 'currency': 'UAH'}
+[  12.99s] TOOL OK  verify_offer_price | 0.314s | {"offer": {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "35 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  12.99s] TOOL OK  verify_offer_price | 0.321s | {"offer": {"id": 5001, "product_id": 101, "supplier_id": 2, "price_minor": 85000, "currency": "USD", "stock": 4, "delivery_days": 10, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "850,00 USD"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  13.00s] STAGE    execute
+[  13.01s] LLM      gpt-6-luna
+[  19.75s] LLM OK   6.75s | in=7984 out=523 total=8507 | cost=$0.000403
+[  19.76s] RESULT   needs_clarification: Знайдено й підтверджено одну модель — DemoTech Work 14 (product_id 101): пропозиція 850,00 USD — offer_id 5001; пропозиція 35 000,00 UAH — offer_id 1001. У каталозі немає курсу обміну, тому визначити фактично дешевший варіант і точну економію без обраного курсу не можна. Точка рівності — 41,1765 UAH за 1 USD: нижче неї дешевша пропозиція за 850 USD, вище — за 35 000 UAH. Еконо
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 19.76s | LLM: 5 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=35915 | output=1049 | total=36964
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 36964
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=34427 | reasoning output=545
+Cache writes: 1473 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001054 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     18.54     5      0    35915     1049        0     $0.001054
+tools                        1.04     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

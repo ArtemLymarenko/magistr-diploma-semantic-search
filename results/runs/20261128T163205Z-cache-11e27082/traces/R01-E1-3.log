@@ -1,0 +1,56 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.64s] EMBED    text-embedding-3-large | 0.30s | input=93 | cost=$0.00001209
+[   0.64s] STAGE    execute
+[   0.65s] LLM      gpt-6-luna
+[   2.91s] LLM OK   2.27s | in=6571 out=109 total=6680 | cost=$0.000127
+[   2.92s] STAGE    tools
+[   2.92s] TOOL     resolve_product_identity {'product_name': 'ноутбук Office 15', 'category_id': None}
+[   2.92s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}
+[   3.25s] TOOL OK  resolve_product_identity | 0.328s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.6923076923076923}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5384615384615384}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   3.25s] TOOL OK  resolve_product_identity | 0.329s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.25s] STAGE    execute
+[   3.26s] LLM      gpt-6-luna
+[   6.06s] LLM OK   2.80s | in=6982 out=151 total=7133 | cost=$0.000193
+[   6.07s] STAGE    tools
+[   6.07s] TOOL     get_product_spec_sheet {'product_id': 106, 'language': 'uk'}
+[   6.07s] TOOL     get_product_spec_sheet {'product_id': 101, 'language': 'uk'}
+[   6.07s] TOOL     get_product_port_details {'product_id': 101, 'port_type': 'USB-C'}
+[   6.07s] TOOL     get_product_port_details {'product_id': 106, 'port_type': 'USB-C'}
+[   6.39s] TOOL OK  get_product_port_details | 0.319s | {"product_id": 101, "ports": [{"product_id": 101, "name": "USB-C", "count": 1, "specs": {"protocol": "USB4", "displayport_alt_mode": true, "power_delivery_input_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.39s] TOOL OK  get_product_port_details | 0.322s | {"product_id": 106, "ports": [{"product_id": 106, "name": "USB-C", "count": 1, "specs": {"displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   6.55s] TOOL OK  get_product_spec_sheet | 0.478s | {"product": {"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 1
+[   6.55s] TOOL OK  get_product_spec_sheet | 0.484s | {"product": {"id": 106, "category_id": 1, "name": "DemoTech Office 15", "manufacturer": "DemoTech", "model": "Office 15", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD", "weight_kg": 1.8}, "ports": [{"product_id": 106, "name": "HDMI", "count": 1, "specs": {"version": "2.
+[   6.56s] STAGE    execute
+[   6.56s] LLM      gpt-6-luna
+[   9.55s] LLM OK   2.99s | in=8008 out=137 total=8145 | cost=$0.000267
+[   9.56s] STAGE    tools
+[   9.57s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [106, 101], 'limit': 20, 'offset': 0, 'include_content': True}
+[   9.60s] TOOL OK  search_documentation | 0.033s | [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Work 14 підтримує USB4, DisplayPort Alt Mode та заряджання [USB] Power Delivery 65 W через [USB]-[C]. Dock 65 підтримується для одного зовнішнь
+[   9.61s] STAGE    execute
+[   9.61s] LLM      gpt-6-luna
+[  14.20s] LLM OK   4.59s | in=9035 out=435 total=9470 | cost=$0.000426
+[  14.20s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 14.21s | LLM: 4 | Tools: 7
+Запитані моделлю tool calls: 7
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=30596 | output=832 | total=31428
+Embeddings: calls=1 | input=93 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 31521
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "98c1c4d6caf2b55f2db93ccc589cef157273e97f2cef808d7c6f8d914101d6bb", "scope": "20261128T163205Z-cache-11e27082:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compare", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=28060 | reasoning output=242
+Cache writes: 2524 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001025 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.51     0      0        0        0       93     $0.000012
+execute                     12.68     4      0    30596      832        0     $0.001013
+tools                        0.87     0      7        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

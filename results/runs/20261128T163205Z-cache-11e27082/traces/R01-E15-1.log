@@ -1,0 +1,56 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.16s] STAGE    cache_lookup
+[   0.78s] EMBED    text-embedding-3-large | 0.44s | input=65 | cost=$0.00000845
+[   0.78s] STAGE    execute
+[   0.78s] LLM      gpt-6-luna
+[   3.60s] LLM OK   2.82s | in=6557 out=73 total=6630 | cost=$0.000102
+[   3.60s] STAGE    tools
+[   3.60s] TOOL     resolve_product_identity {'product_name': 'ноутбук Office 15', 'category_id': None}
+[   3.92s] TOOL OK  resolve_product_identity | 0.318s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.6923076923076923}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5384615384615384}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   3.93s] STAGE    execute
+[   3.93s] LLM      gpt-6-luna
+[   6.72s] LLM OK   2.78s | in=6820 out=143 total=6963 | cost=$0.000170
+[   6.72s] STAGE    tools
+[   6.73s] TOOL     search_manufacturer_documents {'product_id': 106, 'query_text': 'USB-C', 'limit': 20, 'offset': 0}
+[   6.73s] TOOL     get_product_port_details {'product_id': 106, 'port_type': 'USB-C'}
+[   7.04s] TOOL OK  get_product_port_details | 0.317s | {"product_id": 106, "ports": [{"product_id": 106, "name": "USB-C", "count": 1, "specs": {"displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   7.21s] TOOL OK  search_manufacturer_documents | 0.481s | {"documents": [{"id": 7, "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}
+[   7.21s] STAGE    execute
+[   7.22s] LLM      gpt-6-luna
+[   9.81s] LLM OK   2.60s | in=7197 out=68 total=7265 | cost=$0.000150
+[   9.82s] STAGE    tools
+[   9.82s] TOOL     search_document_sections {'query_text': 'USB-C', 'product_id': 106, 'document_id': 7, 'limit': 20, 'offset': 0}
+[  10.14s] TOOL OK  search_document_sections | 0.315s | {"sections": [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x14
+[  10.14s] STAGE    execute
+[  10.15s] LLM      gpt-6-luna
+[  12.41s] LLM OK   2.26s | in=7771 out=42 total=7813 | cost=$0.000165
+[  12.41s] STAGE    tools
+[  12.42s] TOOL     read_document_excerpt {'section_id': 73, 'max_characters': 3000}
+[  12.73s] TOOL OK  read_document_excerpt | 0.312s | {"id": 73, "document_id": 7, "heading": "Office 15", "document_title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "content": "USB-C Office 15 передає лише дані, без DisplayPort Alt Mode і заряджання. Док-станції Dock 65 та Dock 100 через USB-C не передають відео й не 
+[  12.74s] STAGE    execute
+[  12.74s] LLM      gpt-6-luna
+[  16.62s] LLM OK   3.88s | in=8032 out=276 total=8308 | cost=$0.000249
+[  16.63s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 16.63s | LLM: 5 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=36377 | output=602 | total=36979
+Embeddings: calls=1 | input=65 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 37044
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "98c1c4d6caf2b55f2db93ccc589cef157273e97f2cef808d7c6f8d914101d6bb", "scope": "20261128T163205Z-cache-11e27082:repeat-1", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "documentation", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=34887 | reasoning output=176
+Cache writes: 1475 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000844 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.62     0      0        0        0       65     $0.000008
+execute                     14.37     5      0    36377      602        0     $0.000836
+tools                        1.46     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

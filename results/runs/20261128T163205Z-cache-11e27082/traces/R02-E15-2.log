@@ -1,0 +1,42 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.65s] EMBED    text-embedding-3-large | 0.32s | input=72 | cost=$0.00000936
+[   0.65s] STAGE    execute
+[   0.65s] LLM      gpt-6-luna
+[   2.43s] LLM OK   1.78s | in=6558 out=60 total=6618 | cost=$0.000096
+[   2.44s] STAGE    tools
+[   2.44s] TOOL     resolve_product_identity {'product_name': 'Basic 15', 'category_id': None}
+[   2.76s] TOOL OK  resolve_product_identity | 0.317s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 1.0}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.5882352941176471}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.47058823529411764}], "method": "string similarity; confirm ambiguous candidate
+[   2.76s] STAGE    execute
+[   2.76s] LLM      gpt-6-luna
+[   5.63s] LLM OK   2.87s | in=6803 out=126 total=6929 | cost=$0.000159
+[   5.64s] STAGE    tools
+[   5.64s] TOOL     search_document_sections {'query_text': 'USB-C', 'product_id': 103, 'document_id': None, 'limit': 20, 'offset': 0}
+[   5.95s] TOOL OK  search_document_sections | 0.314s | {"sections": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "[USB]-[C] Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 
+[   5.96s] STAGE    execute
+[   5.96s] LLM      gpt-6-luna
+[   9.10s] LLM OK   3.14s | in=7138 out=181 total=7319 | cost=$0.000201
+[   9.11s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 9.12s | LLM: 3 | Tools: 2
+Запитані моделлю tool calls: 2
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=20499 | output=367 | total=20866
+Embeddings: calls=1 | input=72 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 20938
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "4cdd49b5de72eb7320f3eacaaa461a0666524b5fbc83e754959d0c3b436dd570", "scope": "20261128T163205Z-cache-11e27082:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "documentation", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=19910 | reasoning output=163
+Cache writes: 580 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000465 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.51     0      0        0        0       72     $0.000009
+execute                      7.81     3      0    20499      367        0     $0.000456
+tools                        0.65     0      2        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

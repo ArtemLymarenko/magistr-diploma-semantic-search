@@ -1,0 +1,55 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.17s] STAGE    execute
+[   0.17s] LLM      gpt-6-luna
+[   4.94s] LLM OK   4.77s | in=6557 out=52 total=6609 | cost=$0.000846
+[   4.94s] STAGE    tools
+[   4.94s] TOOL     resolve_product_identity {'product_name': 'ноутбук Office 15', 'category_id': None}
+[   5.27s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.6923076923076923}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.5384615384615384}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   5.28s] STAGE    execute
+[   5.28s] LLM      gpt-6-luna
+[   9.11s] LLM OK   3.83s | in=6799 out=156 total=6955 | cost=$0.000174
+[   9.11s] STAGE    tools
+[   9.11s] TOOL     search_manufacturer_documents {'product_id': 106, 'query_text': 'USB-C', 'limit': 20, 'offset': 0}
+[   9.11s] TOOL     get_product_port_details {'product_id': 106, 'port_type': 'USB-C'}
+[   9.12s] TOOL     list_product_documents {'product_id': 106, 'limit': 20, 'offset': 0}
+[   9.14s] TOOL OK  list_product_documents | 0.026s | [{"id": 7, "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05"}]
+[   9.43s] TOOL OK  get_product_port_details | 0.316s | {"product_id": 106, "ports": [{"product_id": 106, "name": "USB-C", "count": 1, "specs": {"displayport_alt_mode": false, "power_delivery_input_w": 0}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   9.60s] TOOL OK  search_manufacturer_documents | 0.484s | {"documents": [{"id": 7, "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}
+[   9.60s] STAGE    execute
+[   9.61s] LLM      gpt-6-luna
+[  12.25s] LLM OK   2.64s | in=7257 out=82 total=7339 | cost=$0.000167
+[  12.25s] STAGE    tools
+[  12.25s] TOOL     search_document_sections {'query_text': 'USB-C', 'product_id': 106, 'document_id': 7, 'limit': 20, 'offset': 0}
+[  12.57s] TOOL OK  search_document_sections | 0.317s | {"sections": [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x14
+[  12.58s] STAGE    execute
+[  12.58s] LLM      gpt-6-luna
+[  16.34s] LLM OK   3.76s | in=7845 out=45 total=7890 | cost=$0.000169
+[  16.35s] STAGE    tools
+[  16.35s] TOOL     read_document_excerpt {'section_id': 73, 'max_characters': 3000}
+[  16.67s] TOOL OK  read_document_excerpt | 0.318s | {"id": 73, "document_id": 7, "heading": "Office 15", "document_title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "content": "USB-C Office 15 передає лише дані, без DisplayPort Alt Mode і заряджання. Док-станції Dock 65 та Dock 100 через USB-C не передають відео й не 
+[  16.68s] STAGE    execute
+[  16.68s] LLM      gpt-6-luna
+[  20.63s] LLM OK   3.95s | in=8109 out=271 total=8380 | cost=$0.000247
+[  20.63s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 20.63s | LLM: 5 | Tools: 6
+Запитані моделлю tool calls: 6
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=36567 | output=606 | total=37173
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 37173
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=28446 | reasoning output=161
+Cache writes: 8106 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001602 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     18.98     5      0    36567      606        0     $0.001602
+tools                        1.47     0      6        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

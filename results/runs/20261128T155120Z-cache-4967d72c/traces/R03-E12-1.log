@@ -1,0 +1,31 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.59s] EMBED    text-embedding-3-large | 0.27s | input=56 | cost=$0.00000728
+[   0.59s] PLAN     1. Уточнити відсутні потреби без вибору моделі
+[   0.59s] PLAN TOOL submit_result: Поверни needs_clarification із короткими питаннями про бюджет і валюту, задачі, пам’ять, портативність, підключення та доставку; пошук товарів не потрібен.
+[   0.59s] STAGE    execute
+[   0.59s] LLM      gpt-6-luna
+[   3.63s] LLM OK   3.03s | in=6640 out=191 total=6831 | cost=$0.000162
+[   3.63s] RESULT   needs_clarification: Перш ніж радити моделі, уточніть, будь ласка: який бюджет і валюта? Для яких робочих задач потрібен ноутбук? Який мінімум оперативної пам’яті та накопичувача бажаний? Наскільки важливі мала вага й автономність? Які підключення потрібні (наприклад, USB‑C/док-станція, HDMI, зовнішні монітори)? Куди потрібно доставити й який максимальний строк доставки прийнятний?
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: needs_clarification | Час обробки: 3.64s | LLM: 1 | Tools: 0
+Запитані моделлю tool calls: 0
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=6640 | output=191 | total=6831
+Embeddings: calls=1 | input=56 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 6887
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "a3ba7cce6beecf149e50443431b49890c2159e1df975a4c5e519f9cbfa8fd790", "scope": "20261128T155120Z-cache-4967d72c:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "clarify", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:95306168-64a5-5718-a6f0-bb8ac6737b1e", "similarity": 0.8245385, "plan_intent": "clarify", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Уточнити відсутні потреби без вибору моделі", "tools": [{"name": "submit_result", "note": "Поверни needs_clarification із короткими питаннями про бюджет і валюту, задачі, пам’ять, портативність, підключення та доставку; пошук товарів не потрібен."}]}]}}
+Із них: cached input=6637 | reasoning output=48
+Cache writes: 0 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000169 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.46     0      0        0        0       56     $0.000007
+execute                      3.04     1      0     6640      191        0     $0.000162
+─────────────────────────────────────────────────────────────

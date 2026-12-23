@@ -1,0 +1,51 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.14s] LLM      gpt-6-luna
+[   2.02s] LLM OK   1.89s | in=6557 out=57 total=6614 | cost=$0.000094
+[   2.03s] STAGE    tools
+[   2.03s] TOOL     resolve_product_identity {'product_name': 'Office 15', 'category_id': None}
+[   2.35s] TOOL OK  resolve_product_identity | 0.316s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 1.0}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.7777777777777778}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.7777777777777778}, {"product_id": 103, "name": "DemoTech Basic 15", "model":
+[   2.35s] STAGE    execute
+[   2.35s] LLM      gpt-6-luna
+[   5.12s] LLM OK   2.76s | in=6908 out=72 total=6980 | cost=$0.000146
+[   5.12s] STAGE    tools
+[   5.12s] TOOL     search_manufacturer_documents {'product_id': 106, 'query_text': 'USB-C', 'limit': 20, 'offset': 0}
+[   5.59s] TOOL OK  search_manufacturer_documents | 0.467s | {"documents": [{"id": 7, "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}
+[   5.60s] STAGE    execute
+[   5.60s] LLM      gpt-6-luna
+[   7.74s] LLM OK   2.14s | in=7102 out=61 total=7163 | cost=$0.000124
+[   7.74s] STAGE    tools
+[   7.75s] TOOL     search_document_sections {'query_text': 'USB-C', 'product_id': 106, 'document_id': 7, 'limit': 20, 'offset': 0}
+[   8.06s] TOOL OK  search_document_sections | 0.314s | {"sections": [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x14
+[   8.06s] STAGE    execute
+[   8.07s] LLM      gpt-6-luna
+[  11.81s] LLM OK   3.75s | in=7669 out=47 total=7716 | cost=$0.000166
+[  11.82s] STAGE    tools
+[  11.82s] TOOL     read_document_excerpt {'section_id': 73, 'max_characters': 3000}
+[  12.13s] TOOL OK  read_document_excerpt | 0.311s | {"id": 73, "document_id": 7, "heading": "Office 15", "document_title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "content": "USB-C Office 15 передає лише дані, без DisplayPort Alt Mode і заряджання. Док-станції Dock 65 та Dock 100 через USB-C не передають відео й не 
+[  12.13s] STAGE    execute
+[  12.14s] LLM      gpt-6-luna
+[  15.50s] LLM OK   3.36s | in=7935 out=253 total=8188 | cost=$0.000237
+[  15.50s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 15.51s | LLM: 5 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=36171 | output=490 | total=36661
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 36661
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=34778 | reasoning output=152
+Cache writes: 1378 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000767 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     13.92     5      0    36171      490        0     $0.000767
+tools                        1.44     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

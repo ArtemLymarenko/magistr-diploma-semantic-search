@@ -1,0 +1,36 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.71s] EMBED    text-embedding-3-large | 0.39s | input=95 | cost=$0.00001235
+[   0.71s] STAGE    execute
+[   0.72s] LLM      gpt-6-luna
+[   2.74s] LLM OK   2.02s | in=6576 out=121 total=6697 | cost=$0.000127
+[   2.74s] STAGE    tools
+[   2.75s] TOOL     validate_order_budget {'items': [{'offer_id': 1003, 'quantity': 1}, {'offer_id': 2003, 'quantity': 1}, {'offer_id': 3002, 'quantity': 1}, {'offer_id': 4004, 'quantity': 1}, {'offer_id': 4001, 'quantity': 1}], 'budget_minor': 9000000, 'currency': 'UAH', 'max_delivery_days': None}
+[   3.07s] TOOL OK  validate_order_budget | 0.325s | {"order": {"lines": [{"id": 1003, "product_id": 102, "supplier_id": 1, "price_minor": 6200000, "currency": "UAH", "stock": 3, "delivery_days": 3, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "62 000,00 UAH", "quantity": 1, "subtotal_minor": 6200000, "subtotal_display": "62 000,00 UAH", "stock_ok": true, "delivery_o
+[   3.08s] STAGE    execute
+[   3.08s] LLM      gpt-6-luna
+[   7.12s] LLM OK   4.04s | in=7573 out=373 total=7946 | cost=$0.000377
+[   7.13s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 7.13s | LLM: 2 | Tools: 1
+Запитані моделлю tool calls: 1
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=14149 | output=494 | total=14643
+Embeddings: calls=1 | input=95 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 14738
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "order_total", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=13146 | reasoning output=61
+Cache writes: 997 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000516 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.59     0      0        0        0       95     $0.000012
+execute                      6.07     2      0    14149      494        0     $0.000504
+tools                        0.33     0      1        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

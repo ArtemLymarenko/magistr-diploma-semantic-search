@@ -1,0 +1,763 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 3,
+  "llm_errors": 0,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "tool_call_requests": 3,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.058,
+      "usage": {
+        "input_tokens": 6783,
+        "output_tokens": 229,
+        "total_tokens": 7012,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6780
+        },
+        "output_token_details": {
+          "reasoning": 51
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.78e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 0.0001145,
+        "total_usd": 0.0001826
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.3897,
+      "usage": {
+        "input_tokens": 7238,
+        "output_tokens": 38,
+        "total_tokens": 7276,
+        "input_token_details": {
+          "cache_creation": 455,
+          "cache_read": 6780
+        },
+        "output_token_details": {
+          "reasoning": 15
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.78e-05,
+        "cache_write_usd": 5.6875e-05,
+        "output_usd": 1.9e-05,
+        "total_usd": 0.000143975
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 6.4448,
+      "usage": {
+        "input_tokens": 7659,
+        "output_tokens": 561,
+        "total_tokens": 8220,
+        "input_token_details": {
+          "cache_creation": 421,
+          "cache_read": 7235
+        },
+        "output_token_details": {
+          "reasoning": 197
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.235e-05,
+        "cache_write_usd": 5.2625e-05,
+        "output_usd": 0.0002805,
+        "total_usd": 0.000405775
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "search_products",
+      "arguments": {
+        "query_text": null,
+        "category_id": null,
+        "manufacturer": null,
+        "model": "Basic 15",
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_ffbfe4c46ebd4ba6a16f05457c5a3066",
+      "output": [
+        {
+          "id": 103,
+          "category_id": 1,
+          "name": "DemoTech Basic 15",
+          "manufacturer": "DemoTech",
+          "model": "Basic 15",
+          "ram_gb": 8,
+          "storage_gb": 256,
+          "diagonal_inches": 15.6,
+          "resolution": "1920x1080",
+          "refresh_rate_hz": 60.0,
+          "specs": {
+            "storage_type": "SSD"
+          }
+        }
+      ],
+      "duration_s": 0.0285,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_products",
+      "arguments": {
+        "query_text": null,
+        "category_id": null,
+        "manufacturer": null,
+        "model": "Office 15",
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_967e6e0476944bb0889d6c6a1a11e48d",
+      "output": [
+        {
+          "id": 106,
+          "category_id": 1,
+          "name": "DemoTech Office 15",
+          "manufacturer": "DemoTech",
+          "model": "Office 15",
+          "ram_gb": 16,
+          "storage_gb": 512,
+          "diagonal_inches": 15.6,
+          "resolution": "1920x1080",
+          "refresh_rate_hz": 60.0,
+          "specs": {
+            "storage_type": "SSD",
+            "weight_kg": 1.8
+          }
+        }
+      ],
+      "duration_s": 0.0288,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "compare_products",
+      "arguments": {
+        "product_ids": [
+          103,
+          106
+        ]
+      },
+      "tool_call_id": "call_AMQzFnZuwy4NcIcH7RBe8zDY",
+      "output": {
+        "products": [
+          {
+            "id": 103,
+            "category_id": 1,
+            "name": "DemoTech Basic 15",
+            "manufacturer": "DemoTech",
+            "model": "Basic 15",
+            "ram_gb": 8,
+            "storage_gb": 256,
+            "diagonal_inches": 15.6,
+            "resolution": "1920x1080",
+            "refresh_rate_hz": 60.0,
+            "specs": {
+              "storage_type": "SSD"
+            },
+            "ports": [
+              {
+                "product_id": 103,
+                "name": "HDMI",
+                "count": 1,
+                "specs": {
+                  "version": "1.4"
+                }
+              },
+              {
+                "product_id": 103,
+                "name": "USB-C",
+                "count": 1,
+                "specs": {
+                  "protocol": "USB 3.2",
+                  "displayport_alt_mode": false,
+                  "power_delivery_input_w": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": 106,
+            "category_id": 1,
+            "name": "DemoTech Office 15",
+            "manufacturer": "DemoTech",
+            "model": "Office 15",
+            "ram_gb": 16,
+            "storage_gb": 512,
+            "diagonal_inches": 15.6,
+            "resolution": "1920x1080",
+            "refresh_rate_hz": 60.0,
+            "specs": {
+              "storage_type": "SSD",
+              "weight_kg": 1.8
+            },
+            "ports": [
+              {
+                "product_id": 106,
+                "name": "HDMI",
+                "count": 1,
+                "specs": {
+                  "version": "2.0"
+                }
+              },
+              {
+                "product_id": 106,
+                "name": "USB-C",
+                "count": 1,
+                "specs": {
+                  "displayport_alt_mode": false,
+                  "power_delivery_input_w": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "duration_s": 0.0316,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [
+    {
+      "plan": {
+        "steps": [
+          {
+            "goal": "Встановити моделі для порівняння",
+            "tools": [
+              {
+                "name": "search_products",
+                "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."
+              }
+            ]
+          },
+          {
+            "goal": "Отримати лише відсутні характеристики",
+            "tools": [
+              {
+                "name": "compare_products",
+                "note": "Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти."
+              },
+              {
+                "name": "get_product",
+                "note": "Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products."
+              }
+            ]
+          },
+          {
+            "goal": "Завершити задачу підтвердженим висновком",
+            "tools": [
+              {
+                "name": "submit_result",
+                "note": "Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки."
+              }
+            ]
+          }
+        ]
+      },
+      "replanned": false,
+      "candidate_id": "semantic_cache_plans_8f8d7635dd0c_3072:a9654781-1a03-5f42-9e46-dad2b4a25299"
+    }
+  ],
+  "tool_requests": [
+    {
+      "name": "search_products",
+      "arguments": {
+        "query_text": null,
+        "category_id": null,
+        "manufacturer": null,
+        "model": "Basic 15",
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_ffbfe4c46ebd4ba6a16f05457c5a3066",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_products",
+      "arguments": {
+        "query_text": null,
+        "category_id": null,
+        "manufacturer": null,
+        "model": "Office 15",
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": null,
+        "max_diagonal_inches": null,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 20,
+        "offset": 0
+      },
+      "tool_call_id": "call_967e6e0476944bb0889d6c6a1a11e48d",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "compare_products",
+      "arguments": {
+        "product_ids": [
+          103,
+          106
+        ]
+      },
+      "tool_call_id": "call_AMQzFnZuwy4NcIcH7RBe8zDY",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Порівняння (дані каталогу, product_id 103 і 106):\n\n| Модель | Оперативна пам’ять | SSD | USB‑C |\n|---|---:|---:|---|\n| DemoTech Basic 15 (103) | 8 ГБ | 256 ГБ | 1 порт, USB 3.2; DisplayPort Alt Mode — ні; USB Power Delivery на вході — 0 Вт |\n| DemoTech Office 15 (106) | 16 ГБ | 512 ГБ | 1 порт; DisplayPort Alt Mode — ні; USB Power Delivery на вході — 0 Вт; протокол USB не вказаний у даних порту |\n\nOffice 15 має вдвічі більше RAM і SSD. У жодної моделі USB‑C не підтримує виведення відео через DisplayPort Alt Mode або вхідне заряджання USB‑PD за наведеними характеристиками. Ціни не перевіряв, як і просили.",
+        "data": {
+          "products": [
+            {
+              "product_id": 103,
+              "model": "DemoTech Basic 15",
+              "ram_gb": 8,
+              "ssd_gb": 256,
+              "usb_c": {
+                "count": 1,
+                "protocol": "USB 3.2",
+                "displayport_alt_mode": false,
+                "power_delivery_input_w": 0
+              }
+            },
+            {
+              "product_id": 106,
+              "model": "DemoTech Office 15",
+              "ram_gb": 16,
+              "ssd_gb": 512,
+              "usb_c": {
+                "count": 1,
+                "protocol": null,
+                "displayport_alt_mode": false,
+                "power_delivery_input_w": 0
+              }
+            }
+          ]
+        }
+      },
+      "tool_call_id": "call_pXO7Z6ai15SHdVYCtohtLhW3",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 21680,
+  "output_tokens": 828,
+  "total_tokens": 22508,
+  "cached_input_tokens": 20795,
+  "reasoning_output_tokens": 263,
+  "cache_write_input_tokens": 876,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 59,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.5306,
+      "input_tokens": 59,
+      "estimated_cost_usd": 7.67e-06,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "hit",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-2",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "compare",
+    "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:a9654781-1a03-5f42-9e46-dad2b4a25299",
+    "similarity": 0.8635625,
+    "plan_intent": "compare",
+    "selection_reason": "план відібрано Go-сервісом",
+    "accepted_plan": {
+      "steps": [
+        {
+          "goal": "Встановити моделі для порівняння",
+          "tools": [
+            {
+              "name": "search_products",
+              "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."
+            }
+          ]
+        },
+        {
+          "goal": "Отримати лише відсутні характеристики",
+          "tools": [
+            {
+              "name": "compare_products",
+              "note": "Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти."
+            },
+            {
+              "name": "get_product",
+              "note": "Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products."
+            }
+          ]
+        },
+        {
+          "goal": "Завершити задачу підтвердженим висновком",
+          "tools": [
+            {
+              "name": "submit_result",
+              "note": "Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.0007400199999999999,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.7113262498751283,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 59,
+      "estimated_cost_usd": 7.67e-06,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 11.910558832809329,
+      "llm_calls": 3,
+      "tool_calls": 0,
+      "input_tokens": 21680,
+      "output_tokens": 828,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0007323499999999999,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 0.07706287410110235,
+      "llm_calls": 0,
+      "tool_calls": 3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0007,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.001,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0013,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0678,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1295,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.84,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.53s | input=59 | cost=$0.00000767"
+    },
+    {
+      "elapsed_s": 0.8413,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "1. Встановити моделі для порівняння"
+    },
+    {
+      "elapsed_s": 0.842,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."
+    },
+    {
+      "elapsed_s": 0.8425,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "2. Отримати лише відсутні характеристики"
+    },
+    {
+      "elapsed_s": 0.843,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "compare_products: Для кількох моделей передай product_ids; результат уже містить повні характеристики та порти."
+    },
+    {
+      "elapsed_s": 0.8437,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "get_product: Альтернатива для однієї моделі: передай product_id. Пропусти обидва tools, якщо даних достатньо; не дублюй compare_products."
+    },
+    {
+      "elapsed_s": 0.8444,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "3. Завершити задачу підтвердженим висновком"
+    },
+    {
+      "elapsed_s": 0.8451,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "submit_result: Порівняй лише запитані характеристики й порти за отриманими фактами; не переходь до цін чи покупки."
+    },
+    {
+      "elapsed_s": 0.846,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.8469,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.9049,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.06s | in=6783 out=229 total=7012 | cost=$0.000183"
+    },
+    {
+      "elapsed_s": 3.9112,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 3.9144,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Basic 15', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 3.9165,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Office 15', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 3.9429,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_products | 0.028s | [{\"id\": 103, \"category_id\": 1, \"name\": \"DemoTech Basic 15\", \"manufacturer\": \"DemoTech\", \"model\": \"Basic 15\", \"ram_gb\": 8, \"storage_gb\": 256, \"diagonal_inches\": 15.6, \"resolution\": \"1920x1080\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\"}}]"
+    },
+    {
+      "elapsed_s": 3.9453,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_products | 0.029s | [{\"id\": 106, \"category_id\": 1, \"name\": \"DemoTech Office 15\", \"manufacturer\": \"DemoTech\", \"model\": \"Office 15\", \"ram_gb\": 16, \"storage_gb\": 512, \"diagonal_inches\": 15.6, \"resolution\": \"1920x1080\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\", \"weight_kg\": 1.8}}]"
+    },
+    {
+      "elapsed_s": 3.949,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.952,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 6.3417,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.39s | in=7238 out=38 total=7276 | cost=$0.000144"
+    },
+    {
+      "elapsed_s": 6.3476,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 6.3518,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "compare_products {'product_ids': [103, 106]}"
+    },
+    {
+      "elapsed_s": 6.3836,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "compare_products | 0.032s | {\"products\": [{\"id\": 103, \"category_id\": 1, \"name\": \"DemoTech Basic 15\", \"manufacturer\": \"DemoTech\", \"model\": \"Basic 15\", \"ram_gb\": 8, \"storage_gb\": 256, \"diagonal_inches\": 15.6, \"resolution\": \"1920x1080\", \"refresh_rate_hz\": 60.0, \"specs\": {\"storage_type\": \"SSD\"}, \"ports\": [{\"product_id\": 103, \"name\": \"HDMI\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 103,"
+    },
+    {
+      "elapsed_s": 6.3894,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 6.3918,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 12.8366,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "6.44s | in=7659 out=561 total=8220 | cost=$0.000406"
+    },
+    {
+      "elapsed_s": 12.8404,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 12.8446,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 12.8446,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 21739,
+  "total_api_tokens": 22567
+}

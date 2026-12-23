@@ -1,0 +1,47 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   2.00s] LLM OK   1.88s | in=6561 out=55 total=6616 | cost=$0.000093
+[   2.01s] STAGE    tools
+[   2.02s] TOOL     resolve_product_identity {'product_name': 'Studio 16', 'category_id': None}
+[   2.33s] TOOL OK  resolve_product_identity | 0.318s | {"candidates": [{"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 1.0}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.5333333333333333}, {"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 0.5}, {"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 0.4
+[   2.35s] STAGE    execute
+[   2.35s] LLM      gpt-6-luna
+[   5.28s] LLM OK   2.93s | in=6872 out=115 total=6987 | cost=$0.000162
+[   5.28s] STAGE    tools
+[   5.29s] TOOL     get_lowest_price_offer {'product_id': 105, 'currency': 'UAH', 'quantity': 1, 'max_delivery_days': 5}
+[   5.76s] TOOL OK  get_lowest_price_offer | 0.474s | {"offer": {"id": 1007, "product_id": 105, "supplier_id": 1, "price_minor": 5850000, "currency": "UAH", "stock": 3, "delivery_days": 4, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "58 500,00 UAH"}, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_a
+[   5.77s] STAGE    execute
+[   5.77s] LLM      gpt-6-luna
+[   8.30s] LLM OK   2.52s | in=7145 out=91 total=7236 | cost=$0.000149
+[   8.30s] STAGE    tools
+[   8.30s] TOOL     get_offer_availability {'offer_id': 1007, 'quantity': 1}
+[   8.30s] TOOL     verify_offer_price {'offer_id': 1007, 'expected_price_minor': 5850000, 'currency': 'UAH'}
+[   8.61s] TOOL OK  get_offer_availability | 0.312s | {"offer_id": 1007, "stock": 3, "quantity": 1, "available": true, "delivery_days": 4, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.61s] TOOL OK  verify_offer_price | 0.312s | {"offer": {"id": 1007, "product_id": 105, "supplier_id": 1, "price_minor": 5850000, "currency": "UAH", "stock": 3, "delivery_days": 4, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "58 500,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[   8.61s] STAGE    execute
+[   8.61s] LLM      gpt-6-luna
+[  12.30s] LLM OK   3.68s | in=7508 out=210 total=7718 | cost=$0.000222
+[  12.30s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 12.31s | LLM: 4 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=28086 | output=471 | total=28557
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 28557
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=27127 | reasoning output=152
+Cache writes: 947 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000626 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     11.04     4      0    28086      471        0     $0.000626
+tools                        1.13     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,27 @@
+# Середовища та секрети
+.venv/
+.env
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+.backup/
+/tmp/
+
+# Дані: робочі SQLite-файли не версіонуються, крім контрольної бази бенчмарка
+data/**/*.sqlite3*
+!data/benchmark/benchmark.sqlite3
+
+# Збірки Go
+/services/plan-builder/plan-builder
+/services/plan-builder/bin/
+/data/plan-builder/
+
+# Результати
+# Кеш векторів відтворюється за кілька центів
+results/**/embeddings-cache.json
+# Технічні перевірки та журнали сервісів — не результати дослідження
+results/smoke/
+results/**/logs-*/
+# Графіки зберігаються лише в PNG (SVG — дублікати)
+results/**/*.svg

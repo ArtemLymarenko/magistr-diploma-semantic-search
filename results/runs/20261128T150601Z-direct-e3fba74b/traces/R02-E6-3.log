@@ -1,0 +1,95 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.30s] LLM OK   2.17s | in=6594 out=144 total=6738 | cost=$0.000138
+[   2.30s] STAGE    tools
+[   2.31s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   2.31s] TOOL     resolve_product_identity {'product_name': 'Office 27', 'category_id': None}
+[   2.31s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   2.63s] TOOL OK  resolve_product_identity | 0.324s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   2.63s] TOOL OK  resolve_product_identity | 0.325s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 1.0}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.8888888888888888}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.7777777777777778}, {"product_id": 202, "name": "DemoTech Game 27", "model": 
+[   2.63s] TOOL OK  resolve_product_identity | 0.323s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   2.64s] STAGE    execute
+[   2.64s] LLM      gpt-6-luna
+[   6.90s] LLM OK   4.26s | in=7388 out=402 total=7790 | cost=$0.000366
+[   6.90s] STAGE    tools
+[   6.91s] TOOL     find_compatible_docking_stations {'laptop_product_id': 101, 'monitor_product_id': 201, 'required_power_w': 65, 'limit': 50}
+[   6.91s] TOOL     get_product_spec_sheet {'product_id': 101, 'language': 'uk'}
+[   6.91s] TOOL     get_product_spec_sheet {'product_id': 301, 'language': 'uk'}
+[   6.91s] TOOL     get_product_port_details {'product_id': 201, 'port_type': None}
+[   6.91s] TOOL     search_supplier_offers {'product_id': 301, 'currency': 'UAH', 'max_price_minor': 700000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[   6.91s] TOOL     get_product_port_details {'product_id': 101, 'port_type': None}
+[   6.91s] TOOL     get_product_spec_sheet {'product_id': 201, 'language': 'uk'}
+[   6.92s] TOOL     get_product_port_details {'product_id': 301, 'port_type': None}
+[   7.24s] TOOL OK  get_product_port_details | 0.321s | {"product_id": 301, "ports": [{"product_id": 301, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 301, "name": "USB-C upstream", "count": 1, "specs": {"power_delivery_output_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data
+[   7.24s] TOOL OK  get_product_port_details | 0.330s | {"product_id": 201, "ports": [{"product_id": 201, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 201, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLit
+[   7.24s] TOOL OK  get_product_port_details | 0.330s | {"product_id": 101, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 101, "name": "USB-C", "count": 1, "specs": {"protocol": "USB4", "displayport_alt_mode": true, "power_delivery_input_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "externa
+[   7.41s] TOOL OK  get_product_spec_sheet | 0.498s | {"product": {"id": 301, "category_id": 3, "name": "DemoTech Dock 65", "manufacturer": "DemoTech", "model": "Dock 65", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {}, "ports": [{"product_id": 301, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 301, "name": "USB-C
+[   7.41s] TOOL OK  get_product_spec_sheet | 0.504s | {"product": {"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 1
+[   7.42s] TOOL OK  search_supplier_offers | 0.502s | {"offers": [{"id": 3001, "product_id": 301, "supplier_id": 1, "price_minor": 550000, "currency": "UAH", "stock": 6, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "5 500,00 UAH"}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_
+[   7.42s] TOOL OK  get_product_spec_sheet | 0.500s | {"product": {"id": 201, "category_id": 2, "name": "DemoTech Office 27", "manufacturer": "DemoTech", "model": "Office 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 75.0, "specs": {}, "ports": [{"product_id": 201, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 201, "na
+[   9.92s] TOOL OK  find_compatible_docking_stations | 3.014s | {"docks": [{"product_id": 301, "verification": {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"power_w": 65.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at"
+[   9.93s] STAGE    execute
+[   9.94s] LLM      gpt-6-luna
+[  13.80s] LLM OK   3.86s | in=11160 out=262 total=11422 | cost=$0.000677
+[  13.80s] STAGE    tools
+[  13.81s] TOOL     find_compatible_cables {'source_product_id': 101, 'target_product_id': 301, 'video_required': True, 'required_power_w': 65, 'limit': 50}
+[  13.81s] TOOL     find_compatible_cables {'source_product_id': 301, 'target_product_id': 201, 'video_required': True, 'required_power_w': None, 'limit': 50}
+[  13.81s] TOOL     check_display_mode_support {'product_ids': [101, 301, 201], 'resolution': '2560x1440', 'refresh_rate_hz': 75}
+[  14.61s] TOOL OK  find_compatible_cables | 0.802s | {"cables": [{"product": {"id": 401, "category_id": 4, "name": "DemoTech DP Cable", "manufacturer": "DemoTech", "model": "DP Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 2, "standard": "DisplayPort 1.4"}}, "evidence": [{"section_id": 51, "documen
+[  15.24s] TOOL OK  check_display_mode_support | 1.430s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "e
+[  15.26s] TOOL OK  find_compatible_cables | 1.452s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[  15.26s] STAGE    execute
+[  15.27s] LLM      gpt-6-luna
+[  18.58s] LLM OK   3.31s | in=13772 out=181 total=13953 | cost=$0.000529
+[  18.59s] STAGE    tools
+[  18.59s] TOOL     search_offers {'product_ids': [301, 403, 401], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': 700000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}
+[  18.62s] TOOL OK  search_offers | 0.030s | {"offers": [{"id": 4001, "product_id": 401, "supplier_id": 1, "price_minor": 60000, "currency": "UAH", "stock": 20, "delivery_days": 1, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "600,00 UAH"}, {"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url
+[  18.63s] STAGE    execute
+[  18.63s] LLM      gpt-6-luna
+[  22.25s] LLM OK   3.62s | in=14238 out=232 total=14470 | cost=$0.000312
+[  22.26s] STAGE    tools
+[  22.26s] TOOL     verify_offer_price {'offer_id': 4001, 'expected_price_minor': 60000, 'currency': 'UAH'}
+[  22.27s] TOOL     verify_offer_price {'offer_id': 4003, 'expected_price_minor': 70000, 'currency': 'UAH'}
+[  22.27s] TOOL     get_offer_availability {'offer_id': 4001, 'quantity': 1}
+[  22.28s] TOOL     get_offer_availability {'offer_id': 3001, 'quantity': 1}
+[  22.28s] TOOL     get_offer_availability {'offer_id': 4003, 'quantity': 1}
+[  22.28s] TOOL     verify_offer_price {'offer_id': 3001, 'expected_price_minor': 550000, 'currency': 'UAH'}
+[  22.59s] TOOL OK  get_offer_availability | 0.315s | {"offer_id": 3001, "stock": 6, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  22.60s] TOOL OK  verify_offer_price | 0.337s | {"offer": {"id": 4001, "product_id": 401, "supplier_id": 1, "price_minor": 60000, "currency": "UAH", "stock": 20, "delivery_days": 1, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "600,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  22.61s] TOOL OK  get_offer_availability | 0.335s | {"offer_id": 4001, "stock": 20, "quantity": 1, "available": true, "delivery_days": 1, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  22.61s] TOOL OK  get_offer_availability | 0.329s | {"offer_id": 4003, "stock": 20, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  22.61s] TOOL OK  verify_offer_price | 0.339s | {"offer": {"id": 4003, "product_id": 403, "supplier_id": 1, "price_minor": 70000, "currency": "UAH", "stock": 20, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "700,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_requests"
+[  22.62s] TOOL OK  verify_offer_price | 0.335s | {"offer": {"id": 3001, "product_id": 301, "supplier_id": 1, "price_minor": 550000, "currency": "UAH", "stock": 6, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "5 500,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_request
+[  22.62s] STAGE    execute
+[  22.62s] LLM      gpt-6-luna
+[  25.49s] LLM OK   2.87s | in=15275 out=95 total=15370 | cost=$0.000320
+[  25.50s] STAGE    tools
+[  25.51s] TOOL     check_budget {'items': [{'offer_id': 3001, 'quantity': 1}, {'offer_id': 4001, 'quantity': 1}, {'offer_id': 4003, 'quantity': 1}], 'budget_minor': 700000, 'currency': 'UAH', 'max_delivery_days': 3}
+[  25.54s] TOOL OK  check_budget | 0.032s | {"order": {"lines": [{"id": 3001, "product_id": 301, "supplier_id": 1, "price_minor": 550000, "currency": "UAH", "stock": 6, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "5 500,00 UAH", "quantity": 1, "subtotal_minor": 550000, "subtotal_display": "5 500,00 UAH", "stock_ok": true, "delivery_ok": true}, {"
+[  25.55s] STAGE    execute
+[  25.55s] LLM      gpt-6-luna
+[  31.76s] LLM OK   6.21s | in=15924 out=612 total=16536 | cost=$0.000540
+[  31.76s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 31.77s | LLM: 7 | Tools: 22
+Запитані моделлю tool calls: 22
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=84351 | output=1928 | total=86279
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 86279
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=75000 | reasoning output=671
+Cache writes: 9330 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.002882 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     26.36     7      0    84351     1928        0     $0.002882
+tools                        5.27     0     22        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

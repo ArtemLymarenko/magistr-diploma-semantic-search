@@ -1,0 +1,56 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.14s] STAGE    cache_lookup
+[   0.64s] EMBED    text-embedding-3-large | 0.30s | input=78 | cost=$0.00001014
+[   0.64s] STAGE    execute
+[   0.64s] LLM      gpt-6-luna
+[   2.72s] LLM OK   2.08s | in=6565 out=74 total=6639 | cost=$0.000103
+[   2.72s] STAGE    tools
+[   2.72s] TOOL     resolve_product_identity {'product_name': 'Ноутбук Work 14', 'category_id': None}
+[   3.04s] TOOL OK  resolve_product_identity | 0.313s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.05s] STAGE    execute
+[   3.06s] LLM      gpt-6-luna
+[   5.80s] LLM OK   2.75s | in=6753 out=56 total=6809 | cost=$0.000117
+[   5.81s] STAGE    tools
+[   5.81s] TOOL     lookup_product_by_model {'model': 'Work 14', 'manufacturer': None}
+[   6.13s] TOOL OK  lookup_product_by_model | 0.316s | {"products": [{"id": 101, "category_id": 1, "name": "DemoTech Work 14", "manufacturer": "DemoTech", "model": "Work 14", "ram_gb": 16, "storage_gb": 512, "diagonal_inches": 14.0, "resolution": "1920x1200", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 
+[   6.14s] STAGE    execute
+[   6.14s] LLM      gpt-6-luna
+[   8.47s] LLM OK   2.33s | in=6971 out=69 total=7040 | cost=$0.000130
+[   8.47s] STAGE    tools
+[   8.48s] TOOL     search_supplier_offers {'product_id': 101, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': 7, 'limit': 20, 'offset': 0}
+[   8.95s] TOOL OK  search_supplier_offers | 0.479s | {"offers": [{"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, {"id": 1001, "product_id": 101, "supplier_id": 1, "price_minor": 3500000, "currency": "UAH", "stock": 5, "delivery_
+[   8.96s] STAGE    execute
+[   8.97s] LLM      gpt-6-luna
+[  11.52s] LLM OK   2.55s | in=7290 out=125 total=7415 | cost=$0.000172
+[  11.52s] STAGE    tools
+[  11.52s] TOOL     get_offer_availability {'offer_id': 1002, 'quantity': 1}
+[  11.53s] TOOL     verify_offer_price {'offer_id': 1002, 'expected_price_minor': 3400000, 'currency': 'UAH'}
+[  11.84s] TOOL OK  get_offer_availability | 0.316s | {"offer_id": 1002, "stock": 2, "quantity": 1, "available": true, "delivery_days": 7, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[  11.84s] TOOL OK  verify_offer_price | 0.318s | {"offer": {"id": 1002, "product_id": 101, "supplier_id": 2, "price_minor": 3400000, "currency": "UAH", "stock": 2, "delivery_days": 7, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "34 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[  11.85s] STAGE    execute
+[  11.85s] LLM      gpt-6-luna
+[  15.87s] LLM OK   4.01s | in=7687 out=255 total=7942 | cost=$0.000250
+[  15.87s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 15.87s | LLM: 5 | Tools: 5
+Запитані моделлю tool calls: 5
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=35266 | output=579 | total=35845
+Embeddings: calls=1 | input=78 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 35923
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "cheapest", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=34129 | reasoning output=178
+Cache writes: 1122 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000783 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.50     0      0        0        0       78     $0.000010
+execute                     13.76     5      0    35266      579        0     $0.000773
+tools                        1.46     0      5        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

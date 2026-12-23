@@ -1,0 +1,54 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.87s] EMBED    text-embedding-3-large | 0.55s | input=116 | cost=$0.00001508
+[   0.88s] PLAN     1. Встановити пристрої та потрібні кабелі
+[   0.88s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.88s] PLAN TOOL get_product: Лише якщо бракує потрібних характеристик чи портів; передай знайдений product_id.
+[   0.88s] PLAN     2. Знайти докази сумісності кожної ланки
+[   0.88s] PLAN TOOL search_documentation: Передай product_ids, query_text=null, include_content=true, limit=50; отримай повні розділи й ID джерел без підбору ключових слів. Для вузького пошуку — короткий query_text; при порожньому результаті прибери його. Перевір offset, якщо сторінка повна.
+[   0.88s] PLAN TOOL read_document_section: Лише якщо потрібний повний content ще не отримано: передай section_id. Уже прочитані докази використовуй без повторного виклику.
+[   0.88s] PLAN     3. Завершити задачу підтвердженим висновком
+[   0.88s] PLAN TOOL submit_result: Поверни висновок щодо наявної схеми та ID джерел; непідтверджені можливості познач як нестачу даних. Покупку не підбирай.
+[   0.88s] STAGE    execute
+[   0.88s] LLM      gpt-6-luna
+[   4.49s] LLM OK   3.61s | in=6918 out=304 total=7222 | cost=$0.000221
+[   4.50s] STAGE    tools
+[   4.51s] TOOL     search_products {'query_text': 'Pro 16', 'category_id': None, 'manufacturer': None, 'model': 'Pro 16', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   4.51s] TOOL     search_products {'query_text': 'Dock 100', 'category_id': None, 'manufacturer': None, 'model': 'Dock 100', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   4.51s] TOOL     search_products {'query_text': 'Game 27', 'category_id': None, 'manufacturer': None, 'model': 'Game 27', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   4.54s] TOOL OK  search_products | 0.029s | [{"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 165.0, "specs": {}}]
+[   4.54s] TOOL OK  search_products | 0.033s | [{"id": 302, "category_id": 3, "name": "DemoTech Dock 100", "manufacturer": "DemoTech", "model": "Dock 100", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {}}]
+[   4.54s] TOOL OK  search_products | 0.037s | [{"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}}]
+[   4.55s] STAGE    execute
+[   4.55s] LLM      gpt-6-luna
+[   7.17s] LLM OK   2.62s | in=7521 out=67 total=7588 | cost=$0.000178
+[   7.18s] STAGE    tools
+[   7.18s] TOOL     search_documentation {'query_text': None, 'product_ids': [102, 302, 202], 'limit': 50, 'offset': 0, 'include_content': True}
+[   7.22s] TOOL OK  search_documentation | 0.038s | [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "https://docs.example.invalid/demo/2", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Pro 16 має Thunderbolt 4, DisplayPort Alt Mode та потребує Power Delivery 100 W для штатного заряджання під навантаженням. Dock 65 передає відео 25
+[   7.22s] STAGE    execute
+[   7.23s] LLM      gpt-6-luna
+[  12.16s] LLM OK   4.94s | in=8587 out=436 total=9023 | cost=$0.000427
+[  12.17s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 12.18s | LLM: 3 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=23026 | output=807 | total=23833
+Embeddings: calls=1 | input=116 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 23949
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compatibility", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:bac375a8-e37f-58c0-ba8b-072c5a9762c2", "similarity": 0.881838, "plan_intent": "compatibility", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Встановити пристрої та потрібні кабелі", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}, {"name": "get_product", "note": "Лише якщо бракує потрібних характеристик чи портів; передай знайдений product_id."}]}, {"goal": "Знайти докази сумісності кожної ланки", "tools": [{"name": "search_documentation", "note": "Передай product_ids, query_text=null, include_content=true, limit=50; отримай повні розділи й ID джерел без підбору ключових слів. Для вузького пошуку — короткий query_text; при порожньому результаті прибери його. Перевір offset, якщо сторінка повна."}, {"name": "read_document_section", "note": "Лише якщо потрібний повний content ще не отримано: передай section_id. Уже прочитані докази використовуй без повторного виклику."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Поверни висновок щодо наявної схеми та ID джерел; непідтверджені можливості познач як нестачу даних. Покупку не підбирай."}]}]}}
+Із них: cached input=21348 | reasoning output=151
+Cache writes: 1669 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000842 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.75     0      0        0        0      116     $0.000015
+execute                     11.19     3      0    23026      807        0     $0.000827
+tools                        0.09     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

@@ -1,0 +1,509 @@
+{
+  "conditions": {
+    "D": {
+      "n": 135,
+      "correct_rate": 0.9629629629629629,
+      "graded": 135,
+      "hit_rate": 0.0,
+      "false_hits": 0,
+      "fallback_rate": 0.0,
+      "infeasible_stops": 7,
+      "tokens_mean": 44591.73333333333,
+      "tokens_median": 36288.0,
+      "tokens_total": 6019884,
+      "cost_mean": 0.0014616312962962962,
+      "cost_total": 0.197320225,
+      "llm_calls_mean": 4.7481481481481485,
+      "tool_calls_mean": 8.992592592592592,
+      "latency_p50": 15.7608,
+      "latency_p95": 47.4748,
+      "latency_mean": 20.106999259259258,
+      "usage_complete_share": 1.0
+    },
+    "C*": {
+      "n": 135,
+      "correct_rate": 0.9777777777777777,
+      "graded": 135,
+      "hit_rate": 0.7333333333333333,
+      "false_hits": 0,
+      "fallback_rate": 0.022222222222222223,
+      "infeasible_stops": 5,
+      "tokens_mean": 34288.22222222222,
+      "tokens_median": 30046.0,
+      "tokens_total": 4628910,
+      "cost_mean": 0.0011692104814814814,
+      "cost_total": 0.157843415,
+      "llm_calls_mean": 4.0814814814814815,
+      "tool_calls_mean": 5.2,
+      "latency_p50": 15.1798,
+      "latency_p95": 37.94245,
+      "latency_mean": 17.786865925925927,
+      "usage_complete_share": 1.0
+    },
+    "C0": {
+      "n": 135,
+      "correct_rate": 0.9481481481481482,
+      "graded": 135,
+      "hit_rate": 0.3333333333333333,
+      "false_hits": 0,
+      "fallback_rate": 0.0,
+      "infeasible_stops": 7,
+      "tokens_mean": 35676.2,
+      "tokens_median": 30216.0,
+      "tokens_total": 4816287,
+      "cost_mean": 0.0011752194444444445,
+      "cost_total": 0.158654625,
+      "llm_calls_mean": 4.207407407407407,
+      "tool_calls_mean": 6.125925925925926,
+      "latency_p50": 15.2685,
+      "latency_p95": 35.5896,
+      "latency_mean": 17.55679185185185,
+      "usage_complete_share": 1.0
+    }
+  },
+  "paired_vs_direct": {
+    "C* − D": {
+      "correct": {
+        "queries": 45,
+        "difference": 0.014814814814814817,
+        "relative": 0.015384615384615385,
+        "ci95": [
+          -0.022222222222222227,
+          0.05925925925925927
+        ]
+      },
+      "tokens": {
+        "queries": 45,
+        "difference": -10303.511111111111,
+        "relative": -0.23106325636839514,
+        "ci95": [
+          -21080.140740740742,
+          -2077.7629629629637
+        ]
+      },
+      "cost": {
+        "queries": 45,
+        "difference": -0.0002924208148148148,
+        "relative": -0.2000646917973056,
+        "ci95": [
+          -0.000650509925925926,
+          -2.1818814814814772e-05
+        ]
+      },
+      "latency": {
+        "queries": 45,
+        "difference": -2.3201333333333327,
+        "relative": -0.11538933798214135,
+        "ci95": [
+          -5.739428888888887,
+          0.4929037037037042
+        ]
+      },
+      "llm_calls": {
+        "queries": 45,
+        "difference": -0.6666666666666666,
+        "relative": -0.140405616224649,
+        "ci95": [
+          -1.1481481481481481,
+          -0.22222222222222218
+        ]
+      },
+      "tool_calls": {
+        "queries": 45,
+        "difference": -3.7925925925925923,
+        "relative": -0.4217462932454694,
+        "ci95": [
+          -7.118518518518518,
+          -1.1925925925925926
+        ]
+      }
+    },
+    "C* − D (лише влучання, n=33)": {
+      "correct": {
+        "queries": 33,
+        "difference": -0.010101010101010102,
+        "relative": -0.010204081632653062,
+        "ci95": [
+          -0.044444444444444446,
+          0.020202020202020204
+        ]
+      },
+      "tokens": {
+        "queries": 33,
+        "difference": -13629.191919191919,
+        "relative": -0.2808588478686271,
+        "ci95": [
+          -26333.86111111111,
+          -2433.6451612903224
+        ]
+      },
+      "cost": {
+        "queries": 33,
+        "difference": -0.0003918038888888889,
+        "relative": -0.24016295889577724,
+        "ci95": [
+          -0.0008206837962962963,
+          -2.4969375000000004e-05
+        ]
+      },
+      "latency": {
+        "queries": 33,
+        "difference": -3.355623232323232,
+        "relative": -0.15715722970412316,
+        "ci95": [
+          -7.389079629629628,
+          0.4739020833333334
+        ]
+      },
+      "llm_calls": {
+        "queries": 33,
+        "difference": -0.8686868686868687,
+        "relative": -0.17659137577002054,
+        "ci95": [
+          -1.425925925925926,
+          -0.3209876543209877
+        ]
+      },
+      "tool_calls": {
+        "queries": 33,
+        "difference": -5.03030303030303,
+        "relative": -0.48115942028985503,
+        "ci95": [
+          -8.931372549019606,
+          -1.611111111111111
+        ]
+      }
+    },
+    "C0 − D": {
+      "correct": {
+        "queries": 45,
+        "difference": -0.014814814814814817,
+        "relative": -0.015384615384615385,
+        "ci95": [
+          -0.05185185185185186,
+          0.014814814814814817
+        ]
+      },
+      "tokens": {
+        "queries": 45,
+        "difference": -8915.533333333335,
+        "relative": -0.199936909083298,
+        "ci95": [
+          -17616.703703703704,
+          -2315.2592592592596
+        ]
+      },
+      "cost": {
+        "queries": 45,
+        "difference": -0.00028641185185185184,
+        "relative": -0.19595355721898247,
+        "ci95": [
+          -0.0005778971111111112,
+          -5.968499999999998e-05
+        ]
+      },
+      "latency": {
+        "queries": 45,
+        "difference": -2.550207407407407,
+        "relative": -0.12683182480513783,
+        "ci95": [
+          -5.301922962962962,
+          -0.4628540740740738
+        ]
+      },
+      "llm_calls": {
+        "queries": 45,
+        "difference": -0.5407407407407407,
+        "relative": -0.1138845553822153,
+        "ci95": [
+          -0.9111111111111111,
+          -0.20740740740740737
+        ]
+      },
+      "tool_calls": {
+        "queries": 45,
+        "difference": -2.8666666666666667,
+        "relative": -0.31878088962108725,
+        "ci95": [
+          -5.792592592592593,
+          -0.6444444444444445
+        ]
+      }
+    },
+    "C0 − D (лише влучання, n=15)": {
+      "correct": {
+        "queries": 15,
+        "difference": -0.022222222222222223,
+        "relative": -0.022222222222222223,
+        "ci95": [
+          -0.06666666666666667,
+          0.0
+        ]
+      },
+      "tokens": {
+        "queries": 15,
+        "difference": -20372.311111111114,
+        "relative": -0.3576944251416238,
+        "ci95": [
+          -35813.26315789474,
+          -3357.7948717948725
+        ]
+      },
+      "cost": {
+        "queries": 15,
+        "difference": -0.000733135,
+        "relative": -0.3523076520565382,
+        "ci95": [
+          -0.0012640114912280702,
+          -0.00011188619047619046
+        ]
+      },
+      "latency": {
+        "queries": 15,
+        "difference": -7.058073333333332,
+        "relative": -0.28683338188947,
+        "ci95": [
+          -11.648362745098037,
+          -1.8311972222222224
+        ]
+      },
+      "llm_calls": {
+        "queries": 15,
+        "difference": -1.0666666666666667,
+        "relative": -0.20869565217391303,
+        "ci95": [
+          -1.6111111111111112,
+          -0.36111111111111116
+        ]
+      },
+      "tool_calls": {
+        "queries": 15,
+        "difference": -7.511111111111111,
+        "relative": -0.5633333333333334,
+        "ci95": [
+          -12.666666666666666,
+          -1.512820512820513
+        ]
+      }
+    }
+  },
+  "by_variation": {
+    "D": {
+      "intent_change": {
+        "n": 45,
+        "correct_rate": 0.9555555555555556,
+        "graded": 45,
+        "hit_rate": 0.0,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 4,
+        "tokens_mean": 52589.8,
+        "tokens_median": 36619.0,
+        "tokens_total": 2366541,
+        "cost_mean": 0.001737187111111111,
+        "cost_total": 0.07817342,
+        "llm_calls_mean": 5.288888888888889,
+        "tool_calls_mean": 10.511111111111111,
+        "latency_p50": 16.1056,
+        "latency_p95": 45.95978,
+        "latency_mean": 23.111504444444446,
+        "usage_complete_share": 1.0
+      },
+      "parameters": {
+        "n": 45,
+        "correct_rate": 0.9333333333333333,
+        "graded": 45,
+        "hit_rate": 0.0,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 3,
+        "tokens_mean": 40321.97777777778,
+        "tokens_median": 36090.0,
+        "tokens_total": 1814489,
+        "cost_mean": 0.0012440035555555556,
+        "cost_total": 0.05598016,
+        "llm_calls_mean": 4.511111111111111,
+        "tool_calls_mean": 7.866666666666666,
+        "latency_p50": 15.4139,
+        "latency_p95": 50.47607999999999,
+        "latency_mean": 18.568222222222225,
+        "usage_complete_share": 1.0
+      },
+      "paraphrase": {
+        "n": 45,
+        "correct_rate": 1.0,
+        "graded": 45,
+        "hit_rate": 0.0,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 0,
+        "tokens_mean": 40863.42222222222,
+        "tokens_median": 35981.0,
+        "tokens_total": 1838854,
+        "cost_mean": 0.001403703222222222,
+        "cost_total": 0.063166645,
+        "llm_calls_mean": 4.444444444444445,
+        "tool_calls_mean": 8.6,
+        "latency_p50": 15.5135,
+        "latency_p95": 42.42402,
+        "latency_mean": 18.641271111111113,
+        "usage_complete_share": 1.0
+      }
+    },
+    "C*": {
+      "intent_change": {
+        "n": 45,
+        "correct_rate": 0.9777777777777777,
+        "graded": 45,
+        "hit_rate": 0.7333333333333333,
+        "false_hits": 0,
+        "fallback_rate": 0.022222222222222223,
+        "infeasible_stops": 4,
+        "tokens_mean": 38296.51111111111,
+        "tokens_median": 30512.0,
+        "tokens_total": 1723343,
+        "cost_mean": 0.0013621427777777777,
+        "cost_total": 0.061296425,
+        "llm_calls_mean": 4.466666666666667,
+        "tool_calls_mean": 5.911111111111111,
+        "latency_p50": 15.8724,
+        "latency_p95": 39.82545999999999,
+        "latency_mean": 20.26444888888889,
+        "usage_complete_share": 1.0
+      },
+      "parameters": {
+        "n": 45,
+        "correct_rate": 0.9555555555555556,
+        "graded": 45,
+        "hit_rate": 0.8,
+        "false_hits": 0,
+        "fallback_rate": 0.044444444444444446,
+        "infeasible_stops": 1,
+        "tokens_mean": 30914.4,
+        "tokens_median": 29996.0,
+        "tokens_total": 1391148,
+        "cost_mean": 0.0010126745555555556,
+        "cost_total": 0.045570355,
+        "llm_calls_mean": 3.7777777777777777,
+        "tool_calls_mean": 4.533333333333333,
+        "latency_p50": 14.2162,
+        "latency_p95": 40.90507999999999,
+        "latency_mean": 16.238220000000002,
+        "usage_complete_share": 1.0
+      },
+      "paraphrase": {
+        "n": 45,
+        "correct_rate": 1.0,
+        "graded": 45,
+        "hit_rate": 0.6666666666666666,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 0,
+        "tokens_mean": 33653.75555555556,
+        "tokens_median": 30062.0,
+        "tokens_total": 1514419,
+        "cost_mean": 0.0011328141111111112,
+        "cost_total": 0.050976635,
+        "llm_calls_mean": 4.0,
+        "tool_calls_mean": 5.155555555555556,
+        "latency_p50": 14.4261,
+        "latency_p95": 32.74482,
+        "latency_mean": 16.85792888888889,
+        "usage_complete_share": 1.0
+      }
+    },
+    "C0": {
+      "intent_change": {
+        "n": 45,
+        "correct_rate": 0.9333333333333333,
+        "graded": 45,
+        "hit_rate": 0.26666666666666666,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 4,
+        "tokens_mean": 40606.822222222225,
+        "tokens_median": 35590.0,
+        "tokens_total": 1827307,
+        "cost_mean": 0.001391033888888889,
+        "cost_total": 0.062596525,
+        "llm_calls_mean": 4.688888888888889,
+        "tool_calls_mean": 7.2444444444444445,
+        "latency_p50": 16.5196,
+        "latency_p95": 35.362399999999994,
+        "latency_mean": 19.98906,
+        "usage_complete_share": 1.0
+      },
+      "parameters": {
+        "n": 45,
+        "correct_rate": 0.9111111111111111,
+        "graded": 45,
+        "hit_rate": 0.6,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 3,
+        "tokens_mean": 33391.444444444445,
+        "tokens_median": 29257.0,
+        "tokens_total": 1502615,
+        "cost_mean": 0.001069249888888889,
+        "cost_total": 0.048116245,
+        "llm_calls_mean": 3.8666666666666667,
+        "tool_calls_mean": 5.5777777777777775,
+        "latency_p50": 13.7535,
+        "latency_p95": 44.905139999999975,
+        "latency_mean": 16.43052,
+        "usage_complete_share": 1.0
+      },
+      "paraphrase": {
+        "n": 45,
+        "correct_rate": 1.0,
+        "graded": 45,
+        "hit_rate": 0.13333333333333333,
+        "false_hits": 0,
+        "fallback_rate": 0.0,
+        "infeasible_stops": 0,
+        "tokens_mean": 33030.333333333336,
+        "tokens_median": 35579.0,
+        "tokens_total": 1486365,
+        "cost_mean": 0.0010653745555555556,
+        "cost_total": 0.047941855,
+        "llm_calls_mean": 4.066666666666666,
+        "tool_calls_mean": 5.555555555555555,
+        "latency_p50": 15.7589,
+        "latency_p95": 32.179039999999986,
+        "latency_mean": 16.250795555555555,
+        "usage_complete_share": 1.0
+      }
+    }
+  },
+  "runs": {
+    "D": [
+      "20261128T150601Z-direct-e3fba74b"
+    ],
+    "C*": [
+      "20261128T155120Z-cache-4967d72c"
+    ],
+    "C0": [
+      "20261128T163205Z-cache-11e27082"
+    ]
+  },
+  "judge_stability": {
+    "D": [
+      {
+        "repeated": 14,
+        "agreement": 1.0
+      }
+    ],
+    "C*": [
+      {
+        "repeated": 14,
+        "agreement": 0.9285714285714286
+      }
+    ],
+    "C0": [
+      {
+        "repeated": 14,
+        "agreement": 1.0
+      }
+    ]
+  }
+}

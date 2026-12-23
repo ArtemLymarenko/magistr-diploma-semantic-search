@@ -1,0 +1,57 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   2.22s] LLM OK   2.10s | in=6587 out=117 total=6704 | cost=$0.000125
+[   2.23s] STAGE    tools
+[   2.23s] TOOL     resolve_product_identity {'product_name': 'Office 27', 'category_id': None}
+[   2.24s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   2.24s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   2.56s] TOOL OK  resolve_product_identity | 0.320s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   2.57s] TOOL OK  resolve_product_identity | 0.334s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 1.0}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.8888888888888888}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.7777777777777778}, {"product_id": 202, "name": "DemoTech Game 27", "model": 
+[   2.57s] TOOL OK  resolve_product_identity | 0.330s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   2.57s] STAGE    execute
+[   2.57s] LLM      gpt-6-luna
+[   7.29s] LLM OK   4.72s | in=7354 out=399 total=7753 | cost=$0.000362
+[   7.29s] STAGE    tools
+[   7.30s] TOOL     check_display_mode_support {'product_ids': [101, 301, 201], 'resolution': '2560×1440', 'refresh_rate_hz': 75}
+[   7.30s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 101, 'required_power_w': 65, 'cable_product_id': None}
+[   7.30s] TOOL     find_compatible_cables {'source_product_id': 101, 'target_product_id': 301, 'video_required': True, 'required_power_w': 65, 'limit': 10}
+[   7.30s] TOOL     check_device_compatibility {'product_ids': [101, 301, 201], 'requirements': 'Одночасно передавати зображення 2560×1440 при 75 Гц на монітор і заряджати ноутбук потужністю 65 W через док-станцію.'}
+[   7.30s] TOOL     find_compatible_cables {'source_product_id': 301, 'target_product_id': 201, 'video_required': True, 'required_power_w': None, 'limit': 10}
+[   7.94s] TOOL OK  check_power_delivery_support | 0.642s | {"supported": null, "port_power_supported": true, "source_output_w": 65, "target_input_w": 65, "cable_w": null, "cable_verified": false, "required_power_w": 65.0, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", 
+[   8.09s] TOOL OK  find_compatible_cables | 0.788s | {"cables": [{"product": {"id": 401, "category_id": 4, "name": "DemoTech DP Cable", "manufacturer": "DemoTech", "model": "DP Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 2, "standard": "DisplayPort 1.4"}}, "evidence": [{"section_id": 51, "documen
+[   8.71s] TOOL OK  check_display_mode_support | 1.410s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "e
+[   8.74s] TOOL OK  check_device_compatibility | 1.433s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0, "power_w": 65.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at":
+[   8.75s] TOOL OK  find_compatible_cables | 1.444s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[   8.75s] STAGE    execute
+[   8.75s] LLM      gpt-6-luna
+[  11.52s] LLM OK   2.77s | in=11505 out=95 total=11600 | cost=$0.000640
+[  11.52s] STAGE    tools
+[  11.52s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 101, 'required_power_w': 65, 'cable_product_id': 403}
+[  12.32s] TOOL OK  check_power_delivery_support | 0.798s | {"supported": true, "port_power_supported": true, "source_output_w": 65, "target_input_w": 65, "cable_w": 65, "cable_verified": true, "required_power_w": 65.0, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "up
+[  12.33s] STAGE    execute
+[  12.33s] LLM      gpt-6-luna
+[  16.47s] LLM OK   4.14s | in=12436 out=335 total=12771 | cost=$0.000399
+[  16.47s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 16.47s | LLM: 4 | Tools: 9
+Запитані моделлю tool calls: 9
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=37882 | output=946 | total=38828
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 38828
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=32021 | reasoning output=234
+Cache writes: 5849 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001526 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     13.74     4      0    37882      946        0     $0.001526
+tools                        2.60     0      9        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

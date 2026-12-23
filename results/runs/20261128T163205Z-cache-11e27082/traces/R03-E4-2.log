@@ -1,0 +1,50 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.64s] EMBED    text-embedding-3-large | 0.34s | input=80 | cost=$0.00001040
+[   0.65s] STAGE    execute
+[   0.65s] LLM      gpt-6-luna
+[   2.85s] LLM OK   2.20s | in=6561 out=72 total=6633 | cost=$0.000102
+[   2.85s] STAGE    tools
+[   2.85s] TOOL     resolve_product_identity {'product_name': 'ноутбук Studio 16', 'category_id': None}
+[   3.19s] TOOL OK  resolve_product_identity | 0.331s | {"candidates": [{"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.6923076923076923}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.19s] STAGE    execute
+[   3.20s] LLM      gpt-6-luna
+[   5.61s] LLM OK   2.42s | in=6747 out=85 total=6832 | cost=$0.000132
+[   5.62s] STAGE    tools
+[   5.62s] TOOL     search_supplier_offers {'product_id': 105, 'currency': 'UAH', 'max_price_minor': None, 'quantity': 1, 'max_delivery_days': None, 'limit': 50, 'offset': 0}
+[   6.11s] TOOL OK  search_supplier_offers | 0.489s | {"offers": [{"id": 1007, "product_id": 105, "supplier_id": 1, "price_minor": 5850000, "currency": "UAH", "stock": 3, "delivery_days": 4, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "58 500,00 UAH"}, {"id": 1008, "product_id": 105, "supplier_id": 2, "price_minor": 6000000, "currency": "UAH", "stock": 3, "delivery_
+[   6.11s] STAGE    execute
+[   6.12s] LLM      gpt-6-luna
+[   8.90s] LLM OK   2.78s | in=7082 out=122 total=7204 | cost=$0.000171
+[   8.90s] STAGE    tools
+[   8.90s] TOOL     get_offer_availability {'offer_id': 1008, 'quantity': 1}
+[   8.91s] TOOL     verify_offer_price {'offer_id': 1008, 'expected_price_minor': 6000000, 'currency': 'UAH'}
+[   9.22s] TOOL OK  get_offer_availability | 0.317s | {"offer_id": 1008, "stock": 3, "quantity": 1, "available": true, "delivery_days": 2, "updated_at": "2026-10-05", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   9.23s] TOOL OK  verify_offer_price | 0.322s | {"offer": {"id": 1008, "product_id": 105, "supplier_id": 2, "price_minor": 6000000, "currency": "UAH", "stock": 3, "delivery_days": 2, "url": null, "terms": "Доставка включена в ціну.", "updated_at": "2026-10-05", "price_display": "60 000,00 UAH"}, "price_matches": true, "currency_matches": true, "simulation": {"fixture_version": "business_fixtures_v1", "service_reque
+[   9.24s] STAGE    execute
+[   9.24s] LLM      gpt-6-luna
+[  14.22s] LLM OK   4.97s | in=7476 out=369 total=7845 | cost=$0.000305
+[  14.22s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 14.23s | LLM: 4 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=27866 | output=648 | total=28514
+Embeddings: calls=1 | input=80 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 28594
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "fastest", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=26939 | reasoning output=246
+Cache writes: 915 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000719 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.52     0      0        0        0       80     $0.000010
+execute                     12.40     4      0    27866      648        0     $0.000709
+tools                        1.17     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

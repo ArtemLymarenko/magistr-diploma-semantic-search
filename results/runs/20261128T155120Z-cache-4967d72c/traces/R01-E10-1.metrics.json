@@ -1,0 +1,258 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "needs_clarification",
+  "llm_calls": 1,
+  "llm_errors": 0,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "tool_call_requests": 0,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 5.8213,
+      "usage": {
+        "input_tokens": 6570,
+        "output_tokens": 539,
+        "total_tokens": 7109,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6567
+        },
+        "output_token_details": {
+          "reasoning": 369
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.567e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 0.0002695,
+        "total_usd": 0.00033547
+      }
+    }
+  ],
+  "tool_runs": [],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "needs_clarification",
+        "answer": "Щоб визначити, який варіант дешевший і на скільки саме, потрібен курс USD/UAH. Поріг беззбитковості — 40 грн за долар: за курсу нижче 40 вигідніші $850, вище 40 — 34 000 грн, а за курсу рівно 40 ціни однакові. Який курс використати?",
+        "data": {
+          "uah_price": 34000,
+          "usd_price": 850,
+          "break_even_exchange_rate_uah_per_usd": 40,
+          "comparison": {
+            "usd_option_cheaper_if_rate_below": 40,
+            "uah_option_cheaper_if_rate_above": 40,
+            "equal_if_rate": 40
+          }
+        }
+      },
+      "tool_call_id": "call_17963b6f653044f98020b3ed35b676a1",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 6570,
+  "output_tokens": 539,
+  "total_tokens": 7109,
+  "cached_input_tokens": 6567,
+  "reasoning_output_tokens": 369,
+  "cache_write_input_tokens": 0,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 77,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.4381,
+      "input_tokens": 77,
+      "estimated_cost_usd": 1.001e-05,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "miss",
+    "stored": false,
+    "threshold": 0.81,
+    "top_k": 5,
+    "intent_match": true,
+    "namespace": "89a7f50929663453266059b5f0b110d2b69c91be659691b7c94fce7652d0644c",
+    "scope": "20261128T155120Z-cache-4967d72c:repeat-1",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "currency_compare",
+    "miss_reason": "Go-сервіс не знайшов придатного плану"
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00034548,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.6312687499448657,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 77,
+      "estimated_cost_usd": 1.001e-05,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 5.826529958285391,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "input_tokens": 6570,
+      "output_tokens": 539,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00033547,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0014,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.002,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0026,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.081,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.14,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.7692,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.44s | input=77 | cost=$0.00001001"
+    },
+    {
+      "elapsed_s": 0.7732,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.7753,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 6.5966,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "5.82s | in=6570 out=539 total=7109 | cost=$0.000335"
+    },
+    {
+      "elapsed_s": 6.6014,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "needs_clarification: Щоб визначити, який варіант дешевший і на скільки саме, потрібен курс USD/UAH. Поріг беззбитковості — 40 грн за долар: за курсу нижче 40 вигідніші $850, вище 40 — 34 000 грн, а за курсу рівно 40 ціни однакові. Який курс використати?"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 6.607,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 6.607,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 6647,
+  "total_api_tokens": 7186
+}

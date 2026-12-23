@@ -1,0 +1,69 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.28s] LLM OK   2.15s | in=6587 out=118 total=6705 | cost=$0.000134
+[   2.28s] STAGE    tools
+[   2.29s] TOOL     resolve_product_identity {'product_name': 'Office 27', 'category_id': None}
+[   2.29s] TOOL     resolve_product_identity {'product_name': 'Work 14', 'category_id': None}
+[   2.29s] TOOL     resolve_product_identity {'product_name': 'Dock 65', 'category_id': None}
+[   2.62s] TOOL OK  resolve_product_identity | 0.332s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 1.0}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.8888888888888888}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.7777777777777778}, {"product_id": 202, "name": "DemoTech Game 27", "model": 
+[   2.62s] TOOL OK  resolve_product_identity | 0.335s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.5333333333333333}, {"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.46153846153846156}], "method": "string similarity; confirm ambiguous candidates", "simul
+[   2.62s] TOOL OK  resolve_product_identity | 0.333s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 1.0}, {"product_id": 302, "name": "DemoTech Dock 100", "model": "Dock 100", "score": 0.6666666666666666}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.5}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score
+[   2.63s] STAGE    execute
+[   2.63s] LLM      gpt-6-luna
+[   8.03s] LLM OK   5.40s | in=7355 out=388 total=7743 | cost=$0.000356
+[   8.03s] STAGE    tools
+[   8.04s] TOOL     check_device_compatibility {'product_ids': [101, 301, 201], 'requirements': 'Use Work 14 with Dock 65 and Office 27; determine whether this setup can output 2560×1440 at 75 Hz and charge the laptop at 65 W simultaneously.'}
+[   8.04s] TOOL     check_display_mode_support {'product_ids': [101, 301, 201], 'resolution': '2560x1440', 'refresh_rate_hz': 75}
+[   8.04s] TOOL     get_product_port_details {'product_id': 101, 'port_type': None}
+[   8.04s] TOOL     get_product_port_details {'product_id': 201, 'port_type': None}
+[   8.05s] TOOL     get_product_port_details {'product_id': 301, 'port_type': None}
+[   8.05s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 101, 'required_power_w': 65, 'cable_product_id': None}
+[   8.37s] TOOL OK  get_product_port_details | 0.323s | {"product_id": 301, "ports": [{"product_id": 301, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 301, "name": "USB-C upstream", "count": 1, "specs": {"power_delivery_output_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data
+[   8.37s] TOOL OK  get_product_port_details | 0.329s | {"product_id": 101, "ports": [{"product_id": 101, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}, {"product_id": 101, "name": "USB-C", "count": 1, "specs": {"protocol": "USB4", "displayport_alt_mode": true, "power_delivery_input_w": 65}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "externa
+[   8.37s] TOOL OK  get_product_port_details | 0.327s | {"product_id": 201, "ports": [{"product_id": 201, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 201, "name": "HDMI", "count": 1, "specs": {"version": "2.0"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLit
+[   8.69s] TOOL OK  check_power_delivery_support | 0.645s | {"supported": null, "port_power_supported": true, "source_output_w": 65, "target_input_w": 65, "cable_w": null, "cable_verified": false, "required_power_w": 65.0, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", 
+[   9.48s] TOOL OK  check_display_mode_support | 1.434s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "e
+[   9.48s] TOOL OK  check_device_compatibility | 1.443s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0, "power_w": 65.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at":
+[   9.49s] STAGE    execute
+[   9.50s] LLM      gpt-6-luna
+[  12.74s] LLM OK   3.24s | in=10397 out=161 total=10558 | cost=$0.000535
+[  12.74s] STAGE    tools
+[  12.75s] TOOL     find_compatible_cables {'source_product_id': 301, 'target_product_id': 101, 'video_required': True, 'required_power_w': 65, 'limit': 10}
+[  12.75s] TOOL     find_compatible_cables {'source_product_id': 301, 'target_product_id': 201, 'video_required': True, 'required_power_w': None, 'limit': 10}
+[  13.56s] TOOL OK  find_compatible_cables | 0.806s | {"cables": [{"product": {"id": 401, "category_id": 4, "name": "DemoTech DP Cable", "manufacturer": "DemoTech", "model": "DP Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 2, "standard": "DisplayPort 1.4"}}, "evidence": [{"section_id": 51, "documen
+[  14.21s] TOOL OK  find_compatible_cables | 1.458s | {"cables": [{"product": {"id": 403, "category_id": 4, "name": "DemoTech USB-C Video 65 Cable", "manufacturer": "DemoTech", "model": "USB-C Video 65 Cable", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "category_name": "Аксесуари", "specs": {"length_m": 1, "video_supported": true, "power_delivery_w": 65}}
+[  14.22s] STAGE    execute
+[  14.23s] LLM      gpt-6-luna
+[  18.06s] LLM OK   3.83s | in=12084 out=182 total=12266 | cost=$0.000406
+[  18.07s] STAGE    tools
+[  18.08s] TOOL     check_display_mode_support {'product_ids': [101, 301, 201, 403, 401], 'resolution': '2560x1440', 'refresh_rate_hz': 75}
+[  18.08s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 101, 'required_power_w': 65, 'cable_product_id': 403}
+[  18.88s] TOOL OK  check_power_delivery_support | 0.803s | {"supported": true, "port_power_supported": true, "source_output_w": 65, "target_input_w": 65, "cable_w": 65, "cable_verified": true, "required_power_w": 65.0, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "up
+[  20.15s] TOOL OK  check_display_mode_support | 2.079s | {"compatible": true, "limitations": [], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 11, "document_id": 1, "heading": "USB-C та док-станція", "title": "Work 14 — документація", "source_url": "https://docs.example.invalid/demo/1", "source_version": "v1", "updated_at": "2026-10-05", "e
+[  20.17s] STAGE    execute
+[  20.17s] LLM      gpt-6-luna
+[  24.82s] LLM OK   4.64s | in=14416 out=372 total=14788 | cost=$0.000599
+[  24.82s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 24.83s | LLM: 5 | Tools: 13
+Запитані моделлю tool calls: 13
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=50839 | output=1221 | total=52060
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 52060
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=42919 | reasoning output=402
+Cache writes: 7905 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.002029 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     19.31     5      0    50839     1221        0     $0.002029
+tools                        5.37     0     13        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

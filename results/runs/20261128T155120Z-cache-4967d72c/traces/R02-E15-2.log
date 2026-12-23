@@ -1,0 +1,50 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.66s] EMBED    text-embedding-3-large | 0.34s | input=72 | cost=$0.00000936
+[   0.66s] PLAN     1. Встановити product_id точної моделі
+[   0.66s] PLAN TOOL search_products: Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку.
+[   0.66s] PLAN     2. Знайти потрібні технічні джерела
+[   0.66s] PLAN TOOL search_documentation: Передай product_ids, query_text=null, include_content=true, limit=50; отримай повні розділи й ID джерел без підбору ключових слів. Для вузького пошуку — короткий query_text; при порожньому результаті прибери його. Перевір offset, якщо сторінка повна.
+[   0.66s] PLAN TOOL list_product_documents: Лише якщо окремо запитано перелік документів: передай product_id і за потреби limit/offset; для пошуку section_id використовуй search_documentation.
+[   0.66s] PLAN TOOL read_document_section: Лише якщо потрібний повний content ще не отримано: передай section_id. Уже прочитані докази використовуй без повторного виклику.
+[   0.66s] PLAN     3. Завершити задачу підтвердженим висновком
+[   0.67s] PLAN TOOL submit_result: Поясни підтверджені можливості й обмеження з document_id та section_id. Не дублюй документовані факти через get_product і не переходь до покупки.
+[   0.67s] STAGE    execute
+[   0.67s] LLM      gpt-6-luna
+[   2.92s] LLM OK   2.25s | in=6897 out=124 total=7021 | cost=$0.000131
+[   2.92s] STAGE    tools
+[   2.92s] TOOL     search_products {'query_text': None, 'category_id': None, 'manufacturer': None, 'model': 'Basic 15', 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': None, 'max_diagonal_inches': None, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 20, 'offset': 0}
+[   2.95s] TOOL OK  search_products | 0.029s | [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}]
+[   2.95s] STAGE    execute
+[   2.96s] LLM      gpt-6-luna
+[   5.23s] LLM OK   2.27s | in=7130 out=38 total=7168 | cost=$0.000117
+[   5.24s] STAGE    tools
+[   5.24s] TOOL     search_documentation {'query_text': None, 'product_ids': [103], 'limit': 50, 'offset': 0, 'include_content': True}
+[   5.27s] TOOL OK  search_documentation | 0.028s | [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "USB-C Basic 15 передає лише дані: DisplayPort Alt Mode і заряджання Power Delivery не підтримуються. Відеовихід через Dock 65 не працює. Зовнішній 
+[   5.28s] STAGE    execute
+[   5.28s] LLM      gpt-6-luna
+[   8.83s] LLM OK   3.55s | in=7395 out=193 total=7588 | cost=$0.000201
+[   8.84s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 8.85s | LLM: 3 | Tools: 2
+Запитані моделлю tool calls: 2
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=21422 | output=355 | total=21777
+Embeddings: calls=1 | input=72 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 21849
+Plan cache: {"status": "hit", "stored": false, "threshold": 0.81, "top_k": 5, "intent_match": true, "namespace": "6327045c6ef5af1b89f46fd64bbd86517262ef9d5167ff76995cf47d73b8517b", "scope": "20261128T155120Z-cache-4967d72c:repeat-2", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "documentation", "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:d7776ecc-ba53-580c-baf0-5577b97e4c6f", "similarity": 0.8557339, "plan_intent": "documentation", "selection_reason": "план відібрано Go-сервісом", "accepted_plan": {"steps": [{"goal": "Встановити product_id точної моделі", "tools": [{"name": "search_products", "note": "Передай model із поточного запиту; product_id і вже отримані характеристики використай далі без повторного пошуку."}]}, {"goal": "Знайти потрібні технічні джерела", "tools": [{"name": "search_documentation", "note": "Передай product_ids, query_text=null, include_content=true, limit=50; отримай повні розділи й ID джерел без підбору ключових слів. Для вузького пошуку — короткий query_text; при порожньому результаті прибери його. Перевір offset, якщо сторінка повна."}, {"name": "list_product_documents", "note": "Лише якщо окремо запитано перелік документів: передай product_id і за потреби limit/offset; для пошуку section_id використовуй search_documentation."}, {"name": "read_document_section", "note": "Лише якщо потрібний повний content ще не отримано: передай section_id. Уже прочитані докази використовуй без повторного виклику."}]}, {"goal": "Завершити задачу підтвердженим висновком", "tools": [{"name": "submit_result", "note": "Поясни підтверджені можливості й обмеження з document_id та section_id. Не дублюй документовані факти через get_product і не переходь до покупки."}]}]}}
+Із них: cached input=20915 | reasoning output=71
+Cache writes: 498 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000459 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.53     0      0        0        0       72     $0.000009
+execute                      8.09     3      0    21422      355        0     $0.000450
+tools                        0.07     0      2        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

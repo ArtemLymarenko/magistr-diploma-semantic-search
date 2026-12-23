@@ -1,0 +1,43 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   2.22s] LLM OK   2.09s | in=6554 out=102 total=6656 | cost=$0.000122
+[   2.22s] STAGE    tools
+[   2.22s] TOOL     resolve_product_identity {'product_name': 'Basic 15', 'category_id': None}
+[   2.22s] TOOL     resolve_product_identity {'product_name': 'Office 15', 'category_id': None}
+[   2.54s] TOOL OK  resolve_product_identity | 0.316s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 1.0}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.5882352941176471}, {"product_id": 105, "name": "DemoTech Studio 16", "model": "Studio 16", "score": 0.47058823529411764}], "method": "string similarity; confirm ambiguous candidate
+[   2.54s] TOOL OK  resolve_product_identity | 0.319s | {"candidates": [{"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 1.0}, {"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.7777777777777778}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.7777777777777778}, {"product_id": 103, "name": "DemoTech Basic 15", "model":
+[   2.55s] STAGE    execute
+[   2.55s] LLM      gpt-6-luna
+[   5.72s] LLM OK   3.17s | in=7133 out=193 total=7326 | cost=$0.000235
+[   5.73s] STAGE    tools
+[   5.73s] TOOL     compare_product_specs {'product_ids': [103, 106], 'include_ports': True}
+[   5.74s] TOOL     search_documentation {'query_text': 'USB-C', 'product_ids': [103, 106], 'limit': 50, 'offset': 0, 'include_content': True}
+[   5.77s] TOOL OK  search_documentation | 0.031s | [{"section_id": 71, "document_id": 7, "heading": "Travel 13", "title": "Нові ноутбуки — порти та живлення", "source_url": "https://docs.example.invalid/demo/7", "source_version": "v1", "updated_at": "2026-10-05", "excerpt": "Travel 13 має [USB]-[C] з DisplayPort Alt Mode та приймає Power Delivery 65 W. Підтримується Dock 65 з одним монітором 2560x1440 до 75 Hz через
+[   6.22s] TOOL OK  compare_product_specs | 0.484s | {"products": [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 103, "name": "HDMI", "count": 1, "specs": {"version": "1.4"}}, {"product_id":
+[   6.23s] STAGE    execute
+[   6.23s] LLM      gpt-6-luna
+[  11.67s] LLM OK   5.43s | in=8638 out=559 total=9197 | cost=$0.000539
+[  11.68s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 11.68s | LLM: 3 | Tools: 4
+Запитані моделлю tool calls: 4
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=22325 | output=854 | total=23179
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 23179
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=20189 | reasoning output=220
+Cache writes: 2127 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000896 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     10.72     3      0    22325      854        0     $0.000896
+tools                        0.82     0      4        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

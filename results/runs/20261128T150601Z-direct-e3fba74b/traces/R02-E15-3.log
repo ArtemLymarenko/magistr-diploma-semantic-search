@@ -1,0 +1,63 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.08s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    execute
+[   0.13s] LLM      gpt-6-luna
+[   3.70s] LLM OK   3.58s | in=6590 out=117 total=6707 | cost=$0.000125
+[   3.71s] STAGE    tools
+[   3.71s] TOOL     resolve_product_identity {'product_name': 'Ноутбук Basic 15', 'category_id': None}
+[   3.71s] TOOL     resolve_product_identity {'product_name': 'монітор Office 27', 'category_id': None}
+[   3.71s] TOOL     resolve_product_identity {'product_name': 'док-станція Dock 65', 'category_id': None}
+[   4.04s] TOOL OK  resolve_product_identity | 0.323s | {"candidates": [{"product_id": 201, "name": "DemoTech Office 27", "model": "Office 27", "score": 0.6923076923076923}, {"product_id": 203, "name": "DemoTech Office 24", "model": "Office 24", "score": 0.6153846153846154}, {"product_id": 106, "name": "DemoTech Office 15", "model": "Office 15", "score": 0.5384615384615384}], "method": "string similarity; confirm amb
+[   4.04s] TOOL OK  resolve_product_identity | 0.331s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 0.5384615384615384}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   4.05s] TOOL OK  resolve_product_identity | 0.335s | {"candidates": [{"product_id": 103, "name": "DemoTech Basic 15", "model": "Basic 15", "score": 0.6666666666666666}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   4.05s] STAGE    execute
+[   4.05s] LLM      gpt-6-luna
+[   7.79s] LLM OK   3.74s | in=7121 out=295 total=7416 | cost=$0.000280
+[   7.80s] STAGE    tools
+[   7.80s] TOOL     check_device_compatibility {'product_ids': [103, 301, 201], 'requirements': 'Підключення ноутбука DemoTech Basic 15 до монітора DemoTech Office 27 через док-станцію DemoTech Dock 65; відеорежим 2560×1440 при 75 Гц; заряджання ноутбука потужністю 65 W від док-станції.'}
+[   7.80s] TOOL     check_display_mode_support {'product_ids': [103, 301, 201], 'resolution': '2560×1440', 'refresh_rate_hz': 75}
+[   7.81s] TOOL     compare_product_specs {'product_ids': [103, 301, 201], 'include_ports': True}
+[   7.81s] TOOL     check_power_delivery_support {'source_product_id': 301, 'target_product_id': 103, 'required_power_w': 65, 'cable_product_id': None}
+[   8.48s] TOOL OK  check_power_delivery_support | 0.670s | {"supported": false, "port_power_supported": false, "source_output_w": 65, "target_input_w": 0, "cable_w": null, "cable_verified": false, "required_power_w": 65.0, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo/3", "source_version": "v1", "up
+[   8.49s] TOOL OK  compare_product_specs | 0.680s | {"products": [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 103, "name": "HDMI", "count": 1, "specs": {"version": "1.4"}}, {"product_id":
+[   9.28s] TOOL OK  check_device_compatibility | 1.478s | {"compatible": false, "limitations": [{"product_id": 103, "condition": "USB-C DisplayPort Alt Mode"}, {"product_id": 103, "condition": "USB-C charging unsupported"}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0, "power_w": 65.0}, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "ti
+[   9.29s] TOOL OK  check_display_mode_support | 1.484s | {"compatible": false, "limitations": [{"product_id": 103, "condition": "USB-C DisplayPort Alt Mode"}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 75.0}, "evidence": [{"section_id": 31, "document_id": 3, "heading": "Обмеження USB-C", "title": "Basic 15 — документація", "source_url": "https://docs.example.invalid/demo
+[   9.29s] STAGE    execute
+[   9.30s] LLM      gpt-6-luna
+[  15.66s] LLM OK   6.36s | in=10225 out=421 total=10646 | cost=$0.000670
+[  15.67s] EXECUTION RETRY infeasible: Схема несумісна з ноутбуком DemoTech Basic 15 (product_id 103). Монітор Office 27 (201) і Dock 65 (301) підтримують 2560×1440 при 75 Гц, а док видає до 65 W, однак ноутбук не підтримує USB-C DisplayPort Alt Mode і заряджання Power Delivery. Тому через цей док не передаватиметься відео, а ноутбук не заряджатиметься від нього. Підтвердження: документація Basic 15 — document_id 3, section
+[  15.67s] STAGE    execute
+[  15.67s] LLM      gpt-6-luna
+[  20.04s] LLM OK   4.37s | in=11045 out=330 total=11375 | cost=$0.000370
+[  20.05s] STAGE    tools
+[  20.05s] TOOL     lookup_product_by_model {'model': 'Basic 15', 'manufacturer': 'DemoTech'}
+[  20.06s] TOOL     lookup_product_by_model {'model': 'Office 27', 'manufacturer': 'DemoTech'}
+[  20.06s] TOOL     lookup_product_by_model {'model': 'Dock 65', 'manufacturer': 'DemoTech'}
+[  20.39s] TOOL OK  lookup_product_by_model | 0.330s | {"products": [{"id": 301, "category_id": 3, "name": "DemoTech Dock 65", "manufacturer": "DemoTech", "model": "Dock 65", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_p
+[  20.40s] TOOL OK  lookup_product_by_model | 0.338s | {"products": [{"id": 201, "category_id": 2, "name": "DemoTech Office 27", "manufacturer": "DemoTech", "model": "Office 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 75.0, "specs": {}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "extern
+[  20.40s] TOOL OK  lookup_product_by_model | 0.342s | {"products": [{"id": 103, "category_id": 1, "name": "DemoTech Basic 15", "manufacturer": "DemoTech", "model": "Basic 15", "ram_gb": 8, "storage_gb": 256, "diagonal_inches": 15.6, "resolution": "1920x1080", "refresh_rate_hz": 60.0, "specs": {"storage_type": "SSD"}}], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms":
+[  20.41s] STAGE    execute
+[  20.41s] LLM      gpt-6-luna
+[  25.15s] LLM OK   4.75s | in=11832 out=342 total=12174 | cost=$0.000380
+[  25.16s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 25.17s | LLM: 5 | Tools: 10
+Запитані моделлю tool calls: 10
+Завершення задачі: submissions=2 | виправлення=0 | повторні спроби=1
+Токени LLM: input=46813 | output=1505 | total=48318
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 48318
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=41556 | reasoning output=445
+Cache writes: 5242 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001825 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     22.83     5      0    46813     1505        0     $0.001825
+tools                        2.19     0     10        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

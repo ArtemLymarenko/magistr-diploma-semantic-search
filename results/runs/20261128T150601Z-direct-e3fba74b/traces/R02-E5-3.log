@@ -1,0 +1,57 @@
+[   0.00s] START    direct | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.12s] STAGE    execute
+[   0.12s] LLM      gpt-6-luna
+[   2.46s] LLM OK   2.34s | in=6577 out=123 total=6700 | cost=$0.000128
+[   2.47s] STAGE    tools
+[   2.47s] TOOL     resolve_product_identity {'product_name': 'ноутбук Pro 16', 'category_id': None}
+[   2.48s] TOOL     resolve_product_identity {'product_name': 'док-станція Dock 65', 'category_id': None}
+[   2.48s] TOOL     resolve_product_identity {'product_name': 'монітор Game 27', 'category_id': None}
+[   2.81s] TOOL OK  resolve_product_identity | 0.325s | {"candidates": [{"product_id": 202, "name": "DemoTech Game 27", "model": "Game 27", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.81s] TOOL OK  resolve_product_identity | 0.339s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.6}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.81s] TOOL OK  resolve_product_identity | 0.336s | {"candidates": [{"product_id": 301, "name": "DemoTech Dock 65", "model": "Dock 65", "score": 0.5384615384615384}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   2.82s] STAGE    execute
+[   2.82s] LLM      gpt-6-luna
+[   7.83s] LLM OK   5.01s | in=7033 out=466 total=7499 | cost=$0.000356
+[   7.83s] STAGE    tools
+[   7.83s] TOOL     get_product_spec_sheet {'product_id': 102, 'language': 'uk'}
+[   7.84s] TOOL     get_product_spec_sheet {'product_id': 301, 'language': 'uk'}
+[   7.84s] TOOL     check_display_mode_support {'product_ids': [102, 301, 202], 'resolution': '2560x1440', 'refresh_rate_hz': 165}
+[   7.84s] TOOL     search_manufacturer_documents {'product_id': 102, 'query_text': 'external display refresh rate 2560x1440 165 Hz USB-C dock', 'limit': 20, 'offset': 0}
+[   7.84s] TOOL     search_manufacturer_documents {'product_id': 202, 'query_text': '2560x1440 165 Hz refresh rate input', 'limit': 20, 'offset': 0}
+[   7.84s] TOOL     check_device_compatibility {'product_ids': [102, 301, 202], 'requirements': 'Підтримка монітора 2560×1440 при 165 Гц у ланцюжку ноутбук Pro 16 → док-станція Dock 65 → монітор Game 27.'}
+[   7.84s] TOOL     get_product_spec_sheet {'product_id': 202, 'language': 'uk'}
+[   7.84s] TOOL     search_manufacturer_documents {'product_id': 301, 'query_text': 'display refresh rate 2560x1440 165 Hz compatibility', 'limit': 20, 'offset': 0}
+[   8.32s] TOOL OK  search_manufacturer_documents | 0.481s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.34s] TOOL OK  get_product_spec_sheet | 0.505s | {"product": {"id": 301, "category_id": 3, "name": "DemoTech Dock 65", "manufacturer": "DemoTech", "model": "Dock 65", "ram_gb": null, "storage_gb": null, "diagonal_inches": null, "resolution": null, "refresh_rate_hz": null, "specs": {}, "ports": [{"product_id": 301, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 301, "name": "USB-C
+[   8.35s] TOOL OK  search_manufacturer_documents | 0.505s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.35s] TOOL OK  search_manufacturer_documents | 0.507s | {"documents": [], "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 3, "added_delay_ms": 450.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   8.35s] TOOL OK  get_product_spec_sheet | 0.513s | {"product": {"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 1
+[   8.35s] TOOL OK  get_product_spec_sheet | 0.503s | {"product": {"id": 202, "category_id": 2, "name": "DemoTech Game 27", "manufacturer": "DemoTech", "model": "Game 27", "ram_gb": null, "storage_gb": null, "diagonal_inches": 27.0, "resolution": "2560x1440", "refresh_rate_hz": 165.0, "specs": {}, "ports": [{"product_id": 202, "name": "DisplayPort", "count": 1, "specs": {"version": "1.4"}}, {"product_id": 202, "name"
+[   9.31s] TOOL OK  check_display_mode_support | 1.470s | {"compatible": false, "limitations": [{"product_id": 301, "condition": "documented display modes", "modes": [["2560x1440", 75.0]]}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "ht
+[   9.32s] TOOL OK  check_device_compatibility | 1.475s | {"compatible": false, "limitations": [{"product_id": 301, "condition": "documented display modes", "modes": [["2560x1440", 75.0]]}], "unverified": [], "parsed_requirements": {"resolution": "2560x1440", "refresh_rate_hz": 165.0}, "evidence": [{"section_id": 21, "document_id": 2, "heading": "Живлення та відео", "title": "Pro 16 — документація", "source_url": "ht
+[   9.33s] STAGE    execute
+[   9.33s] LLM      gpt-6-luna
+[  14.00s] LLM OK   4.67s | in=11484 out=393 total=11877 | cost=$0.000823
+[  14.01s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 14.01s | LLM: 3 | Tools: 11
+Запитані моделлю tool calls: 11
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=25094 | output=982 | total=26076
+Embeddings: calls=0 | input=0 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 26076
+Plan cache: {"status": "disabled", "stored": false}
+Із них: cached input=20178 | reasoning output=240
+Cache writes: 4907 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.001307 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+execute                     12.04     3      0    25094      982        0     $0.001307
+tools                        1.84     0     11        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────

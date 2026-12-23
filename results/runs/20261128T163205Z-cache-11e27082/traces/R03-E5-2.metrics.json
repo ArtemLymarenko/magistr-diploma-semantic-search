@@ -1,0 +1,1263 @@
+{
+  "mode": "cache",
+  "model": "gpt-6-luna",
+  "status": "satisfied",
+  "llm_calls": 7,
+  "llm_errors": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "tool_call_requests": 8,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.6543,
+      "usage": {
+        "input_tokens": 6861,
+        "output_tokens": 154,
+        "total_tokens": 7015,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6858
+        },
+        "output_token_details": {
+          "reasoning": 66
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.858e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 7.7e-05,
+        "total_usd": 0.00014588
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.201,
+      "usage": {
+        "input_tokens": 7017,
+        "output_tokens": 81,
+        "total_tokens": 7098,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6858
+        },
+        "output_token_details": {
+          "reasoning": 19
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 1.59e-05,
+        "cached_input_usd": 6.858e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 4.05e-05,
+        "total_usd": 0.00012498
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.5436,
+      "usage": {
+        "input_tokens": 7115,
+        "output_tokens": 358,
+        "total_tokens": 7473,
+        "input_token_details": {
+          "cache_creation": 254,
+          "cache_read": 6858
+        },
+        "output_token_details": {
+          "reasoning": 274
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.858e-05,
+        "cache_write_usd": 3.175e-05,
+        "output_usd": 0.000179,
+        "total_usd": 0.00027963
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 2.7964,
+      "usage": {
+        "input_tokens": 7753,
+        "output_tokens": 76,
+        "total_tokens": 7829,
+        "input_token_details": {
+          "cache_creation": 638,
+          "cache_read": 7112
+        },
+        "output_token_details": {
+          "reasoning": 18
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.112e-05,
+        "cache_write_usd": 7.975e-05,
+        "output_usd": 3.8e-05,
+        "total_usd": 0.00018917
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.0509,
+      "usage": {
+        "input_tokens": 7937,
+        "output_tokens": 173,
+        "total_tokens": 8110,
+        "input_token_details": {
+          "cache_creation": 184,
+          "cache_read": 7750
+        },
+        "output_token_details": {
+          "reasoning": 78
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.75e-05,
+        "cache_write_usd": 2.3e-05,
+        "output_usd": 8.65e-05,
+        "total_usd": 0.0001873
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.3596,
+      "usage": {
+        "input_tokens": 8728,
+        "output_tokens": 171,
+        "total_tokens": 8899,
+        "input_token_details": {
+          "cache_creation": 791,
+          "cache_read": 7934
+        },
+        "output_token_details": {
+          "reasoning": 124
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 7.934e-05,
+        "cache_write_usd": 9.8875e-05,
+        "output_usd": 8.55e-05,
+        "total_usd": 0.000264015
+      }
+    },
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 4.1383,
+      "usage": {
+        "input_tokens": 9367,
+        "output_tokens": 344,
+        "total_tokens": 9711,
+        "input_token_details": {
+          "cache_creation": 639,
+          "cache_read": 8725
+        },
+        "output_token_details": {
+          "reasoning": 38
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 8.725e-05,
+        "cache_write_usd": 7.9875e-05,
+        "output_usd": 0.000172,
+        "total_usd": 0.000339425
+      }
+    }
+  ],
+  "tool_runs": [
+    {
+      "stage": "tools",
+      "name": "search_products",
+      "arguments": {
+        "query_text": "монітор",
+        "category_id": null,
+        "manufacturer": null,
+        "model": null,
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": 27,
+        "max_diagonal_inches": 27,
+        "resolution": "3840×2160",
+        "min_refresh_rate_hz": 60,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_92f76228d6674e29bd3d823f4f470366",
+      "output": [],
+      "duration_s": 0.0382,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          103,
+          205,
+          318
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": 1300000,
+        "quantity": 1,
+        "max_delivery_days": 3,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_25nuxnGT47iKCusX4fDgdxDq",
+      "output": {
+        "offers": []
+      },
+      "duration_s": 0.036,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_products",
+      "arguments": {
+        "query_text": "монітор",
+        "category_id": null,
+        "manufacturer": null,
+        "model": null,
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": 26,
+        "max_diagonal_inches": 28,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_S8xvzECUk683LIeSknZhvSBM",
+      "output": [
+        {
+          "id": 201,
+          "category_id": 2,
+          "name": "DemoTech Office 27",
+          "manufacturer": "DemoTech",
+          "model": "Office 27",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": 27.0,
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 75.0,
+          "specs": {}
+        },
+        {
+          "id": 202,
+          "category_id": 2,
+          "name": "DemoTech Game 27",
+          "manufacturer": "DemoTech",
+          "model": "Game 27",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": 27.0,
+          "resolution": "2560x1440",
+          "refresh_rate_hz": 165.0,
+          "specs": {}
+        },
+        {
+          "id": 204,
+          "category_id": 2,
+          "name": "DemoTech Creator 27",
+          "manufacturer": "DemoTech",
+          "model": "Creator 27",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": 27.0,
+          "resolution": "3840x2160",
+          "refresh_rate_hz": 60.0,
+          "specs": {}
+        }
+      ],
+      "duration_s": 0.0377,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          204
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": 1300000,
+        "quantity": 1,
+        "max_delivery_days": 3,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_lXy7PNrMACYDlN6OFPTO672G",
+      "output": {
+        "offers": [
+          {
+            "id": 2005,
+            "product_id": 204,
+            "supplier_id": 1,
+            "price_minor": 1250000,
+            "currency": "UAH",
+            "stock": 4,
+            "delivery_days": 3,
+            "url": null,
+            "terms": "Доставка включена в ціну.",
+            "updated_at": "2026-10-05",
+            "price_display": "12 500,00 UAH"
+          }
+        ]
+      },
+      "duration_s": 0.0279,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 2005,
+        "expected_price_minor": 1250000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_rRMaIjI5cQBEHw3ivLtsTd50",
+      "output": {
+        "offer": {
+          "id": 2005,
+          "product_id": 204,
+          "supplier_id": 1,
+          "price_minor": 1250000,
+          "currency": "UAH",
+          "stock": 4,
+          "delivery_days": 3,
+          "url": null,
+          "terms": "Доставка включена в ціну.",
+          "updated_at": "2026-10-05",
+          "price_display": "12 500,00 UAH"
+        },
+        "price_matches": true,
+        "currency_matches": true,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3268,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 2005,
+        "quantity": 1
+      },
+      "tool_call_id": "call_P75nqTa4RNMutQ09Xhjzo2TI",
+      "output": {
+        "offer_id": 2005,
+        "stock": 4,
+        "quantity": 1,
+        "available": true,
+        "delivery_days": 3,
+        "updated_at": "2026-10-05",
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 2,
+          "added_delay_ms": 300.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.3401,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 204,
+        "language": "uk"
+      },
+      "tool_call_id": "call_5RHuXOz4MHyT5p15XW7L3FUr",
+      "output": {
+        "product": {
+          "id": 204,
+          "category_id": 2,
+          "name": "DemoTech Creator 27",
+          "manufacturer": "DemoTech",
+          "model": "Creator 27",
+          "ram_gb": null,
+          "storage_gb": null,
+          "diagonal_inches": 27.0,
+          "resolution": "3840x2160",
+          "refresh_rate_hz": 60.0,
+          "specs": {},
+          "ports": [
+            {
+              "product_id": 204,
+              "name": "DisplayPort",
+              "count": 1,
+              "specs": {
+                "version": "1.4"
+              }
+            },
+            {
+              "product_id": 204,
+              "name": "HDMI",
+              "count": 1,
+              "specs": {
+                "version": "2.0"
+              }
+            }
+          ]
+        },
+        "documents": [
+          {
+            "id": 8,
+            "title": "Dock 100 — документація",
+            "source_url": "https://docs.example.invalid/demo/8",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          },
+          {
+            "id": 9,
+            "title": "Нові монітори — документація",
+            "source_url": "https://docs.example.invalid/demo/9",
+            "source_version": "v1",
+            "updated_at": "2026-10-05"
+          }
+        ],
+        "language": "uk",
+        "requested_language": "uk",
+        "translated": false,
+        "simulation": {
+          "fixture_version": "business_fixtures_v1",
+          "service_requests": 3,
+          "added_delay_ms": 450.0,
+          "external_action_performed": false,
+          "data_source": "shared SQLite catalog"
+        }
+      },
+      "duration_s": 0.4974,
+      "status": "completed"
+    },
+    {
+      "stage": "tools",
+      "name": "search_documentation",
+      "arguments": {
+        "query_text": "3840x2160 60Hz",
+        "product_ids": [
+          204
+        ],
+        "limit": 10,
+        "offset": 0,
+        "include_content": true
+      },
+      "tool_call_id": "call_5GWkJ77mFTFk97tPGDd1z0iu",
+      "output": [
+        {
+          "section_id": 91,
+          "document_id": 9,
+          "heading": "Режими екранів",
+          "title": "Нові монітори — документація",
+          "source_url": "https://docs.example.invalid/demo/9",
+          "source_version": "v1",
+          "updated_at": "2026-10-05",
+          "excerpt": "Office 24 підтримує 1920x1080 75 [Hz] через HDMI або DisplayPort. Creator 27 підтримує [3840x2160] [60] [Hz] через HDMI або DisplayPort. DP Cable підтримує ці режими. Не можна вважати Creator 27 монітором на 165 [Hz] лише через наявність DisplayPort.",
+          "content": "Office 24 підтримує 1920x1080 75 Hz через HDMI або DisplayPort. Creator 27 підтримує 3840x2160 60 Hz через HDMI або DisplayPort. DP Cable підтримує ці режими. Не можна вважати Creator 27 монітором на 165 Hz лише через наявність DisplayPort."
+        },
+        {
+          "section_id": 81,
+          "document_id": 8,
+          "heading": "Відео та 100 W",
+          "title": "Dock 100 — документація",
+          "source_url": "https://docs.example.invalid/demo/8",
+          "source_version": "v1",
+          "updated_at": "2026-10-05",
+          "excerpt": "…Один Game 27 через DisplayPort і DP Cable працює на 2560x1440 165 [Hz]; Creator 27 працює на [3840x2160] [60] [Hz].",
+          "content": "Dock 100 вимагає DisplayPort Alt Mode і відеокабель USB-C; подає до 100 W. Pro 16 і Studio 16 підтримуються для штатного заряджання під навантаженням через USB-C Video 100 Cable. Один Game 27 через DisplayPort і DP Cable працює на 2560x1440 165 Hz; Creator 27 працює на 3840x2160 60 Hz."
+        }
+      ],
+      "duration_s": 0.0379,
+      "status": "completed"
+    }
+  ],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [
+    {
+      "plan": {
+        "steps": [
+          {
+            "goal": "Знайти монітори за технічними вимогами",
+            "tools": [
+              {
+                "name": "search_products",
+                "note": "Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id."
+              }
+            ]
+          },
+          {
+            "goal": "Обрати найдешевшу придатну пропозицію",
+            "tools": [
+              {
+                "name": "search_offers",
+                "note": "Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію."
+              }
+            ]
+          },
+          {
+            "goal": "За потреби перевірити загальну вартість",
+            "tools": [
+              {
+                "name": "check_budget",
+                "note": "Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора."
+              }
+            ]
+          },
+          {
+            "goal": "Завершити задачу підтвердженим висновком",
+            "tools": [
+              {
+                "name": "submit_result",
+                "note": "Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій."
+              }
+            ]
+          }
+        ]
+      },
+      "replanned": false,
+      "candidate_id": "semantic_cache_plans_8f8d7635dd0c_3072:1958e8ac-9ea2-5389-aab7-9b1708bb81c0"
+    }
+  ],
+  "tool_requests": [
+    {
+      "name": "search_products",
+      "arguments": {
+        "query_text": "монітор",
+        "category_id": null,
+        "manufacturer": null,
+        "model": null,
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": 27,
+        "max_diagonal_inches": 27,
+        "resolution": "3840×2160",
+        "min_refresh_rate_hz": 60,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_92f76228d6674e29bd3d823f4f470366",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          103,
+          205,
+          318
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": 1300000,
+        "quantity": 1,
+        "max_delivery_days": 3,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_25nuxnGT47iKCusX4fDgdxDq",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_products",
+      "arguments": {
+        "query_text": "монітор",
+        "category_id": null,
+        "manufacturer": null,
+        "model": null,
+        "min_ram_gb": null,
+        "min_storage_gb": null,
+        "min_diagonal_inches": 26,
+        "max_diagonal_inches": 28,
+        "resolution": null,
+        "min_refresh_rate_hz": null,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_S8xvzECUk683LIeSknZhvSBM",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_offers",
+      "arguments": {
+        "product_ids": [
+          204
+        ],
+        "supplier_id": null,
+        "currency": "UAH",
+        "max_price_minor": 1300000,
+        "quantity": 1,
+        "max_delivery_days": 3,
+        "limit": 50,
+        "offset": 0
+      },
+      "tool_call_id": "call_lXy7PNrMACYDlN6OFPTO672G",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_offer_availability",
+      "arguments": {
+        "offer_id": 2005,
+        "quantity": 1
+      },
+      "tool_call_id": "call_P75nqTa4RNMutQ09Xhjzo2TI",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "verify_offer_price",
+      "arguments": {
+        "offer_id": 2005,
+        "expected_price_minor": 1250000,
+        "currency": "UAH"
+      },
+      "tool_call_id": "call_rRMaIjI5cQBEHw3ivLtsTd50",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "get_product_spec_sheet",
+      "arguments": {
+        "product_id": 204,
+        "language": "uk"
+      },
+      "tool_call_id": "call_5RHuXOz4MHyT5p15XW7L3FUr",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "search_documentation",
+      "arguments": {
+        "query_text": "3840x2160 60Hz",
+        "product_ids": [
+          204
+        ],
+        "limit": 10,
+        "offset": 0,
+        "include_content": true
+      },
+      "tool_call_id": "call_5GWkJ77mFTFk97tPGDd1z0iu",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "tool"
+    },
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "satisfied",
+        "answer": "Знайдено найдешевшу пропозицію, що відповідає умовам: DemoTech Creator 27 (product_id 204), 27″, 3840×2160, 60 Гц. Документація виробника підтверджує режим 3840×2160 при 60 Гц через HDMI або DisplayPort (документ 9, розділ 91, версія v1). Ціна підтверджена: 12 500,00 грн за одиницю (offer_id 2005; перевірка ціни збіглася), залишок 4 шт., для 1 шт. доступно, доставка за 3 дні. У ціну включено доставку. Замовлення не оформлював, оскільки окремого прохання оформити його не було.",
+        "data": {
+          "product_id": 204,
+          "product_name": "DemoTech Creator 27",
+          "offer_id": 2005,
+          "price_minor": 1250000,
+          "currency": "UAH",
+          "quantity": 1,
+          "stock": 4,
+          "available": true,
+          "delivery_days": 3,
+          "shipping_included": true,
+          "price_confirmed": true,
+          "specifications": {
+            "diagonal_inches": 27,
+            "resolution": "3840x2160",
+            "refresh_rate_hz": 60
+          },
+          "documentation": {
+            "document_id": 9,
+            "section_id": 91,
+            "source_version": "v1"
+          }
+        }
+      },
+      "tool_call_id": "call_vmQI8ay7lFPE7mlp2EX5LyVJ",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 54778,
+  "output_tokens": 1357,
+  "total_tokens": 56135,
+  "cached_input_tokens": 52095,
+  "reasoning_output_tokens": 617,
+  "cache_write_input_tokens": 2506,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 1,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 80,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [
+    {
+      "stage": "cache_lookup",
+      "model": "text-embedding-3-large",
+      "duration_s": 0.4005,
+      "input_tokens": 80,
+      "estimated_cost_usd": 1.04e-05,
+      "rate_per_million": 0.13,
+      "rate_source": "configuration",
+      "status": "completed",
+      "error_type": null
+    }
+  ],
+  "cache": {
+    "status": "hit",
+    "stored": false,
+    "threshold": 0.86,
+    "top_k": 5,
+    "intent_match": false,
+    "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63",
+    "scope": "20261128T163205Z-cache-11e27082:repeat-3",
+    "storage": "qdrant",
+    "read_only": true,
+    "plan_service": "go",
+    "normalizer": {
+      "model": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "threshold": 0.3
+    },
+    "request_intent": "cheapest",
+    "entry_id": "semantic_cache_plans_8f8d7635dd0c_3072:1958e8ac-9ea2-5389-aab7-9b1708bb81c0",
+    "similarity": 0.8769577,
+    "plan_intent": "cheapest",
+    "selection_reason": "план відібрано Go-сервісом",
+    "accepted_plan": {
+      "steps": [
+        {
+          "goal": "Знайти монітори за технічними вимогами",
+          "tools": [
+            {
+              "name": "search_products",
+              "note": "Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id."
+            }
+          ]
+        },
+        {
+          "goal": "Обрати найдешевшу придатну пропозицію",
+          "tools": [
+            {
+              "name": "search_offers",
+              "note": "Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію."
+            }
+          ]
+        },
+        {
+          "goal": "За потреби перевірити загальну вартість",
+          "tools": [
+            {
+              "name": "check_budget",
+              "note": "Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора."
+            }
+          ]
+        },
+        {
+          "goal": "Завершити задачу підтвердженим висновком",
+          "tools": [
+            {
+              "name": "submit_result",
+              "note": "Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.0015408000000000002,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "cache_lookup": {
+      "duration_s": 0.583799125161022,
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 1,
+      "embedding_input_tokens": 80,
+      "estimated_cost_usd": 1.04e-05,
+      "cost_unavailable_calls": 0
+    },
+    "execute": {
+      "duration_s": 22.796985540539026,
+      "llm_calls": 7,
+      "tool_calls": 0,
+      "input_tokens": 54778,
+      "output_tokens": 1357,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0015304000000000001,
+      "cost_unavailable_calls": 0
+    },
+    "tools": {
+      "duration_s": 0.7321451255120337,
+      "llm_calls": 0,
+      "tool_calls": 8,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "cache",
+      "kind": "START",
+      "message": "cache | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.001,
+      "stage": "cache",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0015,
+      "stage": "cache",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0019,
+      "stage": "cache",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0712,
+      "stage": "cache",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1302,
+      "stage": "cache_lookup",
+      "kind": "STAGE",
+      "message": "cache_lookup"
+    },
+    {
+      "elapsed_s": 0.7123,
+      "stage": "cache_lookup",
+      "kind": "EMBED",
+      "message": "text-embedding-3-large | 0.40s | input=80 | cost=$0.00001040"
+    },
+    {
+      "elapsed_s": 0.7151,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "1. Знайти монітори за технічними вимогами"
+    },
+    {
+      "elapsed_s": 0.7161,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_products: Передай query_text=монітор, min_diagonal_inches/max_diagonal_inches, resolution та min_refresh_rate_hz із запиту; збережи product_id."
+    },
+    {
+      "elapsed_s": 0.717,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "2. Обрати найдешевшу придатну пропозицію"
+    },
+    {
+      "elapsed_s": 0.7179,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "search_offers: Передай product_ids, currency, quantity та max_delivery_days; для одного монітора — бюджет у max_price_minor. Врахуй пагінацію."
+    },
+    {
+      "elapsed_s": 0.7192,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "3. За потреби перевірити загальну вартість"
+    },
+    {
+      "elapsed_s": 0.7202,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "check_budget: Лише для кількох одиниць або окремо запитаного розрахунку: передай items, budget_minor і currency; не дублюй фільтр ціни одного монітора."
+    },
+    {
+      "elapsed_s": 0.721,
+      "stage": "cache",
+      "kind": "PLAN",
+      "message": "4. Завершити задачу підтвердженим висновком"
+    },
+    {
+      "elapsed_s": 0.7217,
+      "stage": "cache",
+      "kind": "PLAN TOOL",
+      "message": "submit_result: Поверни модель, offer_id, ціну, підтверджені характеристики, залишок і доставку; поясни відсутність придатних пропозицій."
+    },
+    {
+      "elapsed_s": 0.723,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.7245,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.3788,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.65s | in=6861 out=154 total=7015 | cost=$0.000146"
+    },
+    {
+      "elapsed_s": 3.3845,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 3.3882,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 27, 'max_diagonal_inches': 27, 'resolution': '3840×2160', 'min_refresh_rate_hz': 60, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 3.4264,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_products | 0.038s | []"
+    },
+    {
+      "elapsed_s": 3.4317,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 3.4342,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 5.6353,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.20s | in=7017 out=81 total=7098 | cost=$0.000125"
+    },
+    {
+      "elapsed_s": 5.6411,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 5.6453,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_offers {'product_ids': [103, 205, 318], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': 1300000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 5.6813,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_offers | 0.036s | {\"offers\": []}"
+    },
+    {
+      "elapsed_s": 5.6865,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 5.6895,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 10.2331,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.54s | in=7115 out=358 total=7473 | cost=$0.000280"
+    },
+    {
+      "elapsed_s": 10.2397,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 10.245,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_products {'query_text': 'монітор', 'category_id': None, 'manufacturer': None, 'model': None, 'min_ram_gb': None, 'min_storage_gb': None, 'min_diagonal_inches': 26, 'max_diagonal_inches': 28, 'resolution': None, 'min_refresh_rate_hz': None, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 10.2829,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_products | 0.038s | [{\"id\": 201, \"category_id\": 2, \"name\": \"DemoTech Office 27\", \"manufacturer\": \"DemoTech\", \"model\": \"Office 27\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": 27.0, \"resolution\": \"2560x1440\", \"refresh_rate_hz\": 75.0, \"specs\": {}}, {\"id\": 202, \"category_id\": 2, \"name\": \"DemoTech Game 27\", \"manufacturer\": \"DemoTech\", \"model\": \"Game 27\", \"ram_gb\": null, \"storage_gb\":"
+    },
+    {
+      "elapsed_s": 10.294,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 10.2974,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 13.0939,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "2.80s | in=7753 out=76 total=7829 | cost=$0.000189"
+    },
+    {
+      "elapsed_s": 13.0961,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 13.0978,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_offers {'product_ids': [204], 'supplier_id': None, 'currency': 'UAH', 'max_price_minor': 1300000, 'quantity': 1, 'max_delivery_days': 3, 'limit': 50, 'offset': 0}"
+    },
+    {
+      "elapsed_s": 13.1258,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_offers | 0.028s | {\"offers\": [{\"id\": 2005, \"product_id\": 204, \"supplier_id\": 1, \"price_minor\": 1250000, \"currency\": \"UAH\", \"stock\": 4, \"delivery_days\": 3, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"12 500,00 UAH\"}]}"
+    },
+    {
+      "elapsed_s": 13.1275,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 13.1286,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 16.1795,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.05s | in=7937 out=173 total=8110 | cost=$0.000187"
+    },
+    {
+      "elapsed_s": 16.1864,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 16.1906,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_offer_availability {'offer_id': 2005, 'quantity': 1}"
+    },
+    {
+      "elapsed_s": 16.1939,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "verify_offer_price {'offer_id': 2005, 'expected_price_minor': 1250000, 'currency': 'UAH'}"
+    },
+    {
+      "elapsed_s": 16.1962,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "get_product_spec_sheet {'product_id': 204, 'language': 'uk'}"
+    },
+    {
+      "elapsed_s": 16.5208,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "verify_offer_price | 0.327s | {\"offer\": {\"id\": 2005, \"product_id\": 204, \"supplier_id\": 1, \"price_minor\": 1250000, \"currency\": \"UAH\", \"stock\": 4, \"delivery_days\": 3, \"url\": null, \"terms\": \"Доставка включена в ціну.\", \"updated_at\": \"2026-10-05\", \"price_display\": \"12 500,00 UAH\"}, \"price_matches\": true, \"currency_matches\": true, \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_reque"
+    },
+    {
+      "elapsed_s": 16.5308,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_offer_availability | 0.340s | {\"offer_id\": 2005, \"stock\": 4, \"quantity\": 1, \"available\": true, \"delivery_days\": 3, \"updated_at\": \"2026-10-05\", \"simulation\": {\"fixture_version\": \"business_fixtures_v1\", \"service_requests\": 2, \"added_delay_ms\": 300.0, \"external_action_performed\": false, \"data_source\": \"shared SQLite catalog\"}}"
+    },
+    {
+      "elapsed_s": 16.6938,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "get_product_spec_sheet | 0.497s | {\"product\": {\"id\": 204, \"category_id\": 2, \"name\": \"DemoTech Creator 27\", \"manufacturer\": \"DemoTech\", \"model\": \"Creator 27\", \"ram_gb\": null, \"storage_gb\": null, \"diagonal_inches\": 27.0, \"resolution\": \"3840x2160\", \"refresh_rate_hz\": 60.0, \"specs\": {}, \"ports\": [{\"product_id\": 204, \"name\": \"DisplayPort\", \"count\": 1, \"specs\": {\"version\": \"1.4\"}}, {\"product_id\": 204, \""
+    },
+    {
+      "elapsed_s": 16.7043,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 16.7097,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 20.0694,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.36s | in=8728 out=171 total=8899 | cost=$0.000264"
+    },
+    {
+      "elapsed_s": 20.0774,
+      "stage": "tools",
+      "kind": "STAGE",
+      "message": "tools"
+    },
+    {
+      "elapsed_s": 20.0823,
+      "stage": "tools",
+      "kind": "TOOL",
+      "message": "search_documentation {'query_text': '3840x2160 60Hz', 'product_ids': [204], 'limit': 10, 'offset': 0, 'include_content': True}"
+    },
+    {
+      "elapsed_s": 20.1204,
+      "stage": "tools",
+      "kind": "TOOL OK",
+      "message": "search_documentation | 0.038s | [{\"section_id\": 91, \"document_id\": 9, \"heading\": \"Режими екранів\", \"title\": \"Нові монітори — документація\", \"source_url\": \"https://docs.example.invalid/demo/9\", \"source_version\": \"v1\", \"updated_at\": \"2026-10-05\", \"excerpt\": \"Office 24 підтримує 1920x1080 75 [Hz] через HDMI або DisplayPort. Creator 27 підтримує [3840x2160] [60] [Hz] через HDMI або DisplayPort. DP Cab"
+    },
+    {
+      "elapsed_s": 20.1258,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 20.1291,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 24.2673,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "4.14s | in=9367 out=344 total=9711 | cost=$0.000339"
+    },
+    {
+      "elapsed_s": 24.2754,
+      "stage": "cache",
+      "kind": "RESULT",
+      "message": "satisfied"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 24.2814,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 24.2814,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 54858,
+  "total_api_tokens": 56215
+}

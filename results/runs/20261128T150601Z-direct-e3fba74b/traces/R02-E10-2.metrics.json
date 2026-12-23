@@ -1,0 +1,203 @@
+{
+  "mode": "direct",
+  "model": "gpt-6-luna",
+  "status": "needs_clarification",
+  "llm_calls": 1,
+  "llm_errors": 0,
+  "tool_calls": 0,
+  "tool_errors": 0,
+  "tool_call_requests": 0,
+  "tool_data_errors": 0,
+  "llm_usage": [
+    {
+      "stage": "execute",
+      "model": "gpt-6-luna",
+      "duration_s": 3.2919,
+      "usage": {
+        "input_tokens": 6566,
+        "output_tokens": 292,
+        "total_tokens": 6858,
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 6563
+        },
+        "output_token_details": {
+          "reasoning": 154
+        }
+      },
+      "status": "completed",
+      "service_tier": "default",
+      "cost": {
+        "uncached_input_usd": 3e-07,
+        "cached_input_usd": 6.563e-05,
+        "cache_write_usd": 0.0,
+        "output_usd": 0.000146,
+        "total_usd": 0.00021193
+      }
+    }
+  ],
+  "tool_runs": [],
+  "result_submissions": 1,
+  "result_retries": 0,
+  "execution_retries": 0,
+  "evidence_version": 1,
+  "plans": [],
+  "tool_requests": [
+    {
+      "name": "submit_result",
+      "arguments": {
+        "status": "needs_clarification",
+        "answer": "Щоб визначити, яка ціна дешевша та порахувати економію, потрібен курс USD/UAH. Поріг беззбитковості — 35 000 ÷ 850 ≈ 41,18 UAH за USD: нижче цього курсу дешевша ціна 850 USD, вище — 35 000 UAH. Який курс використати?",
+        "data": {
+          "usd_price": 850,
+          "uah_price": 35000,
+          "break_even_exchange_rate_uah_per_usd": 41.1764705882
+        }
+      },
+      "tool_call_id": "call_040046f712284d42b2a8f2a50adfe270",
+      "stage": "execute",
+      "status": "requested",
+      "kind": "result"
+    }
+  ],
+  "input_tokens": 6566,
+  "output_tokens": 292,
+  "total_tokens": 6858,
+  "cached_input_tokens": 6563,
+  "reasoning_output_tokens": 154,
+  "cache_write_input_tokens": 0,
+  "llm_prompt_cache_compliant": null,
+  "embedding_calls": 0,
+  "embedding_errors": 0,
+  "embedding_input_tokens": 0,
+  "embedding_usage_missing_calls": 0,
+  "embedding_usage": [],
+  "cache": {
+    "status": "disabled",
+    "stored": false
+  },
+  "pricing": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checked_at": "2026-10-06",
+    "long_context_threshold": 272000
+  },
+  "estimated_cost_usd": 0.00021193,
+  "cost_unavailable_calls": 0,
+  "usage_missing_calls": 0,
+  "stages": {
+    "execute": {
+      "duration_s": 3.2994756251573563,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "input_tokens": 6566,
+      "output_tokens": 292,
+      "embedding_calls": 0,
+      "embedding_input_tokens": 0,
+      "estimated_cost_usd": 0.00021193,
+      "cost_unavailable_calls": 0
+    }
+  },
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "stage": "direct",
+      "kind": "START",
+      "message": "direct | model=gpt-6-luna"
+    },
+    {
+      "elapsed_s": 0.0007,
+      "stage": "direct",
+      "kind": "DATABASE",
+      "message": "/Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3"
+    },
+    {
+      "elapsed_s": 0.0011,
+      "stage": "direct",
+      "kind": "PLAN POLICY",
+      "message": "suggested_tools_first_v3"
+    },
+    {
+      "elapsed_s": 0.0014,
+      "stage": "direct",
+      "kind": "API CACHE",
+      "message": "default"
+    },
+    {
+      "elapsed_s": 0.0674,
+      "stage": "direct",
+      "kind": "TOOL RUNTIME",
+      "message": "{'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur"
+    },
+    {
+      "elapsed_s": 0.1198,
+      "stage": "execute",
+      "kind": "STAGE",
+      "message": "execute"
+    },
+    {
+      "elapsed_s": 0.1208,
+      "stage": "execute",
+      "kind": "LLM",
+      "message": "gpt-6-luna"
+    },
+    {
+      "elapsed_s": 3.4127,
+      "stage": "execute",
+      "kind": "LLM OK",
+      "message": "3.29s | in=6566 out=292 total=6858 | cost=$0.000212"
+    },
+    {
+      "elapsed_s": 3.4211,
+      "stage": "direct",
+      "kind": "RESULT",
+      "message": "needs_clarification: Щоб визначити, яка ціна дешевша та порахувати економію, потрібен курс USD/UAH. Поріг беззбитковості — 35 000 ÷ 850 ≈ 41,18 UAH за USD: нижче цього курсу дешевша ціна 850 USD, вище — 35 000 UAH. Який курс використати?"
+    }
+  ],
+  "role_models": {
+    "executor": "gpt-6-luna"
+  },
+  "model_pricing": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "cache_write": 0.125,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "checked_at": "2026-10-06",
+      "long_context_threshold": 272000
+    }
+  },
+  "completion_policy": "retry_until_satisfied_or_clarification_v2_infeasible_stop",
+  "plan_usage_policy": "suggested_tools_first_v3",
+  "llm_prompt_cache_policy": "default",
+  "prompt_cache_options": null,
+  "tool_runtime": {
+    "version": "functional_integrations_v1",
+    "fixture_version": "business_fixtures_v1",
+    "catalog_groups": {
+      "core": 12,
+      "alternatives": 24,
+      "unrelated": 20
+    },
+    "local_call_ms": 20.0,
+    "integration_request_ms": 150.0,
+    "latency_scope": "local entry; integration entry and downstream data requests",
+    "operations": "read-only",
+    "context_fixtures": "synthetic",
+    "delay_origin": "configured simulation, not measured external latency"
+  },
+  "tool_catalog_sha256": "be453778b2c34eb73f90de6df302bda33cb95205115c2d1d3df31971941a8568",
+  "tool_catalog_count": 56,
+  "executor_tool_count": 57,
+  "reused_tool_calls": 0,
+  "duration_s": 3.4263,
+  "gliner_initialization_s": 0,
+  "processing_duration_s": 3.4263,
+  "cost_status": "estimated",
+  "total_api_input_tokens": 6566,
+  "total_api_tokens": 6858
+}

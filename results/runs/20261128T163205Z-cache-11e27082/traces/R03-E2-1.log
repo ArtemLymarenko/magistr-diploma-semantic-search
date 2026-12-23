@@ -1,0 +1,44 @@
+[   0.00s] START    cache | model=gpt-6-luna
+[   0.00s] DATABASE /Users/tem9/magistr-diploma-semantic-cache/data/benchmark/benchmark.sqlite3
+[   0.00s] PLAN POLICY suggested_tools_first_v3
+[   0.00s] API CACHE default
+[   0.07s] TOOL RUNTIME {'version': 'functional_integrations_v1', 'fixture_version': 'business_fixtures_v1', 'catalog_groups': {'core': 12, 'alternatives': 24, 'unrelated': 20}, 'local_call_ms': 20.0, 'integration_request_ms': 150.0, 'latency_scope': 'local entry; integration entry and downstream data requests', 'operations': 'read-only', 'context_fixtures': 'synthetic', 'delay_origin': 'configured simulation, not measur
+[   0.13s] STAGE    cache_lookup
+[   0.70s] EMBED    text-embedding-3-large | 0.39s | input=84 | cost=$0.00001092
+[   0.71s] STAGE    execute
+[   0.71s] LLM      gpt-6-luna
+[   2.65s] LLM OK   1.94s | in=6566 out=98 total=6664 | cost=$0.000115
+[   2.66s] STAGE    tools
+[   2.66s] TOOL     resolve_product_identity {'product_name': 'ноутбук Pro 16', 'category_id': None}
+[   2.66s] TOOL     resolve_product_identity {'product_name': 'ноутбук Work 14', 'category_id': None}
+[   2.99s] TOOL OK  resolve_product_identity | 0.328s | {"candidates": [{"product_id": 101, "name": "DemoTech Work 14", "model": "Work 14", "score": 0.6363636363636364}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.00s] TOOL OK  resolve_product_identity | 0.338s | {"candidates": [{"product_id": 102, "name": "DemoTech Pro 16", "model": "Pro 16", "score": 0.6}], "method": "string similarity; confirm ambiguous candidates", "simulation": {"fixture_version": "business_fixtures_v1", "service_requests": 2, "added_delay_ms": 300.0, "external_action_performed": false, "data_source": "shared SQLite catalog"}}
+[   3.00s] STAGE    execute
+[   3.00s] LLM      gpt-6-luna
+[   5.41s] LLM OK   2.40s | in=6885 out=72 total=6957 | cost=$0.000142
+[   5.41s] STAGE    tools
+[   5.42s] TOOL     compare_product_specs {'product_ids': [102, 101], 'include_ports': True}
+[   5.90s] TOOL OK  compare_product_specs | 0.484s | {"products": [{"id": 102, "category_id": 1, "name": "DemoTech Pro 16", "manufacturer": "DemoTech", "model": "Pro 16", "ram_gb": 32, "storage_gb": 1024, "diagonal_inches": 16.0, "resolution": "2560x1600", "refresh_rate_hz": 120.0, "specs": {"storage_type": "SSD"}, "ports": [{"product_id": 102, "name": "HDMI", "count": 1, "specs": {"version": "2.1"}}, {"product_id": 
+[   5.91s] STAGE    execute
+[   5.92s] LLM      gpt-6-luna
+[  11.25s] LLM OK   5.34s | in=7394 out=406 total=7800 | cost=$0.000336
+[  11.26s] RESULT   satisfied
+
+── Метрики запуску ───────────────────────────────────────────
+Статус: satisfied | Час обробки: 11.26s | LLM: 3 | Tools: 3
+Запитані моделлю tool calls: 3
+Завершення задачі: submissions=1 | виправлення=0 | повторні спроби=0
+Токени LLM: input=20845 | output=576 | total=21421
+Embeddings: calls=1 | input=84 | errors=0 | без usage=0
+Разом API-токенів (LLM + embeddings): 21505
+Plan cache: {"status": "miss", "stored": false, "threshold": 0.86, "top_k": 5, "intent_match": false, "namespace": "ec24a443f0829004202fc2f068a2f6d2151458abbe5458366132ebf27bb3af63", "scope": "20261128T163205Z-cache-11e27082:repeat-3", "storage": "qdrant", "read_only": true, "plan_service": "go", "normalizer": {"model": "urchade/gliner_multi-v2.1", "revision": null, "threshold": 0.3}, "request_intent": "compare", "miss_reason": "Go-сервіс не знайшов придатного плану"}
+Із них: cached input=20008 | reasoning output=118
+Cache writes: 828 input-токенів
+API prompt cache: default | перевірка usage=None
+Estimated cost: $0.000603 USD
+Помилки: LLM=0 | tools=0 | без usage=0
+Етап                       Час, с   LLM  Tools    Input   Output   Emb.in     Cost, USD
+cache_lookup                 0.58     0      0        0        0       84     $0.000011
+execute                      9.70     3      0    20845      576        0     $0.000592
+tools                        0.84     0      3        0        0        0     $0.000000
+─────────────────────────────────────────────────────────────
